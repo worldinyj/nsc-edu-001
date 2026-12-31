@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {game} from '../src/game.mjs';
+import {firebaseBackend} from '../src/firebase.mjs';
+import {fileStore} from '../src/store.mjs';
+import {service} from '../src/service.mjs';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const key='local-test-key-release-123';
+test('inherited and non-string actions cannot corrupt state',()=>{const g=game(key),a=g.create(key);for(const action of ['constructor','toString','__proto__',{},null,['open']])assert.throws(()=>g.action(a.token,action),{status:409});assert.equal(g.state(a.token).phase,'lobby');g.action(a.token,'open');});
+test('cloud and non-loopback emulator fail closed before SDK import',async()=>{await assert.rejects(firebaseBackend({FIREBASE_PROJECT_ID:'demo-test'}),/Cloud connection disabled/);await assert.rejects(firebaseBackend({FIREBASE_PROJECT_ID:'demo-test',FIREBASE_AUTH_EMULATOR_HOST:'example.org:9099',FIRESTORE_EMULATOR_HOST:'localhost:8080'}),/loopback/);});
+test('lost response replay and service recreation preserve vote and closure',async()=>{const dir=mkdtempSync(join(tmpdir(),'sc-release-'));try{let s=service({key,store:fileStore(dir)});const a=await s.create({key}),p=await s.join({code:a.code});await s.room('action',a.token,{action:'open'});await s.room('vote',p.token,{cycle:1,option:'A'});s=service({key,store:fileStore(dir)});assert.equal((await s.room('vote',p.token,{cycle:1,option:'A'})).submitted,1);await assert.rejects(s.room('vote',p.token,{cycle:1,option:'B'}),{status:409});await s.room('action',a.token,{action:'close'});assert.equal((await s.room('state',p.token)).mine,'A');await assert.rejects(s.room('action',p.token,{action:'results'}),{status:403});}finally{rmSync(dir,{recursive:true,force:true});}});

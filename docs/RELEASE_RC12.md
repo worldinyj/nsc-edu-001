@@ -1,0 +1,6 @@
+# RC12 (2027-01-01)
+- Explicit Firestore cleanup now validates the entire snapshot and document ID, expiry index and size before deletion. Invalid candidates are counted and preserved, and subsequent candidates are processed. Transaction failures still abort; earlier commits may have succeeded. Corrupt candidates may occupy the bounded query repeatedly; operator investigation required. No live deletion or automatic scheduler.
+- Full Node regression: 63/63, 34.46 s; Python 5/5, 1.075 s. Existing cleanup test expanded; no new test count. Standalone HTTP: 1232 requests, 1479 ms, p50 91 ms, p95 242 ms, 833/s. Memory backend, short burst only.
+- Browser smoke script created and attempted. Installed Chromium launched but localhost navigation was blocked by administrator policy. Browser UI remains unverified. No bypass attempted.
+- AI Studio source-only allowlist export: 34 files. Extracted package local snapshot/memory server health and catalog endpoints passed. npm installation/build, AI Studio actual preview, Firebase emulator and cloud remain unverified. No private files or credentials included by design. Source archive is not a production deployment.
+- Existing dependency lockfile/audit, Docker, remote push, sustained load/memory and field pilot remain blockers. Production remains blocked.

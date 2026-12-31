@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "DEMO-0003",
+  "version": 1,
+  "status": "draft",
+  "contentType": "fictional_demo",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": null,
+    "title": "업무 인수인계와 학습 공유",
+    "occurredAt": null,
+    "facility": null,
+    "lifecycle": "unspecified",
+    "ines": {
+      "value": null,
+      "status": "not_applicable"
+    }
+  },
+  "sources": [],
+  "facts": [],
+  "unknowns": [],
+  "learningTags": [
+    {
+      "label": "업무 소통",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO1"
+    },
+    {
+      "label": "운전 경험",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL1"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional",
+      "scenario": "가상의 팀 인수인계에서 이전 업무의 교훈이 새 구성원에게 전달되지 않았음을 발견했습니다.",
+      "prompt": "당신이라면 어떻게 반응하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "개인 메모에 남긴다.",
+          "feedback": "개인 기록만으로는 팀의 공동 학습이 제한됩니다."
+        },
+        {
+          "id": "B",
+          "text": "팀과 누락된 교훈을 공유하고 전달 방식을 함께 검토한다.",
+          "feedback": "공동 학습과 의사소통 개선을 논의할 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "다음 정기 교육에서 다룰 것을 제안한다.",
+          "feedback": "정기 교육은 유용하지만 현재 공유 기회도 고려합니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 상황에서는 팀과 판단 근거를 공유하는 선택이 교육 목표에 직접 부합합니다.",
+      "discussionPrompt": "교훈이 다음 팀에도 전달되도록 어떤 소통 방식을 사용할까요?",
+      "takeaway": "확인되지 않은 정보와 교훈을 팀과 공유한다.",
+      "evidenceRefs": [],
+      "causeIds": [],
+      "attributeCodes": [
+        "CO1",
+        "CL1"
+      ]
+    }
+  ],
+  "analysisReport": null,
+  "causes": [],
+  "cultureAnalysis": [],
+  "applicationQuestions": [],
+  "teamScenarios": [],
+  "practiceTasks": {
+    "individual": [
+      "업무 중 확인이 필요한 사항을 구체적으로 공유한다."
+    ],
+    "team": [
+      "구성원의 질문과 교훈을 함께 검토한다."
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# v0.8.1 review and report
+Enable local content admin as in v0.7. Authenticate, then use the reference, evidence and previous version buttons. Evidence is registered metadata, not verified source text. Version comparison uses nearest lower version for the same case and displays changed top-level sections. Teacher report downloads UTF-8 text via GET /api/report using existing analytics authorization and suppression. Export before session expiry. No new retention policy or actual event publication.

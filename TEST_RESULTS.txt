@@ -1,0 +1,38 @@
+SAFE CHOICE v1.0.0-RC15 — local validation summary
+
+Node.js: 69/69 passed (node --test --test-concurrency=1 tests/*.test.mjs)
+Python: 7/7 passed (python3 -m unittest discover -s tests -p '*_test.py' -v)
+Shell syntax: scripts/publish-development-branch.sh and scripts/run-firebase-emulator-tests.sh passed bash -n.
+AI Studio source package: 32 entries; archive verifier passed; 79,315 uncompressed bytes.
+Firebase safety guard: non-demo project ID rejected before attempting CLI access.
+
+Not completed in this runtime:
+- npm package-lock.json generation: registry DNS unavailable; do not synthesize a lockfile.
+- npm audit: not run successfully because npm registry is unreachable.
+- GitHub clone/push: github.com DNS resolution failed.
+- Firebase Emulator: Firebase CLI and installed SDK dependencies unavailable.
+- Docker build: Docker CLI unavailable.
+- Browser E2E: Playwright unavailable and browser control is not exposed.
+- Google AI Studio Import/Preview/Publish: requires authenticated interactive workspace; not performed.
+
+No production deployment, billing change, or remote main/planning-docs modification was performed.
+
+
+RC16 additional validation
+- RC16 package/preview version consistency tests added.
+- GitHub publisher shell syntax and branch safety checked.
+- Read-only external connectivity probe shell syntax checked; it contains no push/publish/deploy command.
+- AI Studio preview archive regenerated with RC16 manifest and verified locally.
+- Actual GitHub Push, npm lockfile generation/audit, AI Studio Import/Preview, Firebase Emulator and public deployment remain unperformed.
+
+RC16 final verification
+- Node.js: `npm test` 70/70 passed in one run; 33.09 seconds.
+- Python: `python3 -m unittest discover -s tests -p '*_test.py' -v` 7/7 passed; 3.503 seconds.
+- AI Studio source ZIP: 32 entries, 79,315 uncompressed bytes; verifier PASS.
+- Local preview server: GET /healthz PASS; GET /api/cases returned three fictional cases.
+- Local preflight with valid local environment PASS. Default preflight failed closed with missing TEACHER_KEY / PUBLIC_ORIGIN as expected.
+- `npm run build`: BLOCKED (`esbuild: not found`); npm Registry DNS unavailable.
+- External probe: GitHub DNS/read access BLOCKED; npm Registry DNS/access BLOCKED; Firebase CLI and Docker unavailable; Chromium executable available.
+- Chromium headless navigation exceeded execution time; browser E2E not claimed.
+- GitHub remote Push, npm lockfile/audit, Firebase Emulator, AI Studio Import/Preview and public deployment not performed.
+- Extracted AI Studio RC16 source ZIP: local restricted-preview server started successfully. GET /healthz, /, /projector, /coverage, /api/config, /api/cases all returned HTTP 200; catalog contained DEMO-0001 through DEMO-0003. This does not establish Google AI Studio Import/Preview success.

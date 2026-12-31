@@ -1,0 +1,8 @@
+**/.git
+**/node_modules
+**/.env*
+**/.data
+**/*service-account*.json
+**/__pycache__
+**/*.zip
+**/firebase-client.js

@@ -1,0 +1,14 @@
+# TRD v0.1 — local pilot prototype
+PRD v0.2 원본 유지. Node HTTP 서버와 브라우저 UI, 메모리 저장소로 멀티클라이언트 흐름을 먼저 검증한다. Firebase는 후속 어댑터이며 현재 연결되지 않는다. 단일 프로세스에서 동기 상태 변경으로 제출/마감 경합을 직렬화한다. 재시작 시 세션 소실.
+
+상태: lobby → open → closed → results → explain → open(회차 증가, 최대 2) → ended. 첫 회차와 재투표 별도 저장. 종료는 explain에서 가능. 강사 비밀키로 세션 생성, 세션별 무작위 강사 토큰 및 참가자 토큰으로 접근. 참가 코드 만료 4시간. 집계 공개 전 응답 수만 제공. 참가자 원본 목록은 반환하지 않는다. 3명 미만 집계는 비공개. 교육용 샘플은 draft 상태 그대로 로컬 시연에만 사용.
+
+API: POST /api/create (teacher key), POST /api/join (code), GET /api/state (Bearer session token), POST /api/action (teacher token, action), POST /api/vote (participant token, cycle, option). 응답은 JSON. 1초 폴링. QR은 후속 작업(현재 참가 링크/코드). 실제 발행 및 콘텐츠 관리 미구현.
+
+운영 전 Firebase Auth 강사 custom claims, 익명 UID, 서버 검증 및 Firestore transaction으로 전환. sessions/{id}/rounds/{id}/votes/{cycle_uid}, participants/{uid}, aggregates/{cycle}, cases/{id}/versions/{version}. 원시 데이터 직접 클라이언트 접근 금지, 서버 IAM 최소권한, App Check, rate limit, TTL, 비용/보존 정책 승인 필요. 실제 Firebase 규칙과 통합 검증은 미완료.
+
+## v0.3 content contract
+Draft schema is content/case.schema.json; content/attributes.json preserves original labels. Registry status is separate from uploaded draft status. CLI writes audit and SHA-256 content digest; trusted single-writer filesystem only. Server validates catalog on startup, chooses latest available version per case and clones content on session creation. Previous question results retain aggregate counts only, with existing minimum-three threshold. History is volatile until persistent storage is implemented. Real event publication is disabled.
+
+## v0.4 architecture delta
+Per-room storage adapter and API-only Firebase auth prototype: see FIREBASE_V04.md. Single-document snapshot is a transitional design, not production schema.

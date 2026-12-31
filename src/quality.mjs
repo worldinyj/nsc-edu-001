@@ -1,0 +1,5 @@
+// Process-local fixed-window limits. Never trust client-supplied forwarding headers.
+export function limiter({now=Date.now,windowMs=60000,maxKeys=10000}={}){
+ const entries=new Map();return (key,limit)=>{const t=now();let entry=entries.get(key);if(!entry||t>=entry.until){if(entries.size>=maxKeys){for(const [k,v] of entries)if(t>=v.until)entries.delete(k);if(entries.size>=maxKeys&&!entries.has(key))return Math.ceil(windowMs/1000);}entry={count:0,until:t+windowMs};entries.set(key,entry);}if(++entry.count>limit)return Math.max(1,Math.ceil((entry.until-t)/1000));return 0;};
+}
+export function exportCsv(state){if(state.role!=='teacher')throw Object.assign(Error('강사 권한 필요'),{status:403});if(!state.results)throw Object.assign(Error('공개된 결과 없음'),{status:409});const rows=[['question','round','total','A','B','C']];for(const h of [...state.history,{questionIndex:state.questionIndex,results:state.results}])for(const [i,r] of h.results.entries())rows.push([h.questionIndex+1,i+1,r.total,...['A','B','C'].map(k=>r.counts?.[k]??'')]);return '\uFEFF'+rows.map(r=>r.join(',')).join('\r\n')+'\r\n';}

@@ -1,0 +1,10 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "safeChoiceRooms",
+      "fieldPath": "snapshot",
+      "indexes": []
+    }
+  ]
+}

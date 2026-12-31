@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {summarize} from '../scripts/aggregate.mjs';
+const r={schemaVersion:1,caseId:'DEMO-0001',questions:[{attributeCodes:['DM2','DM2'],rounds:[{suppressed:true},{total:3,counts:{A:1,B:1,C:1}}]}]};
+test('offline summary deduplicates attributes per question and rejects invalid counts',()=>{assert.deepEqual(summarize([r,r]).coverage,[{code:'DM2',questionCount:2}]);assert.throws(()=>summarize([{...r,questions:[{attributeCodes:['DM2'],rounds:[{total:2,counts:{A:2,B:0,C:0}}]}]}]));});
+test('stable IDs deduplicate, conflicting IDs reject, legacy matches flagged',()=>{const a={...r,archiveId:'8f1ef5c9-0634-4da2-8505-3672cefba327'};const b={...r,archiveId:'aa1ef5c9-0634-4da2-8505-3672cefba327'};const out=summarize([a,a,b,r,r]);assert.equal(out.questions,4);assert.equal(out.duplicates,1);assert.equal(out.legacyMatches,1);assert.throws(()=>summarize([a,{...a,caseId:'other'}]));});

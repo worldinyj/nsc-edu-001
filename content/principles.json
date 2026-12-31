@@ -1,0 +1,242 @@
+[
+  {
+    "number": 1,
+    "label": "모든 종사자는 원자력안전에 책임이 있다.",
+    "code": "PA",
+    "english": "Personal Accountability",
+    "attributes": [
+      {
+        "code": "PA1",
+        "label": "규정"
+      },
+      {
+        "code": "PA2",
+        "label": "업무 책임의식"
+      },
+      {
+        "code": "PA3",
+        "label": "팀워크"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "label": "모든 종사자는 자만하지 않고 지속적으로 의문을 제기한다.",
+    "code": "QA",
+    "english": "Questioning Attitude",
+    "attributes": [
+      {
+        "code": "QA1",
+        "label": "원자력의 특수성"
+      },
+      {
+        "code": "QA2",
+        "label": "불확실성 확인"
+      },
+      {
+        "code": "QA3",
+        "label": "가정상황 확인"
+      },
+      {
+        "code": "QA4",
+        "label": "자만 방지"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "label": "모든 종사자는 원자력안전에 중점을 두고 의사소통 한다.",
+    "code": "CO",
+    "english": "Safety Communication",
+    "attributes": [
+      {
+        "code": "CO1",
+        "label": "업무 소통"
+      },
+      {
+        "code": "CO2",
+        "label": "의사결정 근거"
+      },
+      {
+        "code": "CO3",
+        "label": "투명한 정보 공유"
+      },
+      {
+        "code": "CO4",
+        "label": "방침"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "label": "리더는 원자력안전을 위한 의사결정과 행동으로 모범을 보인다.",
+    "code": "LA",
+    "english": "Leadership Accountability",
+    "attributes": [
+      {
+        "code": "LA1",
+        "label": "자원"
+      },
+      {
+        "code": "LA2",
+        "label": "현장 순시"
+      },
+      {
+        "code": "LA3",
+        "label": "인센티브, 보상 및 징벌"
+      },
+      {
+        "code": "LA4",
+        "label": "전략적 안전방침"
+      },
+      {
+        "code": "LA5",
+        "label": "변화 관리"
+      },
+      {
+        "code": "LA6",
+        "label": "역할, 책임 및 권한"
+      },
+      {
+        "code": "LA7",
+        "label": "지속적 진단"
+      },
+      {
+        "code": "LA8",
+        "label": "리더의 솔선수범"
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "label": "원자력안전에 관한 의사결정은 체계적이고 엄격해야 한다.",
+    "code": "DM",
+    "english": "Decision Making",
+    "attributes": [
+      {
+        "code": "DM1",
+        "label": "일관적 프로세스"
+      },
+      {
+        "code": "DM2",
+        "label": "보수적 성향"
+      },
+      {
+        "code": "DM3",
+        "label": "의사결정 책임"
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "label": "신뢰와 존중의 업무환경을 조성한다.",
+    "code": "WE",
+    "english": "Respectful Work Environment",
+    "attributes": [
+      {
+        "code": "WE1",
+        "label": "분명한 존중"
+      },
+      {
+        "code": "WE2",
+        "label": "의견 존중"
+      },
+      {
+        "code": "WE3",
+        "label": "높은 신뢰"
+      },
+      {
+        "code": "WE4",
+        "label": "갈등 해소"
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "label": "지속적으로 학습할 수 있는 분위기를 조성한다.",
+    "code": "CL",
+    "english": "Continuous Learning",
+    "attributes": [
+      {
+        "code": "CL1",
+        "label": "운전 경험"
+      },
+      {
+        "code": "CL2",
+        "label": "자체 진단"
+      },
+      {
+        "code": "CL3",
+        "label": "벤치마킹"
+      },
+      {
+        "code": "CL4",
+        "label": "교육 훈련"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "label": "원자력안전에 영향을 줄 수 있는 문제를 즉시 확인하고 조치한다.",
+    "code": "PI",
+    "english": "Problem Identification and Resolution",
+    "attributes": [
+      {
+        "code": "PI1",
+        "label": "문제 파악"
+      },
+      {
+        "code": "PI2",
+        "label": "문제 평가"
+      },
+      {
+        "code": "PI3",
+        "label": "문제 해결"
+      },
+      {
+        "code": "PI4",
+        "label": "경향 분석"
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "label": "원자력안전에 관한 우려사항을 자유롭게 제기할 수 있는 안전중시 업무환경을 조성한다.",
+    "code": "RC",
+    "english": "Environment for Raising Concerns",
+    "attributes": [
+      {
+        "code": "RC1",
+        "label": "안전중시 업무환경 정책"
+      },
+      {
+        "code": "RC2",
+        "label": "안전건의 프로세스"
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "label": "원자력안전 유지를 위한 작업 활동을 계획하고 관리하는 프로세스를 운영한다.",
+    "code": "WP",
+    "english": "Work Processes",
+    "attributes": [
+      {
+        "code": "WP1",
+        "label": "작업 관리"
+      },
+      {
+        "code": "WP2",
+        "label": "설계 여유도"
+      },
+      {
+        "code": "WP3",
+        "label": "문서화"
+      },
+      {
+        "code": "WP4",
+        "label": "절차 준수"
+      }
+    ]
+  }
+]

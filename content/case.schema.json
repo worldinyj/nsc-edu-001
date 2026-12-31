@@ -1,0 +1,686 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "draft"
+      ]
+    },
+    "contentType": {
+      "enum": [
+        "fictional_demo",
+        "public_event"
+      ]
+    },
+    "locale": {
+      "enum": [
+        "ko-KR"
+      ]
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "title"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "documentType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "officialUrl": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "publishedAt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accessedAt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rights": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "sourceId",
+          "documentType",
+          "title",
+          "publisher",
+          "officialUrl",
+          "publishedAt",
+          "accessedAt",
+          "rights"
+        ]
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "factId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "page": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "sourceId"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "page"
+                  ]
+                },
+                {
+                  "required": [
+                    "section"
+                  ]
+                }
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "factId",
+          "summary",
+          "evidenceRefs"
+        ]
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {}
+    },
+    "learningTags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "PA1",
+              "PA2",
+              "PA3",
+              "QA1",
+              "QA2",
+              "QA3",
+              "QA4",
+              "CO1",
+              "CO2",
+              "CO3",
+              "CO4",
+              "LA1",
+              "LA2",
+              "LA3",
+              "LA4",
+              "LA5",
+              "LA6",
+              "LA7",
+              "LA8",
+              "DM1",
+              "DM2",
+              "DM3",
+              "WE1",
+              "WE2",
+              "WE3",
+              "WE4",
+              "CL1",
+              "CL2",
+              "CL3",
+              "CL4",
+              "PI1",
+              "PI2",
+              "PI3",
+              "PI4",
+              "RC1",
+              "RC2",
+              "WP1",
+              "WP2",
+              "WP3",
+              "WP4"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "framework": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "framework",
+          "edition"
+        ]
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "enum": [
+              "recommended_with_context",
+              "discussion_only"
+            ]
+          },
+          "scenarioType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scenario": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "feedback": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "text",
+                "feedback"
+              ]
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "recommendedOptionId": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              null
+            ]
+          },
+          "recommendationRationale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "discussionPrompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "takeaway": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "page": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "sourceId"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "page"
+                  ]
+                },
+                {
+                  "required": [
+                    "section"
+                  ]
+                }
+              ]
+            }
+          },
+          "causeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "attributeCodes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "PA1",
+                "PA2",
+                "PA3",
+                "QA1",
+                "QA2",
+                "QA3",
+                "QA4",
+                "CO1",
+                "CO2",
+                "CO3",
+                "CO4",
+                "LA1",
+                "LA2",
+                "LA3",
+                "LA4",
+                "LA5",
+                "LA6",
+                "LA7",
+                "LA8",
+                "DM1",
+                "DM2",
+                "DM3",
+                "WE1",
+                "WE2",
+                "WE3",
+                "WE4",
+                "CL1",
+                "CL2",
+                "CL3",
+                "CL4",
+                "PI1",
+                "PI2",
+                "PI3",
+                "PI4",
+                "RC1",
+                "RC2",
+                "WP1",
+                "WP2",
+                "WP3",
+                "WP4"
+              ]
+            }
+          }
+        },
+        "required": [
+          "questionId",
+          "mode",
+          "scenarioType",
+          "scenario",
+          "prompt",
+          "options",
+          "recommendedOptionId",
+          "recommendationRationale",
+          "discussionPrompt",
+          "takeaway",
+          "evidenceRefs",
+          "causeIds",
+          "attributeCodes"
+        ]
+      },
+      "minItems": 1
+    },
+    "analysisReport": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "causes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "causeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "direct",
+              "root",
+              "contributing"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "page": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "sourceId"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "page"
+                  ]
+                },
+                {
+                  "required": [
+                    "section"
+                  ]
+                }
+              ]
+            }
+          },
+          "classificationStatus": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "causeId",
+          "type",
+          "summary",
+          "evidenceRefs",
+          "classificationStatus"
+        ]
+      }
+    },
+    "cultureAnalysis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "causeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attributeCode": {
+            "enum": [
+              "PA1",
+              "PA2",
+              "PA3",
+              "QA1",
+              "QA2",
+              "QA3",
+              "QA4",
+              "CO1",
+              "CO2",
+              "CO3",
+              "CO4",
+              "LA1",
+              "LA2",
+              "LA3",
+              "LA4",
+              "LA5",
+              "LA6",
+              "LA7",
+              "LA8",
+              "DM1",
+              "DM2",
+              "DM3",
+              "WE1",
+              "WE2",
+              "WE3",
+              "WE4",
+              "CL1",
+              "CL2",
+              "CL3",
+              "CL4",
+              "PI1",
+              "PI2",
+              "PI3",
+              "PI4",
+              "RC1",
+              "RC2",
+              "WP1",
+              "WP2",
+              "WP3",
+              "WP4"
+            ]
+          },
+          "attributeName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "page": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "sourceId"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "page"
+                  ]
+                },
+                {
+                  "required": [
+                    "section"
+                  ]
+                }
+              ]
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessmentStatus": {
+            "enum": [
+              "candidate",
+              "insufficient_evidence",
+              "reviewed_interpretation"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "causeId",
+          "attributeCode",
+          "attributeName",
+          "evidenceRefs",
+          "rationale",
+          "assessmentStatus",
+          "limitations"
+        ]
+      }
+    },
+    "applicationQuestions": {
+      "type": "array",
+      "items": {}
+    },
+    "teamScenarios": {
+      "type": "array",
+      "items": {}
+    },
+    "practiceTasks": {
+      "type": "object",
+      "properties": {
+        "individual": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "team": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "individual",
+        "team"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "caseId",
+    "version",
+    "status",
+    "contentType",
+    "locale",
+    "event",
+    "sources",
+    "facts",
+    "unknowns",
+    "learningTags",
+    "questions",
+    "analysisReport",
+    "causes",
+    "cultureAnalysis",
+    "applicationQuestions",
+    "teamScenarios",
+    "practiceTasks"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "contentType": {
+            "const": "public_event"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "minItems": 1
+          },
+          "facts": {
+            "minItems": 1
+          },
+          "analysisReport": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

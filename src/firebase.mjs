@@ -1,0 +1,14 @@
+import {randomBytes} from 'node:crypto';
+import {firestoreStore} from './store.mjs';
+export async function firebaseBackend(env=process.env){
+ const projectId=env.FIREBASE_PROJECT_ID;
+ if(!projectId)throw Error('FIREBASE_PROJECT_ID required');
+ const emulator=env.FIREBASE_AUTH_EMULATOR_HOST||env.FIRESTORE_EMULATOR_HOST;
+ if(emulator&&(!env.FIREBASE_AUTH_EMULATOR_HOST||!env.FIRESTORE_EMULATOR_HOST||!projectId.startsWith('demo-')))throw Error('Both emulators and demo-* project required');
+ if(emulator&&![env.FIREBASE_AUTH_EMULATOR_HOST,env.FIRESTORE_EMULATOR_HOST].every(h=>/^(localhost|127\.0\.0\.1):[0-9]{1,5}$/.test(h)&&Number(h.split(':')[1])>0&&Number(h.split(':')[1])<=65535))throw Error('Emulators must use loopback host and valid port');
+ if(!emulator&&env.ALLOW_FIREBASE_CLOUD!=='true')throw Error('Cloud connection disabled; explicit deployment approval required');
+ const {initializeApp,applicationDefault}=await import('firebase-admin/app');
+ const {getAuth}=await import('firebase-admin/auth');const {getFirestore}=await import('firebase-admin/firestore');
+ const app=initializeApp({projectId,...(emulator?{}:{credential:applicationDefault()})});const auth=getAuth(app);
+ return {store:firestoreStore(getFirestore(app)),key:randomBytes(32).toString('hex'),verify:async token=>{const claims=await auth.verifyIdToken(token,true);return {uid:claims.uid,contentRole:claims.firebase?.sign_in_provider==='anonymous'?null:claims.contentRole,teacher:claims.teacher===true&&claims.firebase?.sign_in_provider!=='anonymous'};}};
+}

@@ -1,0 +1,11 @@
+.env
+node_modules/
+
+__pycache__/
+
+.data/
+*.service-account.json
+public/firebase-client.js
+
+dist/
+.venv/
