@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {firebaseBackend} from '../src/firebase.mjs';
 import {service} from '../src/service.mjs';
+import {firestoreStore} from '../src/store.mjs';
 
 const project = process.env.FIREBASE_PROJECT_ID;
 const loopback = h => ['127.0.0.1', 'localhost'].includes(String(h).split(':')[0]);
@@ -30,11 +31,15 @@ test('Firestore emulator: RC17 deadline, revision, signals and concurrent votes 
     await getAuth().setCustomUserClaims(t.localId, {teacher: true});
     const teacher = await authCall('signInWithPassword', {email, password, returnSecureToken: true});
     const s = service({...backend, minGroup: 5});
+    // A second server instance on the same database, as Cloud Run may run more than one.
+    const s2 = service({...backend, store: firestoreStore(getFirestore()), minGroup: 5});
+    const INSTANCES = Number(process.env.RC17_EMULATOR_INSTANCES || 2);
+    const pick = i => (INSTANCES > 1 && i % 2 ? s2 : s);
     room = await s.create({timeLimitSec: 30}, teacher.idToken);
     const N = Number(process.env.RC17_EMULATOR_GUESTS || 50);
     const guestIds = await Promise.all(Array.from({length: N}, () => authCall('signUp', {returnSecureToken: true})));
     const joinStart = Date.now();
-    const joined = await Promise.allSettled(guestIds.map(g => s.join({code: room.code}, g.idToken)));
+    const joined = await Promise.allSettled(guestIds.map((g, i) => pick(i).join({code: room.code}, g.idToken)));
     const joinMs = Date.now() - joinStart;
     const guests = joined.filter(x => x.status === 'fulfilled').map((x, i) => ({...x.value, id: guestIds[joined.indexOf(x)].idToken}));
     const joinErrors = joined.filter(x => x.status === 'rejected').map(x => x.reason?.status ?? 'err');
@@ -50,7 +55,7 @@ test('Firestore emulator: RC17 deadline, revision, signals and concurrent votes 
     let polling = true; const pollLat = []; let pollErrors = 0;
     const poller = (async () => { while (polling) { const t0 = Date.now(); const r = await Promise.allSettled(guests.map(g => s.room('state', g.token, {}, g.id))); pollErrors += r.filter(x => x.status === 'rejected').length; pollLat.push(Date.now() - t0); await new Promise(res => setTimeout(res, Math.max(0, 1000 - (Date.now() - t0)))); } })();
     const voteStart = Date.now();
-    const votes = await Promise.allSettled(guests.map(async (g, i) => { const t0 = Date.now(); try { return await s.room('vote', g.token, {cycle: 1, option: ['A', 'B', 'C'][i % 3], questionIndex: 0}, g.id); } finally { lat.push(Date.now() - t0); } }));
+    const votes = await Promise.allSettled(guests.map(async (g, i) => { const t0 = Date.now(); try { return await pick(i).room('vote', g.token, {cycle: 1, option: ['A', 'B', 'C'][i % 3], questionIndex: 0}, g.id); } finally { lat.push(Date.now() - t0); } }));
     const voteMs = Date.now() - voteStart;
     polling = false; await poller;
     const voteErrors = votes.filter(x => x.status === 'rejected').map(x => x.reason?.status ?? 'err');
@@ -58,7 +63,7 @@ test('Firestore emulator: RC17 deadline, revision, signals and concurrent votes 
     const retried = await Promise.allSettled(votes.map((v, i) => v.status === 'rejected' ? s.room('vote', guests[i].token, {cycle: 1, option: ['A', 'B', 'C'][i % 3], questionIndex: 0}, guests[i].id) : null).filter(Boolean));
     const retryErrors = retried.filter(x => x.status === 'rejected').length;
     const after = await s.room('state', room.token, {}, teacher.idToken);
-    console.log(JSON.stringify({event: 'rc17_emulator_metrics', guests: N, joined: guests.length, joinErrors, joinMs, voteMs, voteP95Ms: p95(lat), voteErrorsFirstTry: voteErrors, retryErrors, pollRounds: pollLat.length, pollRoundP95Ms: p95(pollLat), pollErrors, stored: after.submitted, signals: after.signals}));
+    console.log(JSON.stringify({event: 'rc17_emulator_metrics', instances: INSTANCES, guests: N, joined: guests.length, joinErrors, joinMs, voteMs, voteP95Ms: p95(lat), voteErrorsFirstTry: voteErrors, retryErrors, pollRounds: pollLat.length, pollRoundP95Ms: p95(pollLat), pollErrors, stored: after.submitted, signals: after.signals}));
     assert.equal(after.signals.question, 1);
     assert.equal(after.submitted, guests.length - retryErrors, 'no duplicate or lost stored votes beyond reported failures');
     assert.equal(retryErrors, 0, 'every vote stored after at most one client retry');

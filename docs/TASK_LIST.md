@@ -36,7 +36,7 @@
 | T17-10 | 전체 | C | 50~100명 부하 30분 지속·복구, P95·오류율 기록 | — | scripts/load-test.mjs | 완료(파일 저장소). Firestore 부하는 응답 구조 개선 후 |
 | T17-13 | 전체 | C | Node 22에서 firebase-admin이 설치되지 않던 잠금파일 수정(중첩 @firebase 패키지 고정) | — | npm ci + Emulator(Node 22) | 완료 |
 | T17-14 | SC-05 | C | 폴링 읽기 트랜잭션 제거 | — | firestore-contract, Emulator | 완료(U,E) |
-| T17-15 | SC-05 | C | 응답 개별 문서 구조(경합 해소) | 비용 검토 | 예정 | 미착수(설계안 TRD) |
+| T17-15 | SC-05 | C | Firestore 동시 쓰기 경합 해소(그룹 커밋) | — | firestore-contract, rc17-firestore.emulator | 완료(U,E). 다중 인스턴스 확장 시 응답 개별 문서 설계로 전환 |
 | T17-16 | 운영 | C | AI Studio Build(Cloud Run) 운영 전제 반영 | — | 문서 | 완료 |
 | T17-11 | SC-02/SC-03 | B | 쉬운 접속: 대기실에 큰 참가 코드(3+3 띄어쓰기)·접속 주소·QR, QR 실패 시 코드 안내, 강사 "참가 안내 문구 복사", 코드 입력 시 공백·하이픈 허용, QR 링크 입장 시 버튼 하나로 입장, 코드 오류 안내 문구 개선 | — | node --check(브라우저 미검증) | 부분 |
 | T17-12 | SC-03/SC-04 | B/C | 강사·교육생 상호작용: 익명 신호(질문 있어요·시간이 더 필요해요·이해했어요), 강사·투사 화면은 인원수만, 문항 이동 시 초기화 | — | rc17-session-guards, rc17-http | 완료(U,H), 화면 부분 |

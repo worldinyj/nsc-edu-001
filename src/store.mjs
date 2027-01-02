@@ -23,18 +23,34 @@ export function fileStore(dir){
  return {purgeExpired(now=Date.now()){assertDirectory();let count=0,failed=0;for(const name of readdirSync(dir)){if(!/^\d{6}\.json$/.test(name))continue;const path=join(dir,name);try{const snapshot=readSnapshot(path,name.slice(0,6));if(snapshot.room.expires<=now){unlinkSync(path);count++;}}catch(e){if(e.code!=='ENOENT')failed++;}}if(failed)throw Object.assign(unavailable(),{failed,deleted:count});return count;},async run(code,fn){check(code);assertDirectory();const path=join(dir,code+'.json');let prior=null;try{prior=readSnapshot(path,code);}catch(e){if(e.code!=='ENOENT')throw unavailable();}const {next,result}=fn(prior);if(next){const data=JSON.stringify(next);if(Buffer.byteLength(data)>800000)throw Object.assign(Error('Session capacity exceeded'),{status:409});validateSnapshot(next,code);const tmp=path+'.'+randomUUID();try{writeFileSync(tmp,data,{mode:0o600,flag:'wx'});renameSync(tmp,path);}finally{try{unlinkSync(tmp);}catch(e){if(e.code!=='ENOENT')throw e;}}}return result;}};
 }
 // Firestore SDK owns transaction retries. Do not replay ambiguous commits here.
-export function firestoreStore(db){
+// RC17 group commit: writes for the same room that arrive while a commit is in flight are applied
+// in arrival order inside ONE transaction, so 100 near-simultaneous votes no longer queue as
+// 100 contending transactions on the room document. Each caller still gets only its own result
+// or error, and is answered only after the transaction that contains its write has committed.
+const transient=e=>[4,8,10,14,'DEADLINE_EXCEEDED','RESOURCE_EXHAUSTED','ABORTED','UNAVAILABLE'].includes(e?.code);
+const storageBusy=()=>Object.assign(Error('저장소 일시 오류: 상태를 확인한 후 다시 시도하세요.'),{status:503});
+export function firestoreStore(db,{maxBatch=200,gatherMs=5}={}){
  const rooms=db.collection('safeChoiceRooms');
+ const queues=new Map();
+ async function commit(code,batch){
+  const ref=rooms.doc(code);let outcomes=[];
+  try{await db.runTransaction(async tx=>{
+   outcomes=[];const doc=await tx.get(ref);let snap=doc.exists?parseCloudSnapshot(doc.data(),code):null;let changed=false;
+   for(const item of batch){try{const {next,result}=item.fn(snap?structuredClone(snap):null);if(next){const data=JSON.stringify(next);if(Buffer.byteLength(data)>800000)throw Object.assign(Error('세션 저장 용량 초과'),{status:409});try{validateSnapshot(next,code);}catch{throw unavailable();}snap=JSON.parse(data);changed=true;}outcomes.push({ok:true,result});}catch(error){outcomes.push({ok:false,error});}}
+   if(changed)tx.set(ref,{snapshot:JSON.stringify(snap),expiresAt:new Date(snap.room.expires)});
+  });}catch(e){const err=transient(e)?storageBusy():e;for(const item of batch)item.reject(err);return;}
+  outcomes.forEach((o,i)=>o.ok?batch[i].resolve(o.result):batch[i].reject(o.error));
+ }
+ async function drain(code,q){
+  if(gatherMs>0)await new Promise(r=>setTimeout(r,gatherMs));
+  while(q.items.length){const batch=q.items.splice(0,maxBatch);await commit(code,batch);}
+  q.running=false;if(!q.items.length)queues.delete(code);else{q.running=true;drain(code,q);}
+ }
  return {
   // Read-only path (state/analytics polling): a plain document read, no transaction lock on the room.
-  async read(code,fn){check(code);let doc;try{doc=await rooms.doc(code).get();}catch(e){if([4,8,10,14,'DEADLINE_EXCEEDED','RESOURCE_EXHAUSTED','ABORTED','UNAVAILABLE'].includes(e.code))throw Object.assign(Error('저장소 일시 오류: 상태를 확인한 후 다시 시도하세요.'),{status:503});throw e;}const {next,result}=fn(doc.exists?parseCloudSnapshot(doc.data(),code):null);if(next)throw Error('read must not write');return result;},
-  async run(code,fn){
-  check(code);const ref=rooms.doc(code);
-  try{return await db.runTransaction(async tx=>{
-   const doc=await tx.get(ref);const {next,result}=fn(doc.exists?parseCloudSnapshot(doc.data(),code):null);
-   if(next){const snapshot=JSON.stringify(next);if(Buffer.byteLength(snapshot)>800000)throw Object.assign(Error('세션 저장 용량 초과'),{status:409});try{validateSnapshot(next,code);}catch{throw unavailable();}tx.set(ref,{snapshot,expiresAt:new Date(next.room.expires)});}return result;
-  });}catch(e){if([4,8,10,14,'DEADLINE_EXCEEDED','RESOURCE_EXHAUSTED','ABORTED','UNAVAILABLE'].includes(e.code))throw Object.assign(Error('저장소 일시 오류: 상태를 확인한 후 다시 시도하세요.'),{status:503});throw e;}
- }};
+  async read(code,fn){check(code);let doc;try{doc=await rooms.doc(code).get();}catch(e){if(transient(e))throw storageBusy();throw e;}const {next,result}=fn(doc.exists?parseCloudSnapshot(doc.data(),code):null);if(next)throw Error('read must not write');return result;},
+  run(code,fn){check(code);return new Promise((resolve,reject)=>{let q=queues.get(code);if(!q){q={items:[],running:false};queues.set(code,q);}q.items.push({fn,resolve,reject});if(!q.running){q.running=true;drain(code,q);}});},
+ };
 }
 // Explicit maintenance operation; no automatic cloud deletion or new billing.
 export async function purgeFirestoreExpired(db,now=Date.now(),limit=100){

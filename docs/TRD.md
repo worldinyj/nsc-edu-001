@@ -23,7 +23,12 @@ Per-room storage adapter and API-only Firebase auth prototype: see FIREBASE_V04.
 - 다중 사례 세션: `POST /api/create`의 `caseIds`(1~10개, 중복 금지, 고른 순서대로 진행, 전체 질문 50개 이하). 단일 사례는 RC16 구조 그대로이고, 2개 이상이면 `content.sessionCases`에 사례별 ID·버전·제목·출처·실천과제를 고정하고 각 질문에 `caseRef`를 둔다. 상태 응답에 `caseIndex`, `caseCount`, `cases`가 추가된다.
 - Firestore 읽기 경로: `state`·`analytics`는 트랜잭션 없이 문서를 한 번 읽는다(쓰기 금지). 쓰기(`join`, `vote`, `signal`, `action`)만 방 문서 트랜잭션을 쓴다.
 
-## RC17 측정으로 드러난 구조 위험과 다음 설계안 (미구현)
+## RC17 Firestore 동시 쓰기: 그룹 커밋 (구현)
+같은 방에 대한 쓰기(`join`, `vote`, `signal`, `action`)가 한 서버 인스턴스에 동시에 들어오면, 앞선 커밋이 진행 중인 동안 쌓인 요청을 도착 순서대로 한 트랜잭션 안에서 차례로 적용한다. 각 요청은 자기 결과나 오류만 받고, 자기 쓰기가 들어간 트랜잭션이 커밋된 뒤에만 응답을 받는다(실패를 성공처럼 보이지 않음). 트랜잭션 자체가 실패하면 묶음 전체가 503을 받고 클라이언트가 같은 요청을 다시 보내면 멱등 처리된다.
+Emulator 실측(Node 22, 2027-01-02): 단일 인스턴스 100명 투표 P95 307ms(이전 50명 P95 약 14~18초), 입장 100명 123ms. 인스턴스 2개 100명 투표 P95 3.7초, 오류·중복·누락 0.
+운영 권장: Cloud Run 최대 인스턴스 수를 낮게(교실 규모면 1) 고정하는 안을 비용·가용성 검토와 함께 결정. 인스턴스를 늘려야 하면 아래 응답 개별 문서 설계로 전환.
+
+## (보류) 응답 개별 문서 설계안
 Emulator 실측에서 50명이 거의 동시에 투표하면 한 방 문서에 트랜잭션이 몰려 전체 약 19초, P95 약 18초가 걸렸다. 실제 Firestore도 한 문서에 초당 지속 쓰기 한도가 낮아 100명 교실에서 같은 위험이 있다.
 설계안(승인 후 구현):
 1. 응답을 `safeChoiceRooms/{code}/responses/{questionIndex}_{cycle}_{memberHash}` 개별 문서로 `create()`(이미 있으면 같은 선택인지 비교해 멱등 처리). 문서에 서버 수신 시각 `receivedAt` 저장.
