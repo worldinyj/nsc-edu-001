@@ -1,0 +1,354 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2016-0002",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "한울5호기-2016-23",
+    "officialTitle": "한울 5호기 원자로 HJTC 배기구 누설 정비를 위한 원자로 수동정지",
+    "title": "급히 산 작은 부품 하나 (한울5호기, 2016)",
+    "occurredAt": "2016-12-20",
+    "facility": "한울5호기",
+    "lifecycle": "operation",
+    "operatingState": "출력 운전 중",
+    "officialCauseCategory": "기계 결함",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2016-23",
+      "title": "한울 5호기 원자로 HJTC 배기구 누설 정비를 위한 원자로 수동정지 (2016-23)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=921",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "한울5호기-2016-23",
+      "title": "OPIS 사건 상세정보 (한울5호기-2016-23)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=921",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "스테인리스 부품이 들어가야 할 자리에 탄소강 부품이 쓰여, 부식되면서 냉각재가 샜다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "16"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "부품을 살 때 품질보증서는 요청했지만, 재질이 맞는지 확인할 시험 성적서는 요구하지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "큰 상자에 든 부품을 뜯어 조금씩 팔 때, 관리가 소홀하면 다른 재질이 섞일 수 있었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "부품 정보를 처음 등록할 때 품질등급을 나누는 기준이 뚜렷하지 않았던 것으로 평가되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "급한 구매를 줄이고, 살 때 품질 요건과 재고 등을 살피는 점검표를 만들기로 했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "15"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "다른 재질의 부품이 어느 단계에서 섞였는지는 보고서에서 확정되지 않았습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "가정상황 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA3"
+    },
+    {
+      "label": "작업 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP1"
+    },
+    {
+      "label": "일관적 프로세스",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "DM1"
+    },
+    {
+      "label": "의사결정 근거",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO2"
+    },
+    {
+      "label": "인센티브, 보상 및 징벌",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA3"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 부품을 살 때 품질보증서는 요청했지만, 재질을 확인할 성적서는 요구하지 않았습니다. 나중에 다른 재질의 부품이 쓰인 것이 확인되었습니다. [가상 장면] 당신은 자재를 받는 담당자입니다. 급히 주문한 작은 부품이 도착했습니다. 크기와 개수는 맞지만 재질을 확인할 서류가 없습니다. 정비팀은 벌써 기다리고 있습니다.",
+      "prompt": "어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "재질이 확인될 때까지 따로 보관하고, 정비팀에 이유를 알린다.",
+          "feedback": "정비가 늦어질 수 있지만, 확인되지 않은 부품이 쓰이는 일을 막습니다."
+        },
+        {
+          "id": "B",
+          "text": "판매처에 전화해 맞는 재질이라는 답을 듣고 정비팀에 넘긴다.",
+          "feedback": "빠르게 물어본 점은 좋지만, 말만으로는 재질을 확인한 근거가 약합니다."
+        },
+        {
+          "id": "C",
+          "text": "우선 넘겨서 쓰게 하고, 서류는 나중에 받아 기록에 붙인다.",
+          "feedback": "급한 일을 돕지만, 서류가 다르면 이미 설치한 뒤에 알게 됩니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 재질을 확인할 근거가 올 때까지 쓰지 않는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "“급하니까 이번만”이라는 말을 들었을 때, 꼭 지켜야 할 한 가지는 무엇일까요?",
+      "takeaway": "급할수록 확인한 부품만 내보낸다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        },
+        {
+          "sourceId": "S1",
+          "page": "16"
+        }
+      ],
+      "causeIds": [
+        "C1",
+        "C2"
+      ],
+      "attributeCodes": [
+        "QA3",
+        "WP1"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 부품 정보를 처음 등록할 때 등급을 나누는 기준이 뚜렷하지 않았습니다. 대책으로 등급을 나누는 기준을 고치기로 했습니다. [가상 장면] 당신은 새 부품을 목록에 올리고 있습니다. 값싸고 작은 부품이라 낮은 등급이 어울려 보입니다. 그런데 이 부품이 고장 났을 때 무슨 일이 생기는지는 적혀 있지 않습니다.",
+      "prompt": "등급을 어떻게 정하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "크기와 값이 비슷한 부품의 등급을 찾아, 똑같이 맞춰 적는다.",
+          "feedback": "일관성은 생기지만, 비슷해 보여도 맡은 역할은 다를 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "고장 나면 생길 일을 설계 담당에게 묻고, 그 답으로 정한다.",
+          "feedback": "시간이 들지만, 겉모습이 아니라 맡은 역할로 중요도를 정합니다."
+        },
+        {
+          "id": "C",
+          "text": "일단 낮은 등급으로 올리고, 문제가 생기면 그때 올려 준다.",
+          "feedback": "일은 빨리 끝나지만, 문제가 생길 때까지 관리가 느슨할 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 부품이 맡은 역할을 확인해 등급을 정하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "작고 값싸다는 이유로 덜 살피는 물건이 우리 일터에 있나요?",
+      "takeaway": "크기가 아니라 맡은 역할로 중요도를 본다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "DM1",
+        "CO2"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 급한 구매를 줄이기 위해, 살 때 품질 요건과 재고, 설계 요건을 함께 살피는 점검표를 만들기로 했습니다. [가상 장면] 당신의 팀은 올해만 여러 번 부품을 급히 주문했습니다. 그때마다 담당자가 늦게까지 남아 해결했고, 팀장은 고맙다고 했습니다. 다음 달에도 비슷한 일이 생길 것 같습니다.",
+      "prompt": "급한 주문을 줄이려면 무엇부터 바꿀까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "자주 급해지는 부품을 모아 미리 갖춰 둔다.",
+          "feedback": "급한 일이 줄지만, 보관할 곳과 오래된 부품의 관리가 필요합니다."
+        },
+        {
+          "id": "B",
+          "text": "급할 때도 빼면 안 되는 확인 항목을 정한다.",
+          "feedback": "서두를 때 기준이 되지만, 급해지는 까닭 자체는 남습니다."
+        },
+        {
+          "id": "C",
+          "text": "정비 계획을 세울 때 자재 담당도 함께 부른다.",
+          "feedback": "앞을 내다볼 수 있지만, 모두의 시간을 맞추는 노력이 듭니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "급한 일을 잘 해결한 사람과 급한 일을 미리 막은 사람을 우리는 똑같이 칭찬하나요?",
+      "takeaway": "급한 일이 되풀이되면 계획부터 살핀다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "15"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "WP1",
+        "LA3"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2016-0002_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "정해진 재질이 아닌 탄소강 부품이 설치되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "소량으로 사면서 재질을 확인할 성적서를 요구하지 않은 점 등이 함께 작용했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "냉각재를 막는 부품인데도 품질등급이 더 엄격하게 관리되는 등급이 아니었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "QA3",
+      "attributeName": "가정상황 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "rationale": "재질이 맞다는 것을 확인할 자료를 요구하지 않았다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "DM1",
+      "attributeName": "일관적 프로세스",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "rationale": "부품의 등급을 정하는 기준이 뚜렷하지 않았다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "급히 살 때 빠지기 쉬운 확인은 무엇인가?",
+    "작은 부품의 중요도는 누가 어떤 기준으로 정하는가?",
+    "포장을 나누어 보관할 때 재질을 어떻게 구별하는가?"
+  ],
+  "teamScenarios": [
+    "[가상] 정비팀이 “지금 당장 부품을 달라”고 합니다. 자재 담당이 기다려 달라고 말하는 장면을 연습해 봅니다.",
+    "[가상] 창고에서 이름표 없는 작은 부품 봉지가 나왔습니다. 어떻게 처리할지 함께 정해 봅니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "부품을 받을 때 크기뿐 아니라 재질 서류도 함께 확인한다."
+    ],
+    "team": [
+      "급한 주문이 있었던 날을 모아, 미리 준비할 수 있었는지 돌아본다."
+    ]
+  }
+}

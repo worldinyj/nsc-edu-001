@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-1999-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "한빛2호기-1999-02",
+    "officialTitle": "증기덤프밸브 동작불량에 의한 증기발생기 수위제어 실패로 원자로정지",
+    "title": "미리 알고 있던 밸브의 이상 (한빛2호기, 1999)",
+    "occurredAt": "1999-03-23",
+    "facility": "영광2호기(한빛2호기)",
+    "lifecycle": "operation",
+    "operatingState": "정지 후 다시 기동하는 과정(낮은 출력)",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사고·고장 보고서(요약본)",
+      "documentId": "1402-99-02",
+      "title": "증기덤프밸브 동작불량에 의한 증기발생기 수위제어 실패로 원자로정지 (1402-99-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=556",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "한빛2호기-1999-02",
+      "title": "OPIS 사건 상세정보 (한빛2호기-1999-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=556",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "남는 증기를 내보내는 밸브 3개 가운데 1개가 열리지 않았고, 이어서 다른 묶음의 밸브 6개가 열렸다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "물을 다시 공급하려 했지만 밸브가 늦게 열려 증기발생기의 물 높이가 낮아졌고, 원자로가 자동으로 멈췄다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "증기 밸브가 잘 움직이지 않는 것을 미리 알고도 조치가 부족했던 것으로 나타났다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "터빈을 돌리기 시작하기에 알맞은 때에 대한 운전 경험이 있었지만, 이를 제대로 살리지 못한 것으로 나타났다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "사건 뒤 증기 밸브를 분해해 점검하고, 낮은 출력에서 상태가 크게 흔들리지 않도록 기동 절차서를 고쳤다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "한 쪽짜리 요약 자료여서 당시의 자세한 판단 과정은 알 수 없습니다.",
+    "발전소 이름은 원본 문서에 손으로 적힌 글씨로 확인했습니다.",
+    "등급평가에 반영된 절차 미준수가 구체적으로 무엇인지는 자료에 나오지 않습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "문제 해결",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI3"
+    },
+    {
+      "label": "보수적 성향",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "DM2"
+    },
+    {
+      "label": "운전 경험",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL1"
+    },
+    {
+      "label": "의사결정 근거",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO2"
+    },
+    {
+      "label": "교육 훈련",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL4"
+    },
+    {
+      "label": "팀워크",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PA3"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 증기를 내보내는 밸브 하나가 열리지 않은 뒤 물 높이를 조절하지 못해 원자로가 멈췄습니다. 이 밸브의 이상을 미리 알고도 조치가 부족했던 것으로 나타났습니다. [가상 장면] 장비를 다시 켜는 날의 교대 시간입니다. 앞 근무자가 말합니다. “저 장치는 한 번에 안 열릴 때가 있어요. 수리 요청은 해 뒀어요.” 곧 가장 바쁜 단계가 시작됩니다.",
+      "prompt": "다음 근무 책임자인 당신은 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "안 열릴 때의 영향을 먼저 따지고, 고친 뒤 할지 정한다.",
+          "feedback": "시작이 늦어질 수 있지만, 알고 있는 약점을 안고 갈지 미리 판단합니다."
+        },
+        {
+          "id": "B",
+          "text": "한 사람이 그 장치를 지켜보며, 이상하면 바로 알리게 한다.",
+          "feedback": "빨리 알아차릴 수 있지만, 이미 바쁜 때라 대응할 여유가 적을 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "수리 부서에 다시 재촉하고, 근무 기록에 눈에 띄게 적는다.",
+          "feedback": "모두가 알게 되지만, 오늘 이대로 시작해도 되는지에는 아직 답하지 못합니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 알고 있는 이상을 시작 전에 판단하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "“요청은 해 뒀어요”라는 말 뒤에 우리는 무엇을 더 물어야 할까요?",
+      "takeaway": "아는 고장은 바쁜 일을 시작하기 전에 다룬다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "PI3",
+        "DM2"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 터빈을 돌리기 시작하기에 알맞은 때에 대한 운전 경험이 있었습니다. 그러나 이를 제대로 살리지 못한 것으로 나타났습니다. [가상 장면] 작업 준비 회의에서 한 동료가 말합니다. “지난번에는 조금 더 기다렸다가 넘어가니 훨씬 안정적이었어요.” 절차에는 시작할 수 있는 범위가 넓게 적혀 있고, 오늘 계획은 조금 이릅니다.",
+      "prompt": "진행을 맡은 당신은 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "절차 범위 안이므로 계획대로 하고, 의견은 기록해 둔다.",
+          "feedback": "절차와 일정을 지킬 수 있지만, 오늘 쓸 수 있는 경험이 다음으로 미뤄집니다."
+        },
+        {
+          "id": "B",
+          "text": "왜 안정적이었는지 함께 따져 보고, 시작할 때를 정한다.",
+          "feedback": "회의가 길어지지만, 한 사람의 경험을 모두가 함께 쓸 수 있는 근거로 바꿉니다."
+        },
+        {
+          "id": "C",
+          "text": "동료의 말대로 늦춰 시작하고, 끝난 뒤 결과를 비교한다.",
+          "feedback": "경험을 존중하지만, 까닭을 모르면 오늘 조건에도 맞는지 알 수 없습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 경험의 까닭을 함께 살펴 결정에 쓰는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "말로만 전해지는 우리 팀의 요령 가운데, 절차에 담으면 좋을 것은 무엇인가요?",
+      "takeaway": "경험은 까닭까지 물어 함께 쓴다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "causeIds": [
+        "C4"
+      ],
+      "attributeCodes": [
+        "CL1",
+        "CO2"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 밸브 하나가 열리지 않자 다른 밸브들이 이어서 열렸습니다. 앞으로 벌어질 상황을 내다보는 일이 부족했던 점도 문제로 꼽혔습니다. [가상 장면] 내일은 여러 장치를 차례로 움직이는 바쁜 날입니다. 계획은 모두 잘된다는 가정으로 짜여 있습니다. 팀장이 “십 분만 써서 ‘만약에’를 생각해 보자”고 말합니다.",
+      "prompt": "그 십 분을 어떻게 쓰면 가장 도움이 될까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "장치 하나가 멈추면 이어질 일을 그림으로 그리기",
+          "feedback": "이어진 영향을 한눈에 볼 수 있지만, 그림에 넣지 못한 일은 놓칠 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "예상과 달랐던 순간을 경험 많은 동료에게 듣기",
+          "feedback": "생생한 배움을 얻을 수 있지만, 아무도 겪어 보지 못한 일은 나오기 어렵습니다."
+        },
+        {
+          "id": "C",
+          "text": "문제가 생겼다고 치고 각자 할 말을 연습해 보기",
+          "feedback": "실제로 움직이기 쉬워지지만, 십 분 안에 여러 경우를 다루기는 어렵습니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "우리 계획에서 “이것만은 잘될 것”이라고 믿고 있는 부분은 어디인가요?",
+      "takeaway": "시작하기 전에 ‘만약에’를 하나 더 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "CL4",
+        "PA3"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-1999-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "증기를 내보내는 밸브가 제대로 움직이지 않아 증기발생기의 물 높이를 조절하지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "앞으로 벌어질 상황을 내다보는 일과 설비의 특성을 이해하는 일이 부족했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "밸브의 이상을 알고 있었지만 그에 대한 조치가 부족했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "터빈을 시작하기 알맞은 때에 대한 운전 경험이 제대로 반영되지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "CL4",
+      "attributeName": "교육 훈련",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "rationale": "설비 특성에 대한 이해가 부족했다고 적혀 교육 훈련과 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "PI3",
+      "attributeName": "문제 해결",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "rationale": "알고 있던 이상에 대한 조치가 부족해 문제 해결과 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "CL1",
+      "attributeName": "운전 경험",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "rationale": "알맞은 시점에 대한 경험이 반영되지 않아 운전 경험과 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "알고 있지만 아직 고치지 못한 이상을 시작 전에 모두 모아 보나요?",
+    "한 장치가 움직이지 않을 때 이어질 일을 팀원 모두 설명할 수 있나요?",
+    "숙련된 동료의 경험이 절차와 교육에 담기는 길이 있나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 고치지 못한 작은 이상이 세 개 있습니다. 하나씩은 괜찮아 보여도 함께 나타나면 어떻게 될지 이야기해 보세요.",
+    "[가상] 신입과 숙련자가 짝이 되어, 절차에 없는 요령 하나의 까닭을 찾고 절차에 넣을지 정해 보세요."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "내가 아는 고장 하나의 수리 날짜와 그동안의 영향을 확인한다."
+    ],
+    "team": [
+      "바쁜 작업 전에 “하나가 안 움직이면?”을 주제로 십 분 이야기한다."
+    ]
+  }
+}

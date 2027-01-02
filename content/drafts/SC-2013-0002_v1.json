@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2013-0002",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "고리4호기-2013-03",
+    "officialTitle": "고리 4호기 증기발생기 이물질 신호 점검을 위한 수동정지 및 냉각 중 부적절한 안전주입",
+    "title": "남겨진 조각과 바빴던 주제어실 (고리4호기, 2013)",
+    "occurredAt": "2013-04-14",
+    "facility": "고리4호기",
+    "lifecycle": "operation",
+    "operatingState": "점검을 위해 원자로를 수동정지한 뒤 냉각하던 중",
+    "officialCauseCategory": "기계 결함",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2013-03/04",
+      "title": "고리 4호기 증기발생기 이물질 신호 점검을 위한 수동정지 및 냉각 중 부적절한 안전주입 (2013-03/04)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=859",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "고리4호기-2013-03",
+      "title": "OPIS 사건 상세정보 (고리4호기-2013-03)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=859",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "증기발생기 안에서 단추 모양 금속 조각이 나왔다. 2011년 정비 때 조명등을 거는 데 쓴 자석 고정구로 평가되었고, 앞서 찾은 볼트와 꼭 맞았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "앞선 정비 때 갈고리 모양 볼트를 찾아 꺼냈지만, 어디서 들어왔는지는 그때 알아내지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "터빈운전원은 주제어실에서 터빈을 운전한 경험이 약 1년 있었지만, 냉각운전은 이번이 처음이었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "8"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "발전팀장은 냉각 시작을 지시한 뒤 작업 승인 같은 행정업무를 먼저 하게 되어, 단계별 진행을 확인하고 감독하는 일이 미흡했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "대책으로 근무 전에 절차를 미리 연습하고, 경험자로 꾸린 지원팀이 중요한 운전을 함께 살피기로 했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "18"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "앞선 정비에서 볼트를 찾았을 때 남은 부품에 대해 어떤 논의가 있었는지는 보고서에 자세히 나오지 않습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "문제 파악",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI1"
+    },
+    {
+      "label": "문제 평가",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI2"
+    },
+    {
+      "label": "현장 순시",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA2"
+    },
+    {
+      "label": "작업 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP1"
+    },
+    {
+      "label": "교육 훈련",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL4"
+    },
+    {
+      "label": "팀워크",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PA3"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 증기발생기에서 나온 금속 조각은 2011년 정비 때 쓴 자석 고정구로 평가되었습니다. 앞선 정비 때 이 조각과 맞는 볼트를 먼저 찾았지만, 어디서 왔는지는 그때 알지 못했습니다. [가상 장면] 당신은 설비 청소를 마친 뒤 바닥에서 작은 부품 하나를 주웠습니다. 주변 설비는 멀쩡해 보이고, 동료는 “찾았으니 다행”이라며 마무리하자고 합니다.",
+      "prompt": "주운 부품을 어떻게 다루시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "발견한 곳과 사진을 기록으로 남기고 작업을 마무리한다.",
+          "feedback": "기록은 나중에 단서가 됩니다. 하지만 남은 조각이 있다면 오늘은 모르고 지나갑니다."
+        },
+        {
+          "id": "B",
+          "text": "어디서 온 것인지, 남은 짝이 있는지 팀과 함께 찾는다.",
+          "feedback": "시간이 더 들고 답을 못 찾을 수도 있지만, 아직 남아 있을 조각까지 생각하게 합니다."
+        },
+        {
+          "id": "C",
+          "text": "주변을 한 번 더 둘러보고 다른 것이 없으면 마무리한다.",
+          "feedback": "눈에 보이는 것은 챙길 수 있습니다. 하지만 어디서 왔는지는 여전히 모르는 채로 남습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 찾은 물건의 출처와 남은 짝까지 묻는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "“찾았으니 끝”이라고 여겼다가 나중에 더 큰 이야기를 알게 된 경험이 있나요?",
+      "takeaway": "하나를 찾으면 남은 짝도 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "PI1",
+        "PI2"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 원자로를 식히는 동안 발전팀장은 시작을 지시한 뒤 작업 승인 같은 행정업무를 먼저 하게 되었습니다. 그래서 단계별 진행을 확인하고 감독하는 일이 미흡했습니다. [가상 장면] 당신은 조장입니다. 팀이 중요한 작업을 막 시작했는데, 승인을 기다리는 서류와 전화가 몰려옵니다. 팀원들은 각자 화면을 보느라 바쁩니다.",
+      "prompt": "조장으로서 무엇을 먼저 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "급한 서류부터 빠르게 처리한 뒤 작업 진행을 보러 간다.",
+          "feedback": "기다리는 사람을 도울 수 있습니다. 하지만 그사이 작업의 중요한 변화를 놓칠 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "이상하면 바로 불러 달라고 부탁하고 서류를 처리한다.",
+          "feedback": "두 일을 함께 할 수 있습니다. 하지만 팀원이 이상을 알아채지 못하면 부를 수도 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "서류는 미루거나 맡기고 중요한 단계를 팀과 함께 본다.",
+          "feedback": "서류가 늦어지는 불편은 있지만, 전체를 보는 눈이 중요한 순간에 자리를 지킵니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 중요한 단계 동안 전체를 보는 역할을 지키는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "중요한 작업 중인 조장에게 다른 일이 몰리지 않게 하려면 주변에서 무엇을 도울 수 있을까요?",
+      "takeaway": "중요한 순간에는 전체를 보는 눈을 지킨다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "causeIds": [
+        "C3",
+        "C4"
+      ],
+      "attributeCodes": [
+        "LA2",
+        "WP1"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 터빈운전원은 주제어실 터빈운전 경험이 약 1년 있었지만 냉각운전은 처음이었습니다. 이후 대책에는 사전 연습과 경험자 지원팀 운영이 담겼습니다. [가상 장면] 팀의 한 사람이 다음 주에 처음 해 보는 일을 맡습니다. 훈련은 받았지만 실제로 해 본 적은 없습니다. 본인은 괜찮다고 말합니다.",
+      "prompt": "처음 하는 사람에게 무엇이 가장 힘이 될까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "경험 있는 동료가 곁에서 같은 화면을 함께 보기",
+          "feedback": "놓친 변화를 일찍 알려 줄 수 있지만, 곁의 동료에게만 기대지 않도록 해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "시작하기 전에 팀이 모여 순서를 말로 따라가 보기",
+          "feedback": "헷갈릴 곳을 미리 찾게 하지만, 실제 상황의 빠르기까지 느끼기는 어렵습니다."
+        },
+        {
+          "id": "C",
+          "text": "처음이라는 사실을 팀 모두가 알고 시작하기",
+          "feedback": "서로 더 살피게 하지만, 당사자가 부담을 느끼지 않는 분위기가 함께 필요합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "“저는 이 일이 처음입니다”라고 편하게 말할 수 있으려면 우리 팀에 무엇이 필요할까요?",
+      "takeaway": "처음이라는 말을 편하게 꺼내고 함께 돕는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "8"
+        },
+        {
+          "sourceId": "S1",
+          "page": "18"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "CL4",
+        "PA3"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2013-0002_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "원자로를 식히는 동안 증기가 지나치게 많이 나가 압력이 낮아졌고, 비상용 냉각수를 넣는 안전장치가 작동했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "2011년 작업 때 떨어질 수 있는 공구에 안전장치를 하지 않았고, 작업 뒤 남은 물건이 있는지 확인하지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "원자로운전원에게 여러 일이 겹쳐, 터빈운전원과 냉각 속도를 맞추는 일을 제대로 하지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "절차의 각 단계가 지켜지는지 확인하고 감독하는 일이 부족했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "WP4",
+      "attributeName": "절차 준수",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "rationale": "이물질을 막는 절차가 작업 현장에서 지켜지지 않은 점이 확인되었기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "WP1",
+      "attributeName": "작업 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "rationale": "중요한 운전 중 한 사람에게 일이 겹치지 않도록 나누는 작업 관리와 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "LA2",
+      "attributeName": "현장 순시",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "rationale": "지시한 일이 실제로 어떻게 진행되는지 리더가 직접 살피는 활동과 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "우리 작업장에서는 가지고 들어간 물건과 가지고 나온 물건을 어떻게 맞춰 보나요?",
+    "중요한 작업 중에 조장에게 몰리는 다른 일을 대신 맡을 사람이 정해져 있나요?",
+    "이번 달 작업 가운데 누군가 처음 해 보는 일은 무엇인가요?"
+  ],
+  "teamScenarios": [
+    "[가상] 정비팀은 작업 전 공구 목록을 만들고, 끝난 뒤 짝이 되는 부품까지 세어 보기로 했습니다.",
+    "[가상] 운영팀은 중요한 단계 동안 걸려 오는 전화와 서류를 맡을 사람을 따로 정했습니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "출처를 모르는 물건을 찾으면 어디서 왔는지 한 번 더 묻습니다."
+    ],
+    "team": [
+      "중요한 작업을 시작하기 전에 처음 하는 사람이 있는지 서로 확인합니다."
+    ]
+  }
+}

@@ -77,4 +77,17 @@ class ContentTests(unittest.TestCase):
         self.assertEqual({q['recommendedOptionId'] for c in demos for q in c['questions']},{'A','B','C',None})
         for name,text in case_markdown.documents().items():
             self.assertEqual((case_markdown.ROOT/name).read_text(encoding='utf-8'),text,name)
+    def test_public_event_drafts(self):
+        drafts=[read(p) for p in sorted((ROOT/'drafts').glob('*.json'))]
+        self.assertEqual(len(drafts),42);self.assertEqual(len({c['caseId'] for c in drafts}),42)
+        letters=[];codes=set()
+        for c in drafts:
+            validate(c);self.assertEqual((c['contentType'],c['status']),('public_event','draft'),c['caseId'])
+            self.assertTrue(all(s['officialUrl'].startswith('https://opis.kins.re.kr/') for s in c['sources']),c['caseId'])
+            self.assertTrue(all(x['evidenceRefs'] for x in c['facts']+c['causes']+c['questions']),c['caseId'])
+            for q in c['questions']:
+                self.assertRegex(q['scenario'],r'^\[실제 사건\] .+ \[가상 장면\] .+',c['caseId']);letters.append(q['recommendedOptionId']);codes|=set(q['attributeCodes'])
+        codes|={x for p in (ROOT/'samples').glob('*.json') for q in read(p)['questions'] for x in q['attributeCodes']}
+        self.assertEqual(codes,set(read(ROOT/'attributes.json'))) # with the demos, every attribute has a question
+        for x in 'ABC': self.assertGreater(letters.count(x),len(letters)*.18) # no letter gives the answer away
 if __name__=='__main__': unittest.main()

@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-1994-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "월성1호기-1994-02",
+    "officialTitle": "냉각재계통 과압보호밸브 구동장치 고장으로 밸브 개방 고착되어 가압기 수위가 저하되어 원자로 정지 및 탈기응축기 과압보호밸브 개방으로 중수누설",
+    "title": "멈춘 뒤에 찾아온 두 번째 일 (월성1호기, 1994)",
+    "occurredAt": "1994-10-20",
+    "facility": "월성1호기",
+    "lifecycle": "operation",
+    "operatingState": "출력 운전 중",
+    "officialCauseCategory": "기계 결함",
+    "ines": {
+      "value": 2,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사고·고장 보고서(요약본)",
+      "documentId": "1301-1994-02",
+      "title": "냉각재계통 과압보호밸브 구동장치 고장으로 밸브 개방 고착되어 가압기 수위가 저하되어 원자로 정지 및 탈기응축기 과압보호밸브 개방으로 중수누설 (1301-1994-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=186",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "월성1호기-1994-02",
+      "title": "OPIS 사건 상세정보 (월성1호기-1994-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=186",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "밸브를 움직이는 장치 안의 얇은 막이 파손되어 밸브가 열린 채 멈췄고, 냉각재가 다른 탱크로 흘러갔다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "냉각재 양을 나타내는 수위가 낮아져, 이상이 생긴 지 몇 분 안에 원자로가 정지되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "원자로가 멈춘 뒤 한 시간 넘게 지나, 냉각재가 흘러간 탱크의 보호밸브가 열려 냉각재인 중수가 원자로건물로 새어 나왔다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "뒤이은 조치로 얇은 막의 교체 주기를 다시 정하고, 비상 절차서를 보완하고, 운전원의 대응을 높일 방안과 예비 중수를 마련하기로 했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "보고서 사본에는 시설 이름이 보이지 않아 OPIS 기록의 발생 시각과 사건 내용으로 확인했습니다.",
+    "스캔 글자가 일부 깨져 밸브 번호와 일부 표현은 확인하지 못했고, 공식 제목에서도 읽기 어려운 번호를 뺐습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "경향 분석",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI4"
+    },
+    {
+      "label": "작업 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP1"
+    },
+    {
+      "label": "자만 방지",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA4"
+    },
+    {
+      "label": "원자력의 특수성",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA1"
+    },
+    {
+      "label": "문제 해결",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI3"
+    },
+    {
+      "label": "자원",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA1"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 밸브를 움직이는 장치 안의 얇은 막이 파손되어 밸브가 열린 채 멈췄습니다. 뒤이은 조치에는 이 막의 교체 주기를 다시 정하는 일이 담겼습니다. [가상 장면] 당신은 정비 계획 담당자입니다. 얇은 고무 부품의 교체 시기가 오래전에 정한 그대로입니다. 그동안 고장은 없었고, 왜 그 시기로 정했는지 아는 사람도 없습니다.",
+      "prompt": "교체 시기를 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "고장이 없었으니 지금 시기를 지키며 상태를 지켜본다.",
+          "feedback": "지난 경험을 살리는 방법입니다. 하지만 안쪽에서 낡아 가는 모습은 겉으로 보이지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "쓰인 환경과 떼어 낸 부품 상태를 모아 시기를 따져 본다.",
+          "feedback": "자료를 모으는 데 품이 들지만, 느낌이 아니라 근거로 바꿀 때를 정할 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "걱정되니 시기를 절반으로 줄이고 더 자주 바꾸게 한다.",
+          "feedback": "낡은 부품을 일찍 뺄 수 있습니다. 하지만 근거 없이 늘린 작업은 새 실수를 부를 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 실제 상태와 환경을 근거로 교체 시기를 살피는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "우리가 지키는 주기 가운데 왜 그렇게 정했는지 아무도 모르는 것이 있나요?",
+      "takeaway": "고장이 없어도 주기의 근거를 다시 본다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "PI4",
+        "WP1"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 첫 밸브의 이상으로 원자로가 멈춘 뒤 한 시간 넘게 지나, 냉각재가 흘러간 탱크의 보호밸브가 열리면서 중수가 원자로건물로 새어 나왔습니다. [가상 장면] 큰 고장으로 멈춘 설비가 이제 잠잠해 보입니다. 당신은 대응팀 조장이고 팀원들은 지쳐 있습니다. 한 사람이 “큰 고비는 넘겼네요”라며 숨을 돌립니다.",
+      "prompt": "조장으로서 다음 행동은 무엇입니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "팀원들을 쉬게 하고 적은 인원으로 중요한 화면을 본다.",
+          "feedback": "지친 사람을 돌볼 수 있습니다. 하지만 화면에 없는 변화를 찾을 눈이 줄어듭니다."
+        },
+        {
+          "id": "B",
+          "text": "지금까지 한 일을 정리해서 다음 조에 넘길 준비를 한다.",
+          "feedback": "기록이 분명해집니다. 하지만 지난 일을 적는 동안 지금 생기는 변화를 놓칠 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "첫 고장이 다른 곳에 준 영향을 함께 짚고 계속 살핀다.",
+          "feedback": "쉬는 시간이 늦어지지만, 아직 이어지고 있을지 모를 문제를 일찍 찾게 합니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 첫 고장의 영향이 아직 이어지는지 함께 살피는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "“이제 괜찮다”고 말하기 전에 우리 팀이 꼭 확인해야 할 것은 무엇인가요?",
+      "takeaway": "잠잠해진 뒤에도 이어진 영향을 살핀다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "QA4",
+        "QA1"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 이 사건의 뒤이은 조치에는 부품 교체 주기, 비상 절차서, 운전원의 대응, 예비 중수까지 여러 가지가 함께 담겼습니다. [가상 장면] 사건을 겪은 팀이 앞으로 할 일을 정합니다. 부품, 절차, 훈련, 예비 물품까지 할 일이 많습니다. 사람과 시간은 넉넉하지 않습니다.",
+      "prompt": "할 일이 많을 때 무엇을 가장 먼저 챙기고 싶으신가요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "같은 부품을 쓰는 다른 설비부터 살펴보기",
+          "feedback": "같은 고장을 미리 막을 수 있지만, 사람이 겪은 어려움은 뒤로 밀릴 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "대응한 사람들이 막혔던 곳부터 듣고 고치기",
+          "feedback": "현장의 어려움을 풀어 주지만, 기억이 흐려지기 전에 들을 시간을 내야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "할 일마다 효과를 확인할 날짜부터 정하기",
+          "feedback": "끝까지 챙기게 도와주지만, 날짜만 맞추는 일이 되지 않도록 살펴야 합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "여러 대책 가운데 먼저 할 일을 고를 때 우리 팀은 무엇을 기준으로 삼나요?",
+      "takeaway": "설비와 사람의 대책을 함께 챙긴다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "PI3",
+        "LA1"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-1994-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "밸브를 움직이는 장치 안의 얇은 막이 파손되어 밸브가 열린 채 닫히지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "밸브가 열려 있는 동안 냉각재가 흘러간 탱크에 물이 더 들어가 압력이 높아졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "후속조치에 교체 주기를 다시 정하는 일이 담긴 것으로 보아, 이전 주기에 보완할 점이 있었던 것으로 읽힌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "classificationStatus": "대책 등에서 거꾸로 읽은 추정. 보고서가 원인으로 확정하지 않음"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C3",
+      "attributeCode": "WP1",
+      "attributeName": "작업 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "1"
+        }
+      ],
+      "rationale": "닳거나 낡는 부품을 언제 바꿀지 정하는 작업 관리와 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "우리 일터에서 겉으로는 낡은 것을 알기 어려운 부품은 무엇인가요?",
+    "큰일이 잠잠해진 뒤 다른 곳에 남은 영향을 누가 살펴보나요?",
+    "지난 사건의 대책 가운데 효과를 아직 확인하지 않은 것이 있나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 정비팀은 떼어 낸 고무 부품의 사진을 모아 다음 교체 시기를 정하는 데 쓰기로 했습니다.",
+    "[가상] 대응팀은 상황이 잠잠해지면 ‘아직 이어지는 것은?’이라는 질문을 한 번 더 나눕니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "급한 일이 지나간 뒤 그 영향이 남은 곳을 한 군데 더 살펴봅니다."
+    ],
+    "team": [
+      "교체 주기를 정한 까닭을 기록해 다음 담당자도 알 수 있게 합니다."
+    ]
+  }
+}

@@ -30,16 +30,27 @@
       "publishedAt": "unknown",
       "accessedAt": "2027-01-02",
       "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "사건조사보고서",
+      "documentId": "2025-07",
+      "title": "월성2호기 감속재정화계통 필터 상부 덮개를 통한 중수누설 조사보고서 (2025-07)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=1029",
+      "publishedAt": "2026-03-23",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
     }
   ],
   "facts": [
     {
       "factId": "F1",
-      "summary": "필터를 교체하려고 덮개를 푸는 과정에서, 안의 물과 압력이 충분히 빠지지 않아 중수가 새고 밀봉 부품이 손상되었다.",
+      "summary": "필터를 교체하려고 덮개를 푸는 과정에서, 안의 물과 압력이 충분히 빠지지 않아 중수가 새고 밀봉 부품이 제자리에서 벗어났다. 덮개를 다시 조일 때 이 부품이 눌려 손상되었다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "3"
         }
       ]
     },
@@ -48,8 +59,8 @@
       "summary": "손상된 부위로 누설이 이어졌고, 누설된 중수는 총 1,311.15kg으로 평가되었다. 이 중 약 1,306.01kg이 회수되었다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "3"
         }
       ]
     },
@@ -58,8 +69,8 @@
       "summary": "누설감시설비가 설계된 위치에 설치되지 않아 운전원이 누설을 늦게 알아챘다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "3"
         }
       ]
     },
@@ -68,15 +79,35 @@
       "summary": "외부로 나간 삼중수소는 연간배출한도의 약 0.08%였고, 주민 영향은 미미한 수준으로 평가되었다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "22"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "필터 앞쪽 밸브가 안에서 새는 현상은 2018년과 2021년 정비 때 이미 확인되었지만, 문제로 등록해 고치는 조치가 이루어지지 않았다. 보고서는 이것도 누설에 기여했다고 보았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "17"
+        }
+      ]
+    },
+    {
+      "factId": "F6",
+      "summary": "작업계획서가 승인되기 전에 작업 전 회의가 열렸다. 그래서 누설 때 할 비상조치가 참여자들에게 충분히 공유되지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "9"
         }
       ]
     }
   ],
   "unknowns": [
-    "첨부된 사건조사보고서와 등급평가 안건 파일은 아직 대조하지 않았습니다.",
-    "OPIS 페이지에서 조사보고서 공개일을 확인하지 못했습니다."
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다.",
+    "발생 시각은 보고 기준을 넘는 누설을 확인한 시각입니다. 보고서에는 그보다 앞선 징후도 적혀 있습니다."
   ],
   "learningTags": [
     {
@@ -146,8 +177,12 @@
       "takeaway": "“끝났다”는 말에는 근거를 함께 묻는다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "3"
+        },
+        {
+          "sourceId": "S2",
+          "page": "26"
         }
       ],
       "causeIds": [
@@ -187,8 +222,12 @@
       "takeaway": "계획한 비상조치는 괜찮아 보여도 실행한다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "14"
+        },
+        {
+          "sourceId": "S2",
+          "page": "26"
         }
       ],
       "causeIds": [
@@ -228,8 +267,12 @@
       "takeaway": "조용한 경보도 제대로 지켜보고 있는지 확인한다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "18"
+        },
+        {
+          "sourceId": "S2",
+          "page": "26"
         }
       ],
       "causeIds": [
@@ -250,14 +293,14 @@
     {
       "causeId": "C1",
       "type": "direct",
-      "summary": "충분히 배수·감압되지 않은 상태에서 덮개를 풀었고, 밀봉 부품이 손상되었다.",
+      "summary": "물과 압력이 충분히 빠지지 않은 상태에서 덮개를 풀어 밀봉 부품이 벗어났고, 다시 조이는 과정에서 손상되었다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "26"
         }
       ],
-      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
     },
     {
       "causeId": "C2",
@@ -265,11 +308,11 @@
       "summary": "배수량 산정과 완료 여부 평가 등 작업의 사전검토와 관리가 미흡했다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "26"
         }
       ],
-      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
     },
     {
       "causeId": "C3",
@@ -277,11 +320,11 @@
       "summary": "누설 때 하기로 한 비상조치계획을 이행하지 않았다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "26"
         }
       ],
-      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
     },
     {
       "causeId": "C4",
@@ -289,11 +332,23 @@
       "summary": "누설감시설비가 설계와 다른 위치에 설치되어 있었다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "19"
         }
       ],
-      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C5",
+      "type": "contributing",
+      "summary": "필터 앞쪽 밸브의 내부누설이 이전 정비 때 확인되었지만 문제로 등록해 고치는 조치가 이루어지지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "17"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 원인 구분도 보고서 표현을 따름"
     }
   ],
   "cultureAnalysis": [
@@ -303,13 +358,13 @@
       "attributeName": "작업 관리",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "26"
         }
       ],
       "rationale": "작업 사전검토와 관리 미흡이 언급됩니다.",
       "assessmentStatus": "candidate",
-      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
     },
     {
       "causeId": "C3",
@@ -317,13 +372,13 @@
       "attributeName": "절차 준수",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "26"
         }
       ],
       "rationale": "비상조치계획 미이행이 언급됩니다.",
       "assessmentStatus": "candidate",
-      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
     },
     {
       "causeId": "C4",
@@ -331,13 +386,69 @@
       "attributeName": "설계 여유도",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "19"
         }
       ],
       "rationale": "감시설비가 설계된 위치에 없었다고 적혀 있습니다.",
       "assessmentStatus": "candidate",
-      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C2",
+      "attributeCode": "WP4",
+      "attributeName": "절차 준수",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "13"
+        }
+      ],
+      "rationale": "작업 방법을 바꾸고도 계획서에 반영하는 절차를 이행하지 않았다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "CO1",
+      "attributeName": "업무 소통",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "14"
+        }
+      ],
+      "rationale": "비상조치계획이 작업 전 회의에서 충분히 논의되지 않아 참여자들이 숙지하지 못했다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "QA2",
+      "attributeName": "불확실성 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "15"
+        }
+      ],
+      "rationale": "다시 조인 뒤 30분 동안 누설 여부를 지켜본 뒤 차단된 것으로 잘못 판단했다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C5",
+      "attributeCode": "PI3",
+      "attributeName": "문제 해결",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "17"
+        }
+      ],
+      "rationale": "이미 확인된 내부누설을 문제로 등록해 고치지 않았다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
     }
   ],
   "applicationQuestions": [

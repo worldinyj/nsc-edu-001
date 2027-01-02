@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2020-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "한울6호기-2020-02",
+    "officialTitle": "한울 6호기 원자로냉각재펌프 2대 정지로 인한 원자로 자동정지",
+    "title": "상자 속 부품은 달랐다 (한울6호기, 2020)",
+    "occurredAt": "2020-07-19",
+    "facility": "한울6호기",
+    "lifecycle": "operation",
+    "operatingState": "출력 운전 중",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2020-02",
+      "title": "한울 6호기 원자로냉각재펌프 2대 정지로 인한 원자로 자동정지 (2020-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=959",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "한울6호기-2020-02",
+      "title": "OPIS 사건 상세정보 (한울6호기-2020-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=959",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "고장 난 전자카드를 바꾸는 작업에서 다른 종류의 카드가 끼워졌고, 냉각재펌프 두 대가 멈추면서 원자로가 자동정지되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "23"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "감독자와 확인자는 보관상자에 손으로 적힌 번호를 보았고, 상자를 열어 카드의 모델번호를 직접 확인하지는 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "13"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "작업계획서는 이전의 비슷한 작업 때 쓴 것을 참고해 만들었는데, 그 계획서에는 카드 종류를 점검하는 항목이 빠져 있었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "12"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "현장 창고의 자재에는 이름 꼬리표가 붙어 있지 않거나 정해진 자리에 보관되지 않는 등 관리 지침대로 되지 않은 점이 있었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "11"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "작업계획서의 확인 단계는 카드를 끼우는 위치를 강조했다. 카드 이름도 같은 무게로 강조했다면 예방에 도움이 되었을 것으로 평가되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "14"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "참고한 이전 계획서에서 점검 항목이 빠진 경위는 보고서에 나오지 않습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "가정상황 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA3"
+    },
+    {
+      "label": "업무 책임의식",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PA2"
+    },
+    {
+      "label": "작업 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP1"
+    },
+    {
+      "label": "문서화",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP3"
+    },
+    {
+      "label": "절차 준수",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP4"
+    },
+    {
+      "label": "자원",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA1"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 감독자와 확인자는 보관상자에 손으로 적힌 번호를 보았습니다. 상자를 열어 안에 든 카드의 모델번호를 직접 확인하지는 않았습니다. [가상 장면] 협력사 직원이 작업에 쓸 부품 상자를 가져왔습니다. 상자 겉에는 찾던 이름이 적혀 있습니다. 확인을 맡은 당신에게 직원이 말합니다. “창고에서 보고 골라 왔어요.”",
+      "prompt": "확인자로서 무엇을 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "상자에 적힌 이름을 계획서와 소리 내어 맞춰 보고 시작한다.",
+          "feedback": "빠뜨림을 줄이는 좋은 방법이지만, 상자와 내용물이 서로 다르면 알 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "함께 상자를 열고, 실물에 적힌 이름을 계획서와 맞춰 본다.",
+          "feedback": "한 단계가 늘어나지만, 겉의 표시가 아니라 실제로 쓸 물건을 확인하게 됩니다."
+        },
+        {
+          "id": "C",
+          "text": "창고에서 무엇을 보고 골랐는지 묻고, 들은 내용을 기록한다.",
+          "feedback": "고른 과정을 알 수 있지만, 지금 상자 안에 든 것은 아직 보지 못했습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 겉의 표시가 아니라 실물을 함께 보는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "앞사람이 확인했다는 말을 들으면, 내 확인은 어떻게 달라지나요?",
+      "takeaway": "겉에 적힌 이름보다 실물을 먼저 본다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "13"
+        }
+      ],
+      "causeIds": [
+        "C4"
+      ],
+      "attributeCodes": [
+        "QA3",
+        "PA2"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 작업계획서는 이전의 비슷한 작업 계획서를 참고해 만들었습니다. 그 계획서에는 카드 종류를 점검하는 항목이 빠져 있었습니다. [가상 장면] 휴일 아침, 당신은 오늘 할 교체 작업의 계획서를 맡았습니다. 지난봄 같은 작업에 쓴 계획서가 있고, 그때는 잘 끝났습니다. 정비 절차에는 점검표가 따로 붙어 있습니다.",
+      "prompt": "계획서를 어떻게 만드시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "지난 계획서를 절차의 점검표와 견주어 빠진 항목을 채운다.",
+          "feedback": "시간이 더 들지만, 지난번에는 드러나지 않았던 빈틈을 미리 찾을 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "지난 계획서를 바탕으로 쓰고, 동료에게 검토를 부탁한다.",
+          "feedback": "다른 사람의 눈으로 볼 수 있지만, 동료도 빠진 항목까지는 모를 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "잘 끝난 계획서를 그대로 쓰고, 회의에서 주의점을 말한다.",
+          "feedback": "검증된 것처럼 보이지만, 잘 끝난 것과 빠짐없는 것은 다를 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 지난 문서를 기준이 되는 점검표와 견주는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "지난번에 잘 끝났다는 사실은 무엇을 알려 주고, 무엇을 알려 주지 못하나요?",
+      "takeaway": "지난 문서를 베끼기 전에 기준과 견준다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "12"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "WP1",
+        "WP3"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 현장 창고의 자재에는 이름 꼬리표가 없거나 정해진 자리에 보관되지 않는 등, 관리 지침대로 되지 않은 점이 있었습니다. [가상 장면] 당신 부서의 작은 보관함에는 새 부품, 쓰던 부품, 버릴 부품이 함께 있습니다. 급할 때 바로 꺼낼 수 있어 모두 편하다고 합니다. 정리하자는 말은 늘 바쁜 일에 밀립니다.",
+      "prompt": "편리함을 지키면서 헷갈림을 줄이려면 무엇부터 할까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "쓸 것과 버릴 것을 나누고 눈에 띄는 꼬리표 달기",
+          "feedback": "누구나 눈으로 바로 구별하지만, 새 부품이 들어올 때마다 꾸준히 달아야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "보관함 수를 줄이고 관리할 사람을 분명히 정하기",
+          "feedback": "누가 관리하는지 분명해지지만, 가까이 두고 쓰던 편리함은 줄어들 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "꺼낼 때마다 쉽게 적을 수 있는 짧은 기록 만들기",
+          "feedback": "부품이 오간 흐름을 알 수 있지만, 바쁠 때도 적을 수 있을 만큼 간단해야 합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "우리가 편해서 그대로 두는 것 가운데, 다음 사람을 헷갈리게 하는 것은 무엇일까요?",
+      "takeaway": "편한 보관함도 다음 사람의 눈으로 본다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "11"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "WP4",
+        "LA1"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2020-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "고장 난 전자카드를 바꾸면서 다른 종류의 카드가 잘못 끼워졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "현장에 보관한 전자카드를 종류별로 알아볼 수 있게 관리하는 일이 부족했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "작업계획서에 카드 종류를 구별해 적는 항목이 빠졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "작업을 준비하고 수행하는 동안 작업자, 감독자, 확인자의 카드 확인이 부족했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "WP4",
+      "attributeName": "절차 준수",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "rationale": "보관 자재가 관련 지침대로 관리되지 않아 절차 준수와 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "WP3",
+      "attributeName": "문서화",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "rationale": "계획서에 카드 종류를 적는 항목이 빠진 점이 문서화와 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "QA3",
+      "attributeName": "가정상황 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "rationale": "상자의 표시로 내용물을 판단한 점이 가정상황 확인과 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "우리 확인 단계는 위치와 물건 이름을 똑같이 중요하게 다루고 있나요?",
+    "다시 쓰는 계획서에 빠진 항목이 없는지 무엇과 견주어 보나요?",
+    "협력사 직원과 우리 직원이 각자 무엇을 확인하는지 서로 알고 있나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 세 사람이 확인했는데 모두 같은 표시만 보았습니다. 세 사람이 서로 다른 것을 확인하도록 역할을 나누어 보세요.",
+    "[가상] 창고에 이름이 두 개 적힌 상자가 있습니다. 발견한 순간부터 바로잡을 때까지 누가 무엇을 할지 정해 보세요."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "다음 작업에서 부품을 쓰기 전에 실물의 이름을 직접 읽는다."
+    ],
+    "team": [
+      "자주 다시 쓰는 계획서 하나를 골라 빠진 항목이 있는지 함께 살핀다."
+    ]
+  }
+}

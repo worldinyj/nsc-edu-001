@@ -1,0 +1,399 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2022-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "신월성2호기-2022-09",
+    "officialTitle": "신월성2호기 제어봉구동전원계통 출력차단기 개방에 따른 원자로 자동정지",
+    "title": "켜진 표시등의 진짜 뜻 (신월성2호기, 2022)",
+    "occurredAt": "2022-09-08",
+    "facility": "신월성2호기",
+    "lifecycle": "operation",
+    "operatingState": "출력 운전 중",
+    "officialCauseCategory": "전기 결함",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2022-09",
+      "title": "신월성2호기 제어봉구동전원계통 출력차단기 개방에 따른 원자로 자동정지 (2022-09)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=986",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "신월성2호기-2022-09",
+      "title": "OPIS 사건 상세정보 (신월성2호기-2022-09)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=986",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "제어봉 쪽에 전기를 보내는 두 설비의 차단기가 함께 열려 전원이 끊겼고, 원자로가 자동으로 멈췄다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "표시등이 켜진 것을 보고 두 설비의 전기 흐름이 서로 맞았다고 판단했지만, 그 표시등은 다른 상태를 알려 주는 것이었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "경보가 없어지고 측정값이 정상 범위에 있어, 다시 연결하는 일을 평소 하는 운전 업무로 보았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "12"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "이런 상황에 쓸 절차서가 없어, 멈춘 설비를 처음 켤 때 쓰는 절차에 따라 조치했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "27"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "다시 연결하기 전 검토에서는 경보와 차단기 열림을 측정값이 순간적으로 흔들린 탓으로 보았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "27"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "당시 검토 회의에서 어떤 의견이 오갔는지는 보고서에 자세히 나오지 않습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "가정상황 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA3"
+    },
+    {
+      "label": "교육 훈련",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL4"
+    },
+    {
+      "label": "의사결정 근거",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO2"
+    },
+    {
+      "label": "작업 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP1"
+    },
+    {
+      "label": "문서화",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP3"
+    },
+    {
+      "label": "절차 준수",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP4"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 표시등이 켜진 것을 보고 두 설비의 전기 흐름이 맞았다고 판단했습니다. 그러나 그 표시등은 다른 상태를 알려 주는 것이었습니다. [가상 장면] 점검표를 채우던 신입 직원이 묻습니다. “이 등이 켜지면 정확히 무엇이 확인된 건가요?” 당신은 늘 “준비 완료”로 알고 있었지만, 막상 근거가 떠오르지 않습니다.",
+      "prompt": "신입 직원의 질문에 어떻게 답하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "늘 준비 완료라는 뜻으로 써 왔다고 경험을 들려준다.",
+          "feedback": "경험을 나누는 것은 좋지만, 잘못 알고 있었다면 그 오해도 함께 전해집니다."
+        },
+        {
+          "id": "B",
+          "text": "잘 모른다고 말하고, 함께 설명서에서 등의 뜻을 찾는다.",
+          "feedback": "시간이 들고 쑥스러울 수 있지만, 두 사람 모두 근거를 가지고 알게 됩니다."
+        },
+        {
+          "id": "C",
+          "text": "다른 선배에게도 물어보고, 답이 같으면 그대로 알려 준다.",
+          "feedback": "여러 의견을 듣는 장점이 있지만, 모두 같은 오해를 하고 있을 수도 있습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 익숙한 믿음을 설명서로 확인하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "매일 보는 표시 가운데, 정확한 뜻을 설명하기 어려운 것은 무엇인가요?",
+      "takeaway": "익숙한 표시일수록 정확한 뜻을 확인한다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "QA3",
+        "CL4"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 경보가 없어지고 측정값이 정상이어서 다시 연결하는 일을 평소 업무로 보았습니다. 사전 검토에서는 값이 순간적으로 흔들린 탓으로 보았습니다. [가상 장면] 갑자기 멈춘 장치의 경보가 꺼졌고 모든 값이 정상입니다. 회의에서는 “잠깐 그런 것 같으니 다시 켜자”는 말이 나옵니다. 왜 멈췄는지는 아무도 설명하지 못합니다.",
+      "prompt": "회의를 이끄는 당신은 어떻게 정하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "모든 값이 정상인지 한 번 더 살핀 뒤, 평소처럼 다시 켠다.",
+          "feedback": "지금 상태는 알 수 있지만, 정상인 값이 멈춘 까닭까지 알려 주지는 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "한 시간 더 지켜보고, 경보가 다시 울리지 않으면 켜기로 한다.",
+          "feedback": "서두르지 않는 장점이 있지만, 기다리기만 해서는 원인을 알기 어렵습니다."
+        },
+        {
+          "id": "C",
+          "text": "평소 업무로 보지 않고, 멈춘 까닭부터 검토한 뒤에 정한다.",
+          "feedback": "복구는 늦어지지만, 다시 켤 때 생길 수 있는 일을 미리 살필 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 정상으로 보이는 값보다 멈춘 까닭을 먼저 묻는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "“이제 정상이니 괜찮다”는 말에 어떤 질문을 하나 더하면 좋을까요?",
+      "takeaway": "경보가 꺼져도 울린 까닭은 남아 있다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "12"
+        },
+        {
+          "sourceId": "S1",
+          "page": "27"
+        }
+      ],
+      "causeIds": [
+        "C4"
+      ],
+      "attributeCodes": [
+        "CO2",
+        "WP1"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 그 상황에 쓸 수 있는 절차서가 없었습니다. 그래서 멈춘 설비를 처음 켤 때 쓰는 절차에 따라 조치했습니다. [가상 장면] 당신은 절차서를 관리합니다. 현장 동료가 털어놓습니다. “딱 맞는 절차가 없을 때는 가장 비슷한 것을 골라 써요. 급하면 물어볼 곳도 마땅치 않고요.”",
+      "prompt": "맞지 않는 절차를 쓰는 일을 줄이려면 무엇이 먼저일까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "절차 첫머리에 쓰면 안 되는 상황도 함께 적기",
+          "feedback": "절차를 고르는 순간에 바로 도움이 되지만, 모든 상황을 미리 적어 둘 수는 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "맞는 절차가 없을 때 물어볼 창구를 정해 두기",
+          "feedback": "혼자 판단하는 부담을 덜어 주지만, 밤이나 휴일에도 답할 사람이 있어야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "절차가 맞지 않았던 경험을 모아 새 절차 만들기",
+          "feedback": "현장의 빈틈을 차근차근 채워 가지만, 새 절차가 완성되기까지 시간이 걸립니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "절차가 지금 상황과 꼭 맞지 않는다고 느꼈을 때, 우리는 누구에게 먼저 말하나요?",
+      "takeaway": "비슷한 절차와 맞는 절차를 구별한다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "27"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "WP3",
+        "WP4"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2022-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "두 설비의 전기 흐름이 맞는지 제대로 확인되지 않은 채 차단기가 연결되어 큰 전류가 흘렀다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "17"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "차단기만 열린 비정상 상황에 맞는 절차서가 없었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "27"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "검토 회의를 했지만 설비의 특성과 두 설비의 상태 차이를 충분히 알아차리지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "12"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "비정상 상황의 원인과 조치가 알맞은지 자세히 검토하지 않고 다시 연결하기로 정했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "12"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "WP3",
+      "attributeName": "문서화",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "27"
+        }
+      ],
+      "rationale": "상황에 맞는 절차서가 마련되지 않았다고 보고서가 적어 문서화와 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "QA3",
+      "attributeName": "가정상황 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "12"
+        }
+      ],
+      "rationale": "표시등의 뜻을 다르게 이해한 채 상태를 판단해 가정상황 확인과 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "WP1",
+      "attributeName": "작업 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "12"
+        }
+      ],
+      "rationale": "비정상 상황을 일상 업무로 분류해 작업 검토 과정을 거치지 않은 점이 작업 관리와 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "CO2",
+      "attributeName": "의사결정 근거",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "12"
+        }
+      ],
+      "rationale": "원인을 자세히 살피지 않고 연결을 정한 점이 의사결정 근거와 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "우리가 매일 보는 표시등과 숫자의 정확한 뜻은 어디에 적혀 있나요?",
+    "경보가 꺼진 뒤에도 원인을 검토하는 기준이 우리 팀에 있나요?",
+    "맞는 절차가 없을 때 일을 멈추고 물어볼 곳을 모두 알고 있나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 팀원마다 같은 표시의 뜻을 다르게 말합니다. 서로 민망하지 않게 뜻을 맞추려면 어떻게 이야기를 시작할까요?",
+    "[가상] 원인은 모르지만 장치는 정상으로 보입니다. 다시 켜기 전에 꼭 답해야 할 질문 세 가지를 함께 정해 보세요."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "자주 보는 표시 하나를 골라 정확한 뜻을 설명서에서 찾아본다."
+    ],
+    "team": [
+      "“딱 맞는 절차가 없었던 일”을 하나씩 모아 절차 담당자에게 전한다."
+    ]
+  }
+}

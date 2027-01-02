@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2019-0002",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "월성3호기-2019-02",
+    "officialTitle": "월성 3호기 써지보호기 손상에 따른 원자로냉각재펌프 1번 정지 및 이로 인한 원자로 자동정지",
+    "title": "다른 발전소가 남긴 숙제 (월성3호기, 2019)",
+    "occurredAt": "2019-01-21",
+    "facility": "월성3호기",
+    "lifecycle": "operation",
+    "operatingState": "출력 운전 중",
+    "officialCauseCategory": "전기 결함",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2019-02",
+      "title": "월성 3호기 써지보호기 손상에 따른 원자로냉각재펌프 1번 정지 및 이로 인한 원자로 자동정지 (2019-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=948",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "월성3호기-2019-02",
+      "title": "OPIS 사건 상세정보 (월성3호기-2019-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=948",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "냉각재펌프 한 대가 멈추면서 원자로가 자동정지되었고, 이후 멈춘 펌프의 제동장치에서 불이 나 소방대가 껐다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "23"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "앞서 다른 발전소에서 난 비슷한 사건을 검토한 결과에 따라, 이 보호 부품은 다음 정비 때 떼어 낼 계획이었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "부품을 떼어 내는 설계 변경은 제안이 승인된 해의 용역 계약에 들어가지 못해 약 12개월 늦어졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "34"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "부품 일부를 새것으로 바꾸어 덜 급하다고 보고 긴급 업무에서 뺐다. 보고서는 재발방지대책을 제때 실행하도록 강화할 필요가 있다고 적었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "34"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "사건 뒤 다른 회사가 만든 같은 방식의 보호 부품이 어디에 있는지 찾고, 그것이 고장 날 때의 영향도 검토했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "부품이 심하게 타서 만들 때의 작은 흠은 직접 확인되지 않았고, 원인은 추정으로 남았습니다.",
+    "개선이 늦어지지 않았다면 사건을 막을 수 있었는지는 보고서가 단정하지 않습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "운전 경험",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL1"
+    },
+    {
+      "label": "문제 해결",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI3"
+    },
+    {
+      "label": "문제 평가",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI2"
+    },
+    {
+      "label": "의견 존중",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WE2"
+    },
+    {
+      "label": "벤치마킹",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL3"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 다른 발전소의 사건을 검토해 부품을 떼어 내기로 했지만, 일부를 새것으로 바꾸어 덜 급하다고 보았습니다. 설계 변경은 약 12개월 늦어졌습니다. [가상 장면] 당신은 다른 현장의 고장에서 배운 개선을 맡았습니다. 승인은 났지만 올해 계약 목록에서 빠져 1년쯤 밀릴 것 같습니다. 동료는 “몇 개는 새것이니 괜찮아요”라고 말합니다.",
+      "prompt": "이 개선의 일정을 어떻게 다루시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "내년 계약 목록에 꼭 넣어 달라고 하고, 달마다 확인한다.",
+          "feedback": "일이 잊히는 것은 막지만, 기다리는 1년 동안의 위험은 그대로 남아 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "남은 옛 부품도 새것으로 바꾸고, 본 개선은 내년에 한다.",
+          "feedback": "지금 할 수 있는 일이지만, 새 부품이면 정말 괜찮은지는 따로 따져 봐야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "늦어질 때의 위험을 정리해 알리고, 앞당길 길을 찾는다.",
+          "feedback": "여러 부서를 설득해야 하지만, 늦춰도 괜찮은지를 모두가 함께 판단하게 됩니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 일정이 밀릴 때의 위험을 드러내고 다시 판단하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "개선이 늦어질 때, 늦어도 괜찮은지는 누가 무엇을 보고 정하나요?",
+      "takeaway": "늦어지는 개선은 그동안의 위험도 알린다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        },
+        {
+          "sourceId": "S1",
+          "page": "34"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "CL1",
+        "PI3"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 사건 뒤, 다른 회사가 만든 같은 방식의 보호 부품이 어디에 있는지 찾았습니다. 그것이 고장 날 때의 영향도 함께 검토했습니다. [가상 장면] 고장 난 부품과 똑같은 제품을 모두 점검하기로 했습니다. 회의가 끝날 무렵 한 직원이 묻습니다. “다른 회사 제품도 원리는 같지 않나요?” 몇몇은 벌써 일어섭니다.",
+      "prompt": "회의를 이끄는 당신은 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "질문을 기록하고, 원리가 같은 제품이 어디 있는지 찾게 한다.",
+          "feedback": "할 일이 늘어나지만, 이름이 다른 곳에 숨어 있는 같은 문제를 찾을 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "좋은 질문이라고 답하고, 똑같은 제품의 점검부터 마치게 한다.",
+          "feedback": "급한 곳에 힘을 모을 수 있지만, 질문을 적어 두지 않으면 그대로 잊히기 쉽습니다."
+        },
+        {
+          "id": "C",
+          "text": "다른 회사 제품이 고장 난 기록이 있는지 먼저 찾아보게 한다.",
+          "feedback": "빠르게 가늠할 수 있지만, 아직 고장 나지 않은 것은 드러나지 않습니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 점검 범위를 원리가 같은 곳까지 넓혀 보는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "점검 범위를 정할 때 우리는 이름이 같은 것을 찾나요, 원리가 같은 것을 찾나요?",
+      "takeaway": "이름이 달라도 원리가 같으면 함께 살핀다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "causeIds": [
+        "C1",
+        "C4"
+      ],
+      "attributeCodes": [
+        "PI2",
+        "WE2"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 보고서는 이 일을 살핀 뒤, 재발방지대책을 제때 실행하도록 강화할 필요가 있다고 적었습니다. [가상 장면] 여러 현장이 달마다 모여 서로의 경험을 나눕니다. 좋은 이야기는 많은데, 회의록에는 “다음에 반영”이라는 말이 점점 늘어납니다. 언제 반영하는지는 아무도 말하지 않습니다.",
+      "prompt": "나눈 경험을 제때 행동으로 옮기려면 무엇이 가장 필요할까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "영향이 큰 배움은 빠르게 처리하는 길을 따로 두기",
+          "feedback": "중요한 일을 앞당길 수 있지만, 무엇이 큰 배움인지 정하는 기준이 필요합니다."
+        },
+        {
+          "id": "B",
+          "text": "늦어지는 일과 그 까닭을 모두가 볼 수 있게 하기",
+          "feedback": "서로 도움을 주고받기 쉽지만, 누군가를 탓하는 자리가 되지 않게 해야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "비슷한 현장끼리 짝을 지어 진행을 견주어 보기",
+          "feedback": "서로 배우고 힘을 얻을 수 있지만, 현장마다 다른 조건도 함께 살펴야 합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "다른 곳의 경험을 듣고 실제로 무언가를 바꾼 적이 있나요? 무엇이 그 일을 가능하게 했나요?",
+      "takeaway": "들은 경험에는 할 일과 날짜를 붙인다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "34"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "CL3",
+        "CL1"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2019-0002_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "펌프 전동기를 보호하는 부품이 손상되어 펌프가 멈췄다. 만들 때 생긴 아주 작은 흠이 원인으로 추정되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "24"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "비슷한 사건에서 나온 개선이 급하지 않은 일로 분류되어 설계 변경이 늦어졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "34"
+        }
+      ],
+      "classificationStatus": "대책 등에서 거꾸로 읽은 추정. 보고서가 원인으로 확정하지 않음"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "제동장치의 기술 정보를 충분히 파악하지 못한 채 운전 절차가 만들어졌고, 이 점이 화재와 관련되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "18"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "전동기 제작사가 권하지 않은 항목이라도 보호 부품의 점검 방법을 더 좋게 할 필요가 있었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "8"
+        }
+      ],
+      "classificationStatus": "대책 등에서 거꾸로 읽은 추정. 보고서가 원인으로 확정하지 않음"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "CL1",
+      "attributeName": "운전 경험",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "34"
+        }
+      ],
+      "rationale": "다른 발전소의 경험에서 나온 개선이 늦어진 점이 운전 경험과 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C2",
+      "attributeCode": "PI3",
+      "attributeName": "문제 해결",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "34"
+        }
+      ],
+      "rationale": "재발방지대책을 제때 실행할 필요가 있다고 적혀 문제 해결과 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "WP3",
+      "attributeName": "문서화",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "18"
+        }
+      ],
+      "rationale": "설계 자료의 내용이 절차에 정확히 담기지 않은 점이 문서화와 관련될 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "다른 현장의 사건에서 나온 개선 가운데 지금 늦어지고 있는 것은 무엇인가요?",
+    "고장이 났을 때 점검 범위를 어디까지 넓힐지 정하는 기준이 있나요?",
+    "절차를 만들 때 여러 곳에 흩어진 설계 자료를 모두 모아 보고 있나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 개선 다섯 건 가운데 올해는 두 건만 할 수 있습니다. 늦어지는 세 건의 위험을 어떻게 설명하고 관리할까요?",
+    "[가상] 다른 현장에서 고장 소식이 왔지만 우리 장비와는 회사가 다릅니다. 우리와 관련 있는지 알아보는 질문을 만들어 보세요."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "다른 현장의 사례 하나를 읽고 내 일과 닮은 점을 한 줄로 적는다."
+    ],
+    "team": [
+      "아직 끝나지 않은 개선을 모아 마칠 날짜와 그동안의 위험을 함께 적는다."
+    ]
+  }
+}

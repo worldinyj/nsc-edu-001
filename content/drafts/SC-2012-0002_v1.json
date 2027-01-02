@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2012-0002",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "한울6호기-2012-17",
+    "officialTitle": "계획예방정비 중 부적절한 안전주입",
+    "title": "누군가 확인했을 거라는 생각 (한울6호기, 2012)",
+    "occurredAt": "2012-11-26",
+    "facility": "울진6호기(한울6호기)",
+    "lifecycle": "operation",
+    "operatingState": "계획예방정비 중 가동 준비(고온정지, 출력 0%)",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2012-17",
+      "title": "계획예방정비 중 부적절한 안전주입 (2012-17)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=855",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "한울6호기-2012-17",
+      "title": "OPIS 사건 상세정보 (한울6호기-2012-17)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=855",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "시험을 마친 뒤 설비를 원래 상태로 되돌리는 단계가 빠졌고, 그 결과 비상용 냉각수가 필요 없는데도 들어갈 수 있는 조건이 만들어졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "11"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "정비원은 이 작업의 교육을 받지 못했고 경험도 부족했다. 절차서 내용만으로는 되돌리는 단계의 뜻을 알기 어려웠을 것으로 판단되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "그 정비원은 한 달 동안 감독 업무를 포함해 모두 20개의 작업을 짧은 간격으로 맡았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "설정값을 확인하는 단계를 두고, 앞 조들은 뒤의 조가 할 것으로, 뒤의 조는 앞 조가 했을 것으로 생각했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "보고서는 여러 일이 겹쳐 집중하기 어려웠던 점, 재가동 일정의 시간 압박, 밤 시간 작업 등이 함께 작용했다고 보았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "업무 소통",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO1"
+    },
+    {
+      "label": "가정상황 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA3"
+    },
+    {
+      "label": "작업 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP1"
+    },
+    {
+      "label": "자원",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA1"
+    },
+    {
+      "label": "문서화",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP3"
+    },
+    {
+      "label": "교육 훈련",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL4"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 앞 조들은 뒤의 조가 설정값을 확인할 것으로 생각했고, 뒤의 조는 앞 조가 이미 확인했을 것으로 생각했습니다. 여러 조를 거치는 동안 확인은 이루어지지 않았습니다. [가상 장면] 교대를 앞둔 당신은 확인 목록에서 빈칸 하나를 보았습니다. 다음 조가 해도 되는 일이고, 다음 조원들이 벌써 들어오고 있습니다.",
+      "prompt": "빈칸을 어떻게 넘기시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "다음 조가 쉽게 볼 수 있게 빈칸에 눈에 띄는 표시를 한다.",
+          "feedback": "흔적은 남습니다. 하지만 표시의 뜻이 저마다 다르게 읽히거나 지나칠 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "아직 확인하지 않았다고 말하고 누가 할지 함께 정한다.",
+          "feedback": "교대가 몇 분 늦어지지만, 누가 확인할지 서로 분명히 알고 헤어집니다."
+        },
+        {
+          "id": "C",
+          "text": "앞선 조에 연락해 확인했는지 묻고 들은 대로 채운다.",
+          "feedback": "사정을 아는 데 도움이 됩니다. 하지만 기억에 기대면 실제 상태와 다를 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 하지 않은 일을 말로 알리고 맡을 사람을 정하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "우리 팀에서 “누군가 했겠지”라고 여기기 쉬운 일은 무엇인가요?",
+      "takeaway": "안 한 일은 안 했다고 말하고 넘긴다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "causeIds": [
+        "C4"
+      ],
+      "attributeCodes": [
+        "CO1",
+        "QA3"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 시험을 맡은 정비원은 한 달 동안 감독을 포함해 20개의 작업을 맡았습니다. 보고서는 여러 일이 겹친 점과 시간 압박, 밤 시간 작업 등이 함께 작용했다고 보았습니다. [가상 장면] 당신은 작업 계획 담당자입니다. 이번 달 일이 한 사람에게 몰려 있고 마지막 시험은 밤늦게 잡혔습니다. 본인은 할 수 있다고 말합니다.",
+      "prompt": "계획을 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "일의 수와 시간대를 다시 보고 나누거나 옮길 일을 찾는다.",
+          "feedback": "일정을 다시 짜야 하지만, 본인의 의지에만 기대지 않고 일하는 조건을 바꿉니다."
+        },
+        {
+          "id": "B",
+          "text": "본인의 뜻을 존중하고 마지막 시험에만 동료를 더 붙인다.",
+          "feedback": "중요한 순간을 도울 수 있습니다. 하지만 그때까지 쌓인 부담은 줄지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "계획은 그대로 두고 힘들면 언제든 말해 달라고 당부한다.",
+          "feedback": "배려하는 마음이 전해집니다. 하지만 바쁜 사람은 힘들다는 말을 꺼내기 어렵습니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 개인의 의지보다 일의 양과 시간을 먼저 조절하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "“할 수 있습니다”라는 대답 뒤에 숨은 부담을 계획하는 사람은 어떻게 알아챌 수 있을까요?",
+      "takeaway": "힘내라는 말보다 일의 양을 먼저 살핀다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        },
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "WP1",
+        "LA1"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 정비원은 이 작업의 교육을 받지 못했습니다. 보고서는 절차서에 적힌 내용만으로는 설비를 되돌리는 단계의 뜻을 알기 어려웠을 것으로 판단했습니다. [가상 장면] 당신은 절차서에서 왜 하는지 알기 어려운 단계를 보았습니다. 선배들은 늘 해 오던 것이라고만 말합니다. 다음에는 후배가 이 일을 맡습니다.",
+      "prompt": "단계의 뜻까지 전하려면 무엇이 도움이 될까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "단계 옆에 그 일을 하는 까닭을 짧게 적기",
+          "feedback": "혼자 읽어도 뜻을 알 수 있지만, 글이 길어져 정작 중요한 것이 묻히지 않아야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "맡을 사람이 자기 말로 설명해 보게 하기",
+          "feedback": "잘못 아는 점을 찾을 수 있지만, 시험처럼 느껴지지 않도록 편한 분위기가 필요합니다."
+        },
+        {
+          "id": "C",
+          "text": "모르겠다는 질문을 모아 절차서를 고치기",
+          "feedback": "현장의 눈으로 문서를 다듬지만, 고쳐질 때까지 그 빈틈을 메울 방법도 있어야 합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "뜻을 모른 채 순서만 따라 한 일이 있나요? 그때 누구에게 물을 수 있었나요?",
+      "takeaway": "무엇을 할지와 왜 하는지를 함께 전한다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "WP3",
+        "CL4"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2012-0002_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "시험 뒤 설정값이 되돌려지지 않은 상태에서 압력을 올리던 중, 압력이 낮다는 잘못된 신호가 생겼다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "11"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "절차서의 되돌리는 단계에 설명이 충분하지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "여러 작업이 겹치고 재가동 일정에 쫓겨 집중하기 어려웠다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "교대 조들이 서로 다른 조가 확인할 것으로 여겨 중요한 확인이 거듭 빠졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "WP3",
+      "attributeName": "문서화",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "rationale": "처음 하는 사람도 단계의 뜻을 알 수 있도록 문서를 갖추는 일과 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "WP1",
+      "attributeName": "작업 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "rationale": "한 사람이 맡는 일의 수와 시간대를 조절하는 작업 관리와 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "QA3",
+      "attributeName": "가정상황 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "rationale": "다른 조가 했을 것이라는 전제를 확인하는 태도와 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "교대할 때 ‘아직 안 한 일’을 따로 말하는 시간이 있나요?",
+    "지금 우리 팀에서 일이 가장 많이 겹친 사람은 누구이며, 무엇을 덜어 줄 수 있나요?",
+    "작업을 마친 뒤 원래 상태로 되돌렸는지는 누가 확인하나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 교대팀은 인계할 때 ‘한 일’보다 ‘안 한 일’을 먼저 말하기로 했습니다.",
+    "[가상] 계획팀은 한 사람에게 같은 주에 몰린 작업 수를 색으로 표시해 함께 조정했습니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "다른 사람이 했을 것 같은 일은 짐작하지 않고 직접 물어봅니다."
+    ],
+    "team": [
+      "작업 끝에 원래 상태로 되돌렸는지 확인할 사람을 시작 전에 정합니다."
+    ]
+  }
+}

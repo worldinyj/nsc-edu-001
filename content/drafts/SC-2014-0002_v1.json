@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2014-0002",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "월성4호기-2014-08",
+    "officialTitle": "월성 4호기 계획예방정비 중 가압기 증기배출밸브 배관연결부 관통결함 발견",
+    "title": "같은 자리에 다시 생긴 틈 (월성4호기, 2014)",
+    "occurredAt": "2014-06-17",
+    "facility": "월성4호기",
+    "lifecycle": "operation",
+    "operatingState": "계획예방정비를 위한 정지 중",
+    "officialCauseCategory": "기계 결함",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2014-8",
+      "title": "월성 4호기 계획예방정비 중 가압기 증기배출밸브 배관연결부 관통결함 발견 (2014-8)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=878",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "월성4호기-2014-08",
+      "title": "OPIS 사건 상세정보 (월성4호기-2014-08)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=878",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "2011년에도 같은 호기의 같은 자리에서 결함과 누설이 있었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "처음 사건 때는 설계와 시공이 알맞았는지, 현장은 어떤지를 두루 살피는 검토가 미흡했던 것으로 평가되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "고친 자리의 정밀 검사는 몇 해 뒤로 계획되어 있어, 이번 정비 기간에는 검사가 이루어지지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "배관을 받치는 지지대가 잘못 시공되어, 배관이 움직이지 못하게 붙어 있었던 것으로 평가되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "16"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "공기 중 방사능 농도가 잠시 오르자 샐 만한 곳을 미리 감싸 두었고, 그 덕분에 새는 자리를 찾았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "16"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "처음 사건 때 검토 범위가 어떻게 정해졌는지는 보고서에 자세히 나오지 않습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "문제 평가",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI2"
+    },
+    {
+      "label": "불확실성 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA2"
+    },
+    {
+      "label": "문제 해결",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI3"
+    },
+    {
+      "label": "작업 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP1"
+    },
+    {
+      "label": "자체 진단",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL2"
+    },
+    {
+      "label": "문서화",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP3"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 같은 호기의 같은 자리에서 앞서도 누설이 있었습니다. 그때 원인을 두루 살피는 검토가 미흡했던 것으로 평가되었습니다. [가상 장면] 고쳤던 기계가 같은 자리에서 또 고장 났습니다. 원인을 찾는 회의에서 누군가 “지난번과 같은 원인이니 같은 방법으로 고치죠”라고 합니다. 모두 고개를 끄덕입니다.",
+      "prompt": "회의를 이끄는 당신은 무엇을 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "지난번 원인이 맞았는지부터 다시 묻고, 주변까지 넓혀 본다.",
+          "feedback": "회의가 길어지지만, 놓쳤던 진짜 까닭을 찾을 기회가 생깁니다."
+        },
+        {
+          "id": "B",
+          "text": "우선 같은 방법으로 고치고, 이번에는 더 꼼꼼히 작업한다.",
+          "feedback": "빨리 회복할 수 있지만, 까닭이 남아 있으면 또 되풀이될 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "더 튼튼한 재료로 바꾸어 고치고, 같은 자리를 자주 살핀다.",
+          "feedback": "버티는 힘은 커지지만, 그 자리에 힘이 몰리는 까닭은 남습니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 지난번에 찾은 원인을 다시 의심해 보는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "모두 고개를 끄덕이는 회의에서 다른 가능성을 꺼내려면 무엇이 필요할까요?",
+      "takeaway": "또 고장 나면 지난번 원인부터 다시 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        },
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "PI2",
+        "QA2"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 고친 자리를 다시 검사할 계획은 있었습니다. 하지만 몇 해 뒤로 잡혀 있어 이번 정비 기간에는 검사하지 못했습니다. [가상 장면] 당신은 검사 일정을 짭니다. 지난해 고친 곳도 다른 곳과 똑같이 차례를 기다리면 몇 년 뒤에야 검사합니다. 올해 일정은 이미 빠듯합니다.",
+      "prompt": "일정을 어떻게 짜시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "정해진 차례를 지키고, 고친 기록을 검사표에 덧붙여 둔다.",
+          "feedback": "공평하고 단순하지만, 고친 것이 효과가 있는지 늦게 알게 됩니다."
+        },
+        {
+          "id": "B",
+          "text": "고친 곳을 먼저 볼 까닭을 설명하고, 이른 검사를 넣는다.",
+          "feedback": "다른 일정을 옮겨야 하지만, 고친 효과를 일찍 확인할 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "작업팀이 잘 고쳤다고 하면 그대로 두고, 아니면 앞당긴다.",
+          "feedback": "작업팀의 말은 중요하지만, 직접 살핀 결과를 대신하지는 못합니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 고친 효과를 일찍 확인하도록 일정을 바꾸는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "고친 뒤에 정말 나아졌는지 우리는 언제, 어떻게 확인하나요?",
+      "takeaway": "고친 곳은 나아졌는지 일찍 다시 본다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "PI3",
+        "WP1"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 배관 지지대는 잘못 시공된 것으로 평가되었습니다. 지지대 상태는 설계 값과 현장을 견주어 보면서 확인되었습니다. [가상 장면] 당신의 일터에는 지은 지 오래된 설비가 많습니다. 도면은 잘 보관되어 있습니다. 하지만 실제 모습이 도면과 같은지 견주어 본 기억은 거의 없습니다.",
+      "prompt": "도면과 현장을 맞추어 보려면 어디서 시작할까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "고장이 되풀이된 곳부터 도면을 들고 가서 본다.",
+          "feedback": "효과가 빨리 보이지만, 조용한 곳의 차이는 늦게 찾게 됩니다."
+        },
+        {
+          "id": "B",
+          "text": "정비할 때마다 작은 차이를 적어 모으게 한다.",
+          "feedback": "꾸준히 쌓이지만, 모인 기록을 읽고 판단할 사람이 필요합니다."
+        },
+        {
+          "id": "C",
+          "text": "처음 지을 때를 아는 사람의 이야기를 들어 둔다.",
+          "feedback": "숨은 사정을 알 수 있지만, 기억은 현장 확인이 더 필요합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "“원래 저렇게 생겼어요”라고 넘긴 것 가운데 다시 보고 싶은 것이 있나요?",
+      "takeaway": "도면만 보지 말고 현장과 맞추어 본다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "16"
+        }
+      ],
+      "causeIds": [
+        "C4"
+      ],
+      "attributeCodes": [
+        "CL2",
+        "WP3"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2014-0002_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "배관이 붙어 움직이지 못하는 상태에서 뜨거워졌다 식기를 되풀이해 용접부에 틈이 생겼다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "16"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "처음 결함이 생겼을 때 원인을 두루 살피는 검토가 미흡해 같은 일이 다시 생겼다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "고친 자리를 다시 검사하는 주기가 재발을 막을 만큼 알맞게 정해지지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "배관 지지대가 설계와 다르게 시공된 것으로 판단되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "PI2",
+      "attributeName": "문제 평가",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "rationale": "처음 사건의 원인을 평가하는 과정에서 종합 검토가 미흡했다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "WP1",
+      "attributeName": "작업 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "rationale": "고친 자리의 검사 주기가 알맞지 않았다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "같은 자리에서 두 번 이상 고장 난 설비가 있는가?",
+    "고친 뒤 효과를 확인하는 날짜가 정해져 있는가?",
+    "도면과 현장이 다른 것을 보면 어디에 알리는가?"
+  ],
+  "teamScenarios": [
+    "[가상] 두 번째 고장의 원인 회의입니다. 한 사람은 지난번 결론을 지키고, 한 사람은 다른 가능성을 말해 봅니다.",
+    "[가상] 샐 만한 곳을 미리 감싸 둔 동료의 행동에서 배울 점을 이야기해 봅니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "고친 일을 마칠 때 언제 다시 볼지도 함께 적는다."
+    ],
+    "team": [
+      "되풀이된 고장 하나를 골라 지난번 원인 분석을 다시 읽는다."
+    ]
+  }
+}

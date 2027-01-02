@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2014-0003",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "한빛2호기-2014-14",
+    "officialTitle": "한빛 2호기 계획예방정비 중 교체 고압차단기반의 부적절한 작업관리에 기인한 한빛 1,2호기 안전모선 저전압 및 비상디젤발전기 기동",
+    "title": "같은 시험, 달라진 조건 (한빛1·2호기, 2014)",
+    "occurredAt": "2014-10-01",
+    "facility": "한빛1·2호기",
+    "lifecycle": "operation",
+    "operatingState": "1호기 출력 운전 중, 2호기 계획예방정비 중",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2014-14",
+      "title": "한빛 2호기 계획예방정비 중 교체 고압차단기반의 부적절한 작업관리에 기인한 한빛 1,2호기 안전모선 저전압 및 비상디젤발전기 기동 (2014-14)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=884",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "한빛2호기-2014-14",
+      "title": "OPIS 사건 상세정보 (한빛2호기-2014-14)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=884",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "시험할 곳이 아닌 단자대에 전류가 들어가 보호장치가 작동했고, 안전 설비에 전기를 보내는 선의 전압이 낮아졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "먼저 시험한 고리4호기와 한빛2호기는 작업 조건이 서로 달랐다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "시험을 감독할 사람은 다른 업무가 겹쳐 감독을 할 수 없었던 것으로 평가되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "원전운영자는 전기적으로 나누어 놓았으니 전압이 낮아질 일은 없다고 보고, 중점관리 대상으로 정하지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "작업 전 회의에서 보호장치가 작동할 수 있다는 주의사항은 나오지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "감독자의 업무가 왜 겹쳤는지는 보고서에 나오지 않습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "가정상황 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA3"
+    },
+    {
+      "label": "변화 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA5"
+    },
+    {
+      "label": "자원",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA1"
+    },
+    {
+      "label": "현장 순시",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA2"
+    },
+    {
+      "label": "업무 소통",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO1"
+    },
+    {
+      "label": "분명한 존중",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WE1"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 앞서 다른 발전소에서 한 시험과 작업 조건이 달랐습니다. 그러나 문제가 생길 일은 없다고 보고 중점관리 대상에서 뺐습니다. [가상 장면] 당신은 작업 계획을 검토합니다. 담당자가 “지난달 다른 곳에서 똑같이 해서 잘 끝났습니다”라고 말합니다. 절차도, 작업할 사람도 그때와 같습니다.",
+      "prompt": "검토자로서 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "같은 사람이 같은 절차로 하니, 일정만 확인하고 승인한다.",
+          "feedback": "경험은 큰 힘이지만, 장소의 조건까지 같다고 말해 주지는 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "더 조심하도록 작업자를 한 명 늘리는 조건으로 승인한다.",
+          "feedback": "도움의 손은 늘지만, 무엇을 조심해야 하는지는 여전히 모릅니다."
+        },
+        {
+          "id": "C",
+          "text": "그때와 지금의 다른 점을 적어 오게 해, 함께 보고 승인한다.",
+          "feedback": "시간이 더 들지만, 경험 뒤에 숨은 조건의 차이를 찾을 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 지난번과 지금의 다른 점을 먼저 찾는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "“전에도 이렇게 했어요”라는 말을 들으면 무엇을 물어보면 좋을까요?",
+      "takeaway": "같은 일이라도 달라진 점부터 찾는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        },
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "QA3",
+        "LA5"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 시험을 감독할 사람은 다른 업무가 겹쳐 감독을 할 수 없었던 것으로 평가되었습니다. 대책에는 관리감독 강화가 들어갔습니다. [가상 장면] 당신은 팀장입니다. 오늘 시험을 지켜볼 감독자에게 급한 회의가 두 개 생겼습니다. 감독자는 “왔다 갔다 하면서 볼게요”라고 말합니다.",
+      "prompt": "팀장으로서 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "감독자를 믿고 맡기되, 중요한 순간에는 꼭 자리에 있게 한다.",
+          "feedback": "믿음을 주지만, 중요한 순간이 언제 올지는 미리 알기 어렵습니다."
+        },
+        {
+          "id": "B",
+          "text": "회의를 대신할 사람을 찾거나, 감독할 수 있을 때로 시험을 옮긴다.",
+          "feedback": "조정하는 수고가 들지만, 감독이 이름만 남는 일을 막습니다."
+        },
+        {
+          "id": "C",
+          "text": "작업자에게 이상하면 바로 감독자에게 전화하라고 일러 둔다.",
+          "feedback": "연락길은 생기지만, 작업자가 알아채지 못한 일은 전해지지 않습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 감독자가 감독에 집중할 수 있게 일을 조정하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "맡은 일이 겹쳤을 때 ‘둘 다는 어렵다’고 말할 수 있는 분위기인가요?",
+      "takeaway": "감독을 맡겼으면 감독할 시간도 준다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "causeIds": [
+        "C4"
+      ],
+      "attributeCodes": [
+        "LA1",
+        "LA2"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 작업 전 회의가 있었지만, 보호장치가 작동할 수 있다는 주의사항은 나오지 않았습니다. 시험 중에 보호장치가 작동했습니다. [가상 장면] 협력사 직원과 함께하는 작업 전 회의입니다. 안내문을 다 읽었고 질문은 없습니다. 협력사 직원은 이 건물이 처음이고, 당신은 이곳에서 오래 일했습니다.",
+      "prompt": "짧은 회의를 더 쓸모 있게 하려면 무엇부터 할까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "이 현장에서 가장 조심할 것 하나를 먼저 말한다.",
+          "feedback": "핵심이 전해지지만, 말하지 않은 위험은 없다고 여길 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "협력사 직원에게 작업 순서를 직접 설명해 달라고 한다.",
+          "feedback": "서로의 이해를 맞추지만, 시험받는 느낌을 주지 않게 살펴야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "회의를 마치고 현장에 함께 가서 작업할 곳을 본다.",
+          "feedback": "눈으로 차이를 볼 수 있지만, 시작이 조금 늦어집니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "질문이 하나도 없는 회의는 잘된 회의일까요?",
+      "takeaway": "내가 아는 현장의 위험을 먼저 나눈다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        },
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "causeIds": [
+        "C3",
+        "C4"
+      ],
+      "attributeCodes": [
+        "CO1",
+        "WE1"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2014-0003_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "시험원이 착오로 시험 대상 옆의 다른 단자대에 시험 장비를 연결했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "전압이 낮아질 수 있는 작업인지 미리 살피는 검토가 미흡했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "비슷한 단자대가 나란히 있었지만 구별할 표시 같은 물리적 방벽이 없었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "주의사항이 전달되지 않았고, 감독할 사람은 다른 업무가 겹쳐 있었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "QA3",
+      "attributeName": "가정상황 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "rationale": "전압이 낮아질 일은 없다고 본 판단의 사전 검토가 미흡했다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "WP1",
+      "attributeName": "작업 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "rationale": "작업 현장에 구별 표시 같은 방벽이 없었다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "LA1",
+      "attributeName": "자원",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "rationale": "감독자에게 다른 업무가 겹쳐 감독할 수 없었다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "전에 잘 끝난 작업과 이번 작업의 다른 점을 적어 보았는가?",
+    "감독자가 다른 일을 겸하고 있지는 않은가?",
+    "협력사 직원에게 우리 현장만의 위험을 알려 주었는가?"
+  ],
+  "teamScenarios": [
+    "[가상] 감독자가 회의와 감독을 함께 맡게 되었습니다. 팀장에게 조정을 부탁하는 말을 연습해 봅니다.",
+    "[가상] 지난번에 성공한 작업 하나를 골라, 이번에 달라진 점을 세 가지 찾아봅니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "“전에도 했다”고 말하기 전에 달라진 점을 하나 찾아본다."
+    ],
+    "team": [
+      "작업 전 회의에서 이 현장만의 위험을 한 가지씩 나눈다."
+    ]
+  }
+}

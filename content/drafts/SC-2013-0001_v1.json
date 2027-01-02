@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2013-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "한울1호기-2013-01",
+    "officialTitle": "출력 고증가율 신호 발생에 의한 원자로 자동정지",
+    "title": "도면 위의 거꾸로 된 표시 하나 (한울1호기, 2013)",
+    "occurredAt": "2013-01-17",
+    "facility": "울진1호기(한울1호기)",
+    "lifecycle": "operation",
+    "operatingState": "100% 출력 운전 중",
+    "officialCauseCategory": "계측 결함",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2013-1",
+      "title": "출력 고증가율 신호 발생에 의한 원자로 자동정지 (2013-1)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=857",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "한울1호기-2013-01",
+      "title": "OPIS 사건 상세정보 (한울1호기-2013-01)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=857",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "출력을 재는 회로 하나의 전원을 끄고 부품을 바꾸던 중, 다른 회로에서도 이상 신호가 나와 원자로가 자동으로 멈췄다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "공급사가 설계도면을 고치면서 새 부품의 방향을 반대로 적었고, 설계를 확인하는 검토에서도 이를 찾지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "공급사의 성능시험은 예전 부품용 절차로 이루어져, 새로 더한 부품을 확인하는 항목이 들어 있지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "원전에서 교체 뒤의 이상 현상을 문의하자, 공급사는 도면을 다시 검토해 표기 오류를 찾고 고친 도면을 보냈다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "방향을 바로잡은 부품은 다시 검사하고 시험한 뒤 설치해야 했지만, 이 과정이 빠졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "8"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "두 회로의 이상 현상은 재현시험에서 그대로 나타나지 않아, 회로 특성 분석을 바탕으로 원인이 평가되었습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "가정상황 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA3"
+    },
+    {
+      "label": "문서화",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP3"
+    },
+    {
+      "label": "업무 책임의식",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PA2"
+    },
+    {
+      "label": "자만 방지",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA4"
+    },
+    {
+      "label": "투명한 정보 공유",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO3"
+    },
+    {
+      "label": "절차 준수",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP4"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 공급사의 성능시험은 예전 부품용 절차로 이루어졌습니다. 새로 더한 부품을 확인하는 항목이 없어서, 부품이 거꾸로 달린 것을 시험에서 찾지 못했습니다. [가상 장면] 당신은 개선한 장비의 시험 담당자입니다. 부품 하나가 새로 더해졌는데, 손에 든 시험표는 예전 장비용입니다. 예전 항목은 모두 합격했습니다.",
+      "prompt": "다음으로 무엇을 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "새로 바뀐 부분을 확인하는 항목이 있는지 먼저 살펴본다.",
+          "feedback": "시험이 늦어질 수 있지만, 합격이라는 말이 바뀐 부분까지 뜻하는지 확인하게 됩니다."
+        },
+        {
+          "id": "B",
+          "text": "합격 결과를 보내면서 예전 시험표를 썼다고 적어 둔다.",
+          "feedback": "사정을 숨기지 않는 점은 좋습니다. 하지만 받는 사람이 그 뜻을 놓칠 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "예전 항목을 한 번 더 시험해서 결과가 같은지 확인한다.",
+          "feedback": "결과는 더 믿을 만해집니다. 하지만 시험표에 없는 부분은 여러 번 해도 보이지 않습니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 시험이 바뀐 부분을 정말 보고 있는지 묻는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "우리가 쓰는 점검표 가운데 일이 바뀌었는데도 그대로인 것은 무엇일까요?",
+      "takeaway": "바뀐 것이 있으면 시험도 바꾼다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "QA3",
+        "WP3"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 도면을 고치면서 새 부품의 방향이 반대로 적혔습니다. 이 오류는 설계를 확인하는 검토 과정에서도 발견되지 않았습니다. [가상 장면] 당신은 도면 검토를 맡았습니다. 작성자는 경험이 많고 바뀐 곳은 작은 표시 하나입니다. 서명란에는 이미 두 사람의 이름이 있습니다.",
+      "prompt": "세 번째 검토자로서 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "앞선 두 사람에게 의견을 묻고 문제가 없으면 서명한다.",
+          "feedback": "앞사람이 본 것을 나눌 수 있습니다. 하지만 모두 같은 곳을 놓쳤다면 그대로 이어집니다."
+        },
+        {
+          "id": "B",
+          "text": "작성자에게 바뀐 곳의 설명을 듣고 이해되면 서명한다.",
+          "feedback": "바꾼 까닭을 알 수 있습니다. 하지만 설명이 맞아도 표시가 틀렸을 가능성은 남습니다."
+        },
+        {
+          "id": "C",
+          "text": "바뀐 표시를 근거 자료와 직접 맞추어 본 뒤 서명한다.",
+          "feedback": "작은 변경에 품이 들지만, 내 눈으로 확인한 만큼 서명의 뜻이 분명해집니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 앞선 서명에 기대지 않고 근거와 직접 맞추어 보는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "검토자가 여러 명일 때 오히려 덜 꼼꼼해지는 순간은 언제인가요?",
+      "takeaway": "내 서명에는 내가 본 것을 담는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "PA2",
+        "QA4"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 원전에서 이상 현상을 문의하자 공급사는 도면을 다시 살펴 오류를 찾았습니다. 다만 바로잡은 부품을 다시 검사하고 시험하는 과정은 빠진 채 설치되었습니다. [가상 장면] 새로 받은 물건이 예전 것보다 이상하게 움직입니다. 공급사에 연락하려는데, 쓰는 쪽의 잘못일지도 모른다는 말이 나옵니다.",
+      "prompt": "두 회사가 함께 원인을 찾으려면 무엇이 중요할까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "우리가 본 현상을 짐작을 섞지 않고 그대로 전하기",
+          "feedback": "상대가 정확히 판단하게 돕지만, 자료를 모으고 정리하는 시간이 필요합니다."
+        },
+        {
+          "id": "B",
+          "text": "누구 잘못인지 따지기 전에 자료부터 서로 나누기",
+          "feedback": "솔직한 대화를 열어 주지만, 나중에 책임을 분명히 하는 일도 잊지 않아야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "해결책을 받은 뒤에도 우리 쪽에서 다시 확인하기",
+          "feedback": "고친 뒤의 오류를 막아 주지만, 급할 때도 지킬 수 있게 미리 정해 두어야 합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "다른 회사나 부서에 “이상하다”고 알릴 때 망설이게 하는 것은 무엇인가요?",
+      "takeaway": "묻고, 나누고, 고친 것도 다시 확인한다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        },
+        {
+          "sourceId": "S1",
+          "page": "8"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "CO3",
+        "WP4"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2013-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "반대 방향으로 달린 부품의 고장 영향으로, 출력이 급히 변한 것 같은 신호가 나온 것으로 평가되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "도면을 고칠 때 방향이 반대로 표기되었고, 확인 검토에서 걸러지지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "바뀐 부분을 확인하는 항목이 시험에 없어서, 최종 시험에서도 오류를 찾지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "WP3",
+      "attributeName": "문서화",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "rationale": "도면의 정확한 표기와 확인 검토가 오류를 막는 바탕이기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "QA3",
+      "attributeName": "가정상황 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "rationale": "예전 시험으로 충분하다는 전제를 다시 살피는 일과 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "최근 바뀐 장비나 양식 가운데 점검표가 예전 그대로인 것이 있나요?",
+    "우리 팀의 검토자는 서명 전에 무엇과 맞추어 보나요?",
+    "급히 고친 물건을 다시 쓰기 전에 꼭 거치는 확인은 무엇인가요?"
+  ],
+  "teamScenarios": [
+    "[가상] 시험팀은 변경 신청서 옆에 ‘이 변경은 어떤 시험으로 확인하나요?’라는 칸을 만들었습니다.",
+    "[가상] 구매팀은 물건을 받은 뒤 이상한 점을 공급사와 바로 나누는 연락 양식을 마련했습니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "검토할 때 바뀐 곳 하나를 골라 근거 자료와 직접 맞추어 봅니다."
+    ],
+    "team": [
+      "무엇인가 바뀌면 시험과 점검 항목도 함께 바꿀지 이야기합니다."
+    ]
+  }
+}

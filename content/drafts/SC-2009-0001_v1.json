@@ -1,0 +1,375 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2009-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "월성2호기-2009-09",
+    "officialTitle": "월성 2호기 계획예방정비 기간 중 역전력계전기 오작동에 의한 스위치야드차단기 개방으로 소외전원상실 및 예비디젤발전기 #2 기동",
+    "title": "바뀐 시작 조건, 그대로인 계획 (월성2호기, 2009)",
+    "occurredAt": "2009-09-03",
+    "facility": "월성2호기",
+    "lifecycle": "operation",
+    "operatingState": "계획예방정비를 위한 정지 중",
+    "officialCauseCategory": "전기 결함",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2009-9",
+      "title": "월성 2호기 계획예방정비 기간 중 역전력계전기 오작동에 의한 스위치야드차단기 개방으로 소외전원상실 및 예비디젤발전기 #2 기동 (2009-9)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=798",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "월성2호기-2009-09",
+      "title": "OPIS 사건 상세정보 (월성2호기-2009-09)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=798",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "정비를 위해 멈춰 있던 발전소에서 보호장치가 잘못 작동해, 외부에서 들어오던 전기가 끊겼다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "3"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "기다리던 예비발전기가 자동으로 켜져 전기를 공급했고, 발전소는 안전한 상태를 유지했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "점검에 필요한 시작 조건이 바뀌었지만, 점검원·감독자·운전원은 이를 다시 확인하지 않고 점검을 진행했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "서로 다른 설비 상태가 필요한 작업이 함께 승인되었고, 작업 문서와 공정표의 일정도 서로 달랐다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "조사기관은 원전운영자가 설비 쪽 원인을 중심으로 분석했고, 작업관리 쪽 원인은 충분히 분석하지 않았다고 보았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "시작 조건이 바뀐 사실이 각 담당자에게 어떻게 전해졌는지는 보고서에서 확인하지 못했습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "작업 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP1"
+    },
+    {
+      "label": "업무 소통",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO1"
+    },
+    {
+      "label": "문제 평가",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI2"
+    },
+    {
+      "label": "자체 진단",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL2"
+    },
+    {
+      "label": "가정상황 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA3"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 보고서는 서로 다른 설비 상태가 필요한 작업이 승인되었고, 작업 문서마다 일정이 달랐던 점을 사건을 부른 조건으로 보았습니다. [가상 장면] 당신은 여러 팀의 일을 한 장에 모으는 계획 담당자입니다. 한 작업은 전기를 꺼야 하고 다른 작업은 켜야 하는데, 같은 오전에 잡혀 있습니다. 두 팀 모두 일정이 빠듯합니다.",
+      "prompt": "이 일정표를 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "겹친 사실을 두 팀장에게 알리고, 현장에서 순서를 맞추게 한다.",
+          "feedback": "현장 사정을 잘 살릴 수 있지만, 말로 정한 순서는 다른 팀에 전해지지 않을 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "더 급한 작업을 오전에 두고, 다른 작업은 오후로 옮겨 놓는다.",
+          "feedback": "겹침은 빨리 풀리지만, 오후에도 필요한 조건이 맞는지는 아직 모릅니다."
+        },
+        {
+          "id": "C",
+          "text": "두 작업에 필요한 조건을 팀들과 맞춰 보고 일정을 다시 짠다.",
+          "feedback": "회의 시간이 들지만, 시간뿐 아니라 설비 상태까지 함께 맞출 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 작업마다 필요한 조건을 함께 맞춰 보는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "우리 일정표는 시간 말고 무엇을 더 보여 주어야 할까요?",
+      "takeaway": "시간표와 함께 조건표도 맞춘다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "WP1",
+        "CO1"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 원전운영자는 설비에서 원인을 찾았습니다. 조사기관은 작업을 계획하고 관리한 쪽의 원인은 충분히 분석되지 않았다고 판단했습니다. [가상 장면] 당신은 사고 보고서의 검토자입니다. 초안에는 고장 난 부품과 교체 계획이 자세히 있습니다. 그런데 그 작업이 왜 그날 그렇게 잡혔는지는 한 줄뿐입니다.",
+      "prompt": "검토 의견을 어떻게 내시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "작업이 계획되고 승인된 과정도 조사해 보고서에 더하게 한다.",
+          "feedback": "보고서는 늦어지지만, 부품을 바꿔도 남을 수 있는 원인을 찾을 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "부품 교체를 먼저 승인하고, 작업 과정은 다음 회의에서 다룬다.",
+          "feedback": "급한 조치는 빨라지지만, 다음 회의에서 관심이 식을 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "부품 분석을 다른 전문가에게 보여, 빠진 내용이 없는지 묻는다.",
+          "feedback": "기술 분석은 탄탄해지지만, 일하는 방식의 문제는 그대로 남을 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 부품과 함께 일하는 과정도 살피는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "고장 난 부품을 찾은 뒤에도 ‘왜’를 한 번 더 물으려면 무엇이 필요할까요?",
+      "takeaway": "부품을 찾은 뒤에도 왜를 한 번 더 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "PI2",
+        "CL2"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 점검에 필요한 시작 조건이 바뀌었지만, 이를 다시 확인하지 않은 채 점검이 진행되었습니다. [가상 장면] 당신의 팀은 일주일 전에 세운 계획대로 아침마다 일을 시작합니다. 그사이 현장 상황이 바뀌는 일이 잦아졌습니다. 바뀐 점을 놓치지 않을 방법을 하나 정하려 합니다.",
+      "prompt": "계획 뒤에 바뀐 조건을 알아차리려면 무엇이 좋을까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "일을 시작하기 직전에 시작 조건을 함께 소리 내어 읽기",
+          "feedback": "바로 그 순간의 상태를 확인하지만, 날마다 하면 습관처럼 읽고 지나칠 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "조건이 바뀌면 관련된 모든 팀에 바로 알림을 보내기",
+          "feedback": "멀리 있는 팀도 알 수 있지만, 알림이 많아지면 중요한 것이 묻힐 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "일정표의 작업마다 꼭 필요한 조건을 나란히 적어 두기",
+          "feedback": "누구나 미리 볼 수 있지만, 조건이 바뀔 때마다 표를 고쳐야 쓸모가 있습니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "어제는 맞았지만 오늘은 아닐 수 있는 조건에는 무엇이 있나요?",
+      "takeaway": "시작 직전에 오늘의 조건을 다시 본다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "QA3",
+        "WP1"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2009-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "발전기 부품을 점검하던 중 보호장치가 작동했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "root",
+      "summary": "정비 기간의 작업을 계획하고 조정하는 관리가 알맞지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "바뀐 시작 조건을 점검 전에 다시 확인하지 않았다. 보고서는 이를 직접 원인은 아니지만 중요한 기여 원인으로 보았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "비슷한 사건에서 배울 점을 찾아 반영하는 일이 부족했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "WP1",
+      "attributeName": "작업 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "rationale": "서로 영향을 주는 작업을 계획하고 조정하는 일과 이어진다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "QA3",
+      "attributeName": "가정상황 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "rationale": "처음 계획할 때의 조건이 지금도 맞는지 확인하는 일과 이어진다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "CL1",
+      "attributeName": "운전 경험",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "rationale": "다른 사건의 교훈을 내 작업에 반영하는 일과 이어진다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "지금 계획에서 세운 날과 달라진 조건은 무엇인가요?",
+    "같은 시간에 잡힌 작업이 서로 반대되는 조건을 요구하지 않나요?",
+    "최근 사건 분석에서 일하는 방식의 원인도 다루었나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 학교 축제 준비팀이 같은 시간에 강당 불을 꺼야 하는 팀과 켜야 하는 팀의 일정을 맞춰 봅니다.",
+    "[가상] 배달 회사가 고장 난 차만 고치면 되는지, 배차 방식도 볼지 토론합니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "일을 시작하기 전에 ‘계획과 달라진 점이 있나요?’라고 한 번 묻습니다."
+    ],
+    "team": [
+      "일정표에 작업마다 필요한 시작 조건을 한 칸씩 더합니다."
+    ]
+  }
+}

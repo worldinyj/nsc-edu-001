@@ -1,0 +1,354 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2000-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "고리1호기-2000-02",
+    "officialTitle": "계획예방정비중 증기발생기 저저 수위 시험신호에 의한 원자로 정지",
+    "title": "안내서가 비워 둔 한 줄 (고리1호기, 2000)",
+    "occurredAt": "2000-11-17",
+    "facility": "고리1호기",
+    "lifecycle": "operation",
+    "operatingState": "계획예방정비 중 특성시험을 위한 출력 상승 중",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사고·고장 보고서(요약본)",
+      "documentId": "00-001-00",
+      "title": "계획예방정비중 증기발생기 저저 수위 시험신호에 의한 원자로 정지 (00-001-00)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=571",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "고리1호기-2000-02",
+      "title": "OPIS 사건 상세정보 (고리1호기-2000-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=571",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "정비 기간에 출력을 올리며 펌프를 시험하던 순간, 시험용 신호 때문에 원자로가 자동으로 멈추었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "시험 절차서에 펌프를 켜는 방법이 명확하게 적혀 있지 않았고, 운전원은 시험용 신호를 만들어 펌프를 켰다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "운전원은 그 신호를 만들면 원자로 정지 신호도 함께 생긴다는 점을 알지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "원자로는 안전하게 정지 상태를 유지했고, 발전소 안팎에 미친 방사선의 영향은 없었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "보고서는 절차서를 구체적으로 써서 조작하는 사람의 짐작으로 기기가 조작되지 않게 해야 한다는 교훈을 남겼다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "이 문서는 원전운영자가 낸 사고·고장 보고서로, 조사기관의 평가는 담겨 있지 않습니다.",
+    "문서 일부의 글자가 깨져 사건 당시 출력 수치를 확실히 확인하지 못해 적지 않았습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "문서화",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP3"
+    },
+    {
+      "label": "업무 책임의식",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PA2"
+    },
+    {
+      "label": "불확실성 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA2"
+    },
+    {
+      "label": "업무 소통",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO1"
+    },
+    {
+      "label": "교육 훈련",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL4"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 시험 절차서에는 펌프를 켜는 방법이 명확하게 적혀 있지 않았습니다. 운전원은 시험용 신호를 만들어 펌프를 켰고, 그때 원자로가 멈추었습니다. [가상 장면] 당신은 새로 온 직원입니다. 안내서에는 ‘장비를 켠다’라고만 적혀 있는데, 켜는 방법은 두 가지로 보입니다. 선배는 가까운 곳에서 다른 일을 하고 있습니다.",
+      "prompt": "장비를 켜기 전에 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "더 자주 쓰이는 방법으로 켜고, 그 방법을 안내서에 적어 둔다.",
+          "feedback": "다음 사람을 생각한 행동이지만, 자주 쓰는 방법이 지금도 맞는지는 모릅니다."
+        },
+        {
+          "id": "B",
+          "text": "선배에게 맞는 방법을 묻고, 안내서가 모호하다는 점도 알린다.",
+          "feedback": "일하는 선배를 부르는 부담이 있지만, 나와 다음 사람의 짐작을 함께 줄입니다."
+        },
+        {
+          "id": "C",
+          "text": "두 방법의 차이를 다른 자료에서 찾아보고, 맞는 쪽을 골라 켠다.",
+          "feedback": "스스로 배우는 힘이 되지만, 혼자 내린 해석을 맞춰 볼 사람이 없습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 짐작 대신 묻고 모호한 안내서도 알리는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "안내서가 모호하다고 말한 신입에게 우리 팀은 어떻게 답하나요?",
+      "takeaway": "두 가지로 읽히면 묻고, 고치자고 말한다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        },
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "WP3",
+        "PA2"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 운전원은 펌프를 켜려고 만든 신호가 원자로 정지 신호도 함께 일으킨다는 점을 알지 못했습니다. [가상 장면] 당신은 장비 시험 준비 회의에서 검토를 맡았습니다. 순서와 준비물은 잘 정리되어 있습니다. 그런데 이 시험이 다른 장비에 미칠 영향은 아무도 말하지 않습니다.",
+      "prompt": "검토자로서 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "발표를 끝까지 듣고, 회의록에 영향도 검토하자고 적어 둔다.",
+          "feedback": "의견이 기록으로 남지만, 시험 전에 누군가 읽고 움직일지는 알 수 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "시험 경험이 많은 담당자를 믿고, 비상 연락망을 다시 살핀다.",
+          "feedback": "만일에 대비할 수 있지만, 경험 많은 사람도 모르는 영향은 남습니다."
+        },
+        {
+          "id": "C",
+          "text": "시험할 때 함께 움직일 장비가 있는지, 회의에서 바로 묻는다.",
+          "feedback": "회의가 길어질 수 있지만, 시작하기 전에 모두가 함께 생각할 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 말하지 않은 영향을 시험 전에 묻는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "회의에서 아무도 말하지 않는 것을 물을 때 무엇이 망설여지나요?",
+      "takeaway": "시험 전에 ‘또 무엇이 움직이나요?’를 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "QA2",
+        "CO1"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 보고서는 절차서를 구체적으로 써서, 조작하는 사람의 짐작으로 기기가 조작되지 않게 해야 한다는 교훈을 남겼습니다. [가상 장면] 당신의 팀은 함께 쓰는 안내서를 고치고 있습니다. 읽는 사람마다 다르게 이해하는 문장이 여러 개 나왔습니다. 어떤 방법으로 고칠지 의견을 나눕니다.",
+      "prompt": "누가 읽어도 같은 행동을 하게 하려면 무엇이 좋을까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "처음 보는 사람이 읽고 그대로 따라 해 보게 하기",
+          "feedback": "쓴 사람이 못 본 빈틈을 찾지만, 안전하게 연습할 자리를 마련해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "하면 안 되는 일을 눈에 잘 띄게 따로 적어 두기",
+          "feedback": "위험한 행동을 막아 주지만, 금지 문구가 많아지면 눈에 덜 들어옵니다."
+        },
+        {
+          "id": "C",
+          "text": "왜 그렇게 해야 하는지 이유를 한 줄씩 덧붙이기",
+          "feedback": "뜻을 알고 움직이게 하지만, 글이 길어져 할 일이 묻힐 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "내가 쓴 안내서를 다른 사람이 다르게 읽은 적이 있나요?",
+      "takeaway": "쓴 사람보다 읽는 사람의 눈으로 고친다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "WP3",
+        "CL4"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2000-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "펌프를 켜려고 만든 시험용 신호가 원자로를 멈추는 신호로도 작용했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "root",
+      "summary": "시험 절차서에 펌프를 켜는 방법이 명확하게 적혀 있지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "root",
+      "summary": "운전원이 시험용 신호가 원자로 정지 신호도 함께 일으킨다는 점을 알지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "WP3",
+      "attributeName": "문서화",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ],
+      "rationale": "누가 읽어도 같은 뜻이 되도록 문서를 쓰는 일과 이어진다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "CL4",
+      "attributeName": "교육 훈련",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "4"
+        }
+      ],
+      "rationale": "시험 전에 그 영향을 배우고 준비하는 일과 이어진다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "우리 안내서에 두 가지로 읽히는 문장이 있나요?",
+    "시험이나 점검을 할 때 함께 움직이는 장비를 미리 살피나요?",
+    "모호한 문장을 본 사람은 누구에게 알리면 되나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 과학 실험반이 ‘불을 켠다’라고만 적힌 안내서를 처음 온 친구도 알 수 있게 고쳐 봅니다.",
+    "[가상] 방송실에서 마이크를 시험할 때 어디까지 소리가 나가는지 미리 확인해 봅니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "오늘 읽은 안내서에서 모호한 문장 하나를 찾아 알립니다."
+    ],
+    "team": [
+      "안내서를 고치면 처음 읽는 사람에게 한 번 읽혀 봅니다."
+    ]
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2011-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "고리3호기-2011-06",
+    "officialTitle": "고리 3호기 계획예방정비 중 인적오류로 인한 지락으로 고리 3,4호기 안전모선 저전압 및 비상디젤발전기 기동",
+    "title": "발판이 남아 있던 다른 구역 (고리3·4호기, 2011)",
+    "occurredAt": "2011-04-19",
+    "facility": "고리3·4호기",
+    "lifecycle": "operation",
+    "operatingState": "3호기는 계획예방정비 중, 4호기는 출력 운전 중",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2011-07",
+      "title": "고리 3호기 계획예방정비 중 인적오류로 인한 지락으로 고리 3,4호기 안전모선 저전압 및 비상디젤발전기 기동 (2011-07)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=822",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "고리3호기-2011-06",
+      "title": "OPIS 사건 상세정보 (고리3호기-2011-06)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=822",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "3호기에서 전기 설비를 살피고 청소하던 중 순간적인 전기 사고가 났다. 두 호기의 안전 설비에 전기가 끊겨 비상발전기가 움직였다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "작업 장소를 판단하는 과정에서 착오가 있어, 전기를 끊은 구역이 아니라 전기가 흐르는 구역을 점검하도록 지시되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "작업할 때 감독자와 작업조장은 현장에 없었고 작업자 3명만 있었다. 감독자는 작업 내용을 보고받지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "앞선 작업 때 놓은 임시 발판이 치워지지 않고 남아 있었다. 작업자 3명 중 2명은 다른 지역에서 왔고, 1명은 경력 4개월의 인턴사원이었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "작업자를 보호하려고 해 둔 조치 때문에 4호기 비상발전기 한 대가 전기를 바로 보내지 못하는 상태였지만, 이를 미리 알지 못한 것으로 판단되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "8"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "남아 있던 임시 발판이 작업 장소 판단에 구체적으로 어떻게 작용했는지는 보고서에 자세히 나오지 않습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "업무 소통",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO1"
+    },
+    {
+      "label": "불확실성 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA2"
+    },
+    {
+      "label": "현장 순시",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA2"
+    },
+    {
+      "label": "역할, 책임 및 권한",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA6"
+    },
+    {
+      "label": "변화 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA5"
+    },
+    {
+      "label": "투명한 정보 공유",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO3"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 전기를 끊은 구역이 아니라 전기가 흐르는 구역을 점검하도록 잘못 지시되었습니다. 그 구역에는 앞선 작업 때 놓은 임시 발판이 그대로 남아 있었습니다. [가상 장면] 당신은 다른 지역에서 온 협력사 작업자입니다. 안내받은 곳에는 발판이 이미 놓여 있습니다. 그런데 작업표의 구역 이름과 벽에 적힌 이름이 조금 다릅니다.",
+      "prompt": "어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "다르다고 바로 말하고 지시한 사람과 현장에서 맞춰 본다.",
+          "feedback": "시작이 늦어지지만, 낯선 사람의 눈에 보인 차이가 확인으로 이어집니다."
+        },
+        {
+          "id": "B",
+          "text": "발판이 준비된 곳이니 동료에게 알리고 준비를 시작한다.",
+          "feedback": "동료와 나눈 점은 좋습니다. 하지만 준비된 모습이 맞는 장소라는 증거는 아닙니다."
+        },
+        {
+          "id": "C",
+          "text": "작업표를 다시 읽고 구역 배치도와 견주어 스스로 정한다.",
+          "feedback": "자료를 찾는 태도는 좋습니다. 하지만 낯선 곳에서 혼자 내린 판단은 틀릴 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 낯선 사람이라도 다른 점을 바로 말해 함께 맞춰 보는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "새로 온 사람이 “여기가 맞나요?”라고 물었을 때 우리는 어떻게 답하고 있나요?",
+      "takeaway": "준비된 모습보다 이름을 먼저 맞춘다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        },
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "causeIds": [
+        "C1",
+        "C3"
+      ],
+      "attributeCodes": [
+        "CO1",
+        "QA2"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 작업할 때 감독자와 작업조장은 현장에 없었고 작업자 세 명만 있었습니다. 감독자는 실제로 어떤 작업을 하는지 보고받지 못했습니다. [가상 장면] 당신은 여러 협력사의 일을 맡은 감독자입니다. 한 조장이 “늘 하던 일이라 저희끼리 시작하겠습니다”라고 전화합니다. 현장은 걸어서 10분 거리입니다.",
+      "prompt": "감독자로서 어떻게 답하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "믿고 맡기되 끝나면 사진과 함께 결과를 알려 달라고 한다.",
+          "feedback": "서로 믿는 마음이 담깁니다. 하지만 시작이 잘못되었다면 끝난 뒤에야 알게 됩니다."
+        },
+        {
+          "id": "B",
+          "text": "장소와 위험을 현장에서 함께 확인한 뒤에 시작하자고 한다.",
+          "feedback": "오가는 시간이 들지만, 말이 아니라 실제 장소를 보며 서로의 이해를 맞출 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "전화로 장소와 순서를 하나씩 확인한 뒤에 시작하게 한다.",
+          "feedback": "짧은 시간에 확인할 수 있습니다. 하지만 서로 다른 곳을 떠올려도 알아채기 어렵습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 시작하기 전에 현장에서 함께 확인하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "감독자의 현장 방문이 감시가 아니라 도움으로 느껴지려면 무엇이 필요할까요?",
+      "takeaway": "시작 전 10분, 현장에서 함께 본다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "LA2",
+        "LA6"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 작업자를 보호하려고 해 둔 조치 때문에 4호기 비상발전기 한 대가 전기를 바로 보내지 못하는 상태였습니다. 이 영향은 미리 파악되지 못한 것으로 판단되었습니다. [가상 장면] 당신의 팀은 안전을 위해 장비 하나를 며칠 동안 빼 두려 합니다. 그 장비가 옆 팀의 일과도 이어져 있는지는 아무도 자신 있게 말하지 못합니다.",
+      "prompt": "다른 곳에 줄 영향을 찾는 데 무엇이 가장 도움이 될까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "영향을 받을 수 있는 팀을 불러 함께 살피기",
+          "feedback": "서로 모르던 연결을 찾게 하지만, 누구를 불러야 할지부터 빠뜨릴 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "평소와 달라지는 점을 한 장에 그려 보기",
+          "feedback": "한눈에 전체를 보게 하지만, 그리는 사람이 모르는 연결은 그림에도 나오지 않습니다."
+        },
+        {
+          "id": "C",
+          "text": "빼 두기 전에 안전한 방법으로 시험해 보기",
+          "feedback": "숨은 영향을 실제로 확인하지만, 시험 자체의 위험과 시간을 먼저 따져야 합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "한쪽을 안전하게 하려던 일이 다른 쪽에 영향을 준 경험이 있나요?",
+      "takeaway": "안전 조치도 옆에 미칠 영향을 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "8"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "LA5",
+        "CO3"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2011-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "점검할 대상을 잘못 판단한 작업 지시로 전기가 흐르는 설비에서 작업이 이루어졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "작업을 관리하고 감독하는 일과 정비 절차서를 지키는 일이 부족했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "다른 구역 작업 때 놓은 임시 발판이 그대로 남아 있었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "그날 저녁까지 작업을 끝내야 한다는 심리적 압박이 있었던 것으로 판단되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "LA2",
+      "attributeName": "현장 순시",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "rationale": "위험한 작업의 현장을 감독자가 직접 살피는 일과 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "WP1",
+      "attributeName": "작업 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "7"
+        }
+      ],
+      "rationale": "끝난 작업의 임시 시설을 정리해 다음 작업의 혼동을 줄이는 일과 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "작업이 끝난 뒤 남은 발판이나 표지를 치우는 일은 누가 맡나요?",
+    "다른 지역이나 회사에서 온 사람에게 현장을 직접 보여 주며 안내하나요?",
+    "안전을 위해 잠시 바꾼 상태를 옆 팀도 알고 있나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 정비팀은 작업을 마칠 때 임시로 놓은 것을 치웠는지 사진으로 나누기로 했습니다.",
+    "[가상] 협력사 팀은 처음 온 사람이 구역 이름을 직접 읽어 본 뒤 일을 시작하게 했습니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "작업표에 적힌 이름과 현장에 적힌 이름을 눈으로 직접 맞추어 봅니다."
+    ],
+    "team": [
+      "일을 시작하기 전에 지시한 사람과 작업할 사람이 현장에서 장소를 함께 확인합니다."
+    ]
+  }
+}

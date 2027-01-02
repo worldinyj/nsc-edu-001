@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-1997-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "한울2호기-1997-02",
+    "officialTitle": "비상정지 논리시험중 Block Relay 접점불량에 의한 정지차단기 개방으로 원자로정지",
+    "title": "꺼져 있던 표시등 (한울2호기, 1997)",
+    "occurredAt": "1997-01-17",
+    "facility": "울진2호기(한울2호기)",
+    "lifecycle": "operation",
+    "operatingState": "출력 운전 중 시험",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사고·고장 보고서(요약본)",
+      "documentId": "1502-97-02",
+      "title": "비상정지 논리시험중 Block Relay 접점불량에 의한 정지차단기 개방으로 원자로정지 (1502-97-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=467",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "한울2호기-1997-02",
+      "title": "OPIS 사건 상세정보 (한울2호기-1997-02)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=467",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "출력 운전 중 시험을 하다가 정지차단기가 열렸지만 알지 못했고, 시험을 마친 뒤 이어진 조작으로 원자로가 정지되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "차단기가 열린 사실은 전산기록지에 남아 있었지만, 1시간 20분가량 그 기록을 알아채지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "차단기 상태표시등은 전구가 고장 나 있었고, 발전이 멈출까 걱정해 그대로 두었다고 보고서에 적혀 있다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "시험절차서에는 시험 뒤 계통을 원래대로 되돌리는 절차가 빠져 있었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "보고서 사본에는 시설 이름이 보이지 않아 OPIS 기록의 발생 시각과 사건 내용으로 확인했습니다.",
+    "글자가 깨진 부분이 있어 부품 점검과 관련된 세부 내용은 확인하지 못했습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "문제 파악",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI1"
+    },
+    {
+      "label": "안전중시 업무환경 정책",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "RC1"
+    },
+    {
+      "label": "의견 존중",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WE2"
+    },
+    {
+      "label": "불확실성 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA2"
+    },
+    {
+      "label": "문서화",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP3"
+    },
+    {
+      "label": "절차 준수",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP4"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 차단기의 상태표시등은 전구가 고장 나 있었습니다. 보고서에는 발전이 멈출까 걱정해 그대로 두었다고 적혀 있습니다. [가상 장면] 당신은 교대 근무를 시작하며 꺼진 표시등을 봅니다. 앞 근무자는 “전구만 나갔어요. 바꾸다가 설비가 멈출까 봐 그냥 두고 있어요”라고 말합니다.",
+      "prompt": "근무를 이어받으며 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "꺼진 표시등을 문제로 올리고, 그동안 상태를 볼 방법을 정한다.",
+          "feedback": "바로 고치지 못해도, 모두가 보이지 않는 곳을 알고 대비합니다."
+        },
+        {
+          "id": "B",
+          "text": "다음에 설비가 쉬는 날 바꾸도록 달력에 표시하고 이어받는다.",
+          "feedback": "고칠 때를 잡는 일은 좋지만, 그날까지는 상태를 볼 수 없습니다."
+        },
+        {
+          "id": "C",
+          "text": "표시등 옆에 ‘전구 고장’ 쪽지를 붙여 다음 근무자에게 알린다.",
+          "feedback": "오해는 줄지만, 쪽지가 익숙해지면 고장도 당연해질 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 보이지 않는 상태를 문제로 알리고 대신 확인할 방법을 정하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "고치기가 부담스러워 그대로 두고 있는 작은 고장은 무엇인가요?",
+      "takeaway": "꺼진 표시등도 알려야 할 신호다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "PI1",
+        "RC1"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 차단기가 열린 사실은 전산기록지에 남아 있었습니다. 하지만 1시간 20분가량 그 기록을 알아채지 못한 채 시험이 이어졌습니다. [가상 장면] 당신은 시험팀의 책임자입니다. 시험 항목은 모두 ‘통과’이고 다음 팀이 기다립니다. 그때 막내 직원이 “기록지에 못 보던 줄이 하나 있어요”라고 말합니다.",
+      "prompt": "책임자로서 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "기록지를 챙겨 두게 하고, 보고서를 쓸 때 함께 확인한다.",
+          "feedback": "기록은 남지만, 다음 팀은 달라진 상태를 모르고 시작할 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "마무리를 잠시 미루고, 그 줄의 뜻을 팀이 함께 확인한다.",
+          "feedback": "다음 팀이 기다리지만, 작은 발견을 다음 일 전에 풀 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "통과 결과를 다음 팀에 넘기며, 낯선 줄도 있었다고 전한다.",
+          "feedback": "정보를 나누지만, 뜻을 모르는 숙제를 넘겨주게 될 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 막내 직원의 발견을 다음 일로 넘어가기 전에 함께 푸는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "막내 직원이 “이상해요”라고 말했을 때 우리 팀의 첫마디는 무엇인가요?",
+      "takeaway": "낯선 기록 한 줄도 넘기기 전에 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "causeIds": [
+        "C2",
+        "C3"
+      ],
+      "attributeCodes": [
+        "WE2",
+        "QA2"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 시험절차서에는 시험이 끝난 뒤 계통을 원래대로 되돌리는 절차가 빠져 있었습니다. 사건 뒤 절차서를 보완했습니다. [가상 장면] 당신의 팀은 일하는 순서를 적은 안내서를 새로 씁니다. 시작과 진행은 자세한데, 끝부분에는 “정리하고 마친다”라는 한 줄만 있습니다.",
+      "prompt": "끝맺음을 분명하게 하려면 무엇이 가장 도움이 될까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "마친 뒤의 바른 모습을 사진이나 그림으로 넣기",
+          "feedback": "한눈에 비교되지만, 설비가 바뀌면 그림도 새로 고쳐야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "처음 읽는 사람에게 안내서대로 마쳐 보게 하기",
+          "feedback": "빠진 곳이 잘 드러나지만, 안전한 연습 자리가 필요합니다."
+        },
+        {
+          "id": "C",
+          "text": "이어서 일할 사람에게 확인할 점을 물어 적기",
+          "feedback": "받는 쪽의 눈을 담지만, 서로 이야기할 시간을 내야 합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "우리 일에서 ‘끝났다’는 말은 정확히 어떤 상태를 뜻하나요?",
+      "takeaway": "일의 끝은 원래 상태를 확인할 때다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "causeIds": [
+        "C4"
+      ],
+      "attributeCodes": [
+        "WP3",
+        "WP4"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-1997-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "신호를 전하는 부품의 접점이 불량해, 막혀 있어야 할 정지 신호가 막히지 않았고 차단기가 열렸다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "표시등이 고장 난 채였고 기록도 바로 살피지 못해, 차단기가 열린 것을 알아채기 어려웠다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "classificationStatus": "대책 등에서 거꾸로 읽은 추정. 보고서가 원인으로 확정하지 않음"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "시험을 마친 뒤 다음 조작을 할 때 차단기의 실제 상태를 현장에서 확인하지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "classificationStatus": "대책 등에서 거꾸로 읽은 추정. 보고서가 원인으로 확정하지 않음"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "시험 뒤 원래 상태로 되돌리는 절차가 절차서에 없었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "classificationStatus": "대책 등에서 거꾸로 읽은 추정. 보고서가 원인으로 확정하지 않음"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "PI1",
+      "attributeName": "문제 파악",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "rationale": "고장 난 표시등이라는 작은 문제를 드러내는 일과 관련되기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "QA2",
+      "attributeName": "불확실성 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "rationale": "다음 일을 하기 전 실제 상태를 확인하는 일과 관련되기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "WP3",
+      "attributeName": "문서화",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "2"
+        }
+      ],
+      "rationale": "일을 마무리하는 단계가 문서에 빠져 있었기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "지금 꺼져 있거나 고장 난 표시등은 누가 알고 있나요?",
+    "시험 중 자동으로 남는 기록은 누가 언제 보나요?",
+    "우리 안내서에는 일을 끝내는 순서도 적혀 있나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 작업 안내서를 하나 골라 시작, 진행, 마무리 가운데 어느 부분이 얇은지 찾아봅니다.",
+    "[가상] 막내 직원이 낯선 기록을 발견한 장면을 두고 책임자의 첫마디를 연습해 봅니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "고장 난 표시등을 보면 그날 안에 알립니다."
+    ],
+    "team": [
+      "일을 마치기 전 기록에서 처음 보는 내용이 있는지 함께 봅니다."
+    ]
+  }
+}

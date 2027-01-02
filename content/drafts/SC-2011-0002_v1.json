@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2011-0002",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "고리2호기-2011-08",
+    "officialTitle": "원자로냉각재펌프 정지로 인한 원자로 자동정지",
+    "title": "너무 예민했던 보호장치 (고리2호기, 2011)",
+    "occurredAt": "2011-06-21",
+    "facility": "고리2호기",
+    "lifecycle": "operation",
+    "operatingState": "100% 출력 운전 중",
+    "officialCauseCategory": "전기 결함",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "사건조사보고서",
+      "documentId": "2011-08",
+      "title": "원자로냉각재펌프 정지로 인한 원자로 자동정지 (2011-08)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=823",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "OPIS 사건 상세정보",
+      "documentId": "고리2호기-2011-08",
+      "title": "OPIS 사건 상세정보 (고리2호기-2011-08)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=823",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "바깥 송전선에 비닐이 붙어 순간적인 전기 이상이 생겼고, 보호장치가 반응해 큰 펌프가 멈추면서 원자로가 자동으로 정지했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "3"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "업계 기준과 제작사 안내서의 권고에는 없던 즉시 반응 기능을 설계사가 보호장치에 넣었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "5"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "2008년 고리1호기에서도 설계를 바꾸며 정한 설정값 문제로 비슷한 사건이 있었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "고장 나면 발전소가 멈출 수 있는 기기가 일반 기기와 똑같이 관리되었고, 2008년 사건의 교훈도 충분히 반영되지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "사건 뒤 최근의 설계 변경 60건을 모두 다시 확인하여 도면 표기 오류와 관련된 1건을 찾았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "보고서는 기여원인과 근본원인을 나누지 않고 함께 적었으므로, 여기서는 모두 기여원인으로 표시했습니다.",
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "운전 경험",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL1"
+    },
+    {
+      "label": "문제 해결",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI3"
+    },
+    {
+      "label": "의사결정 근거",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO2"
+    },
+    {
+      "label": "변화 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA5"
+    },
+    {
+      "label": "작업 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP1"
+    },
+    {
+      "label": "투명한 정보 공유",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO3"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 이 사건에 앞서 2008년 고리1호기에서도 설정값 문제로 비슷한 사건이 있었습니다. 보고서는 그 교훈이 충분히 반영되지 않았다고 평가했습니다. [가상 장면] 당신은 사례 학습 담당자입니다. 몇 년 전 이웃 공장에서 일어난 일의 보고서가 우리에게도 와 있습니다. 그런데 기록에는 ‘읽음’ 표시만 남아 있습니다.",
+      "prompt": "이 보고서로 무엇을 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "보고서를 모두에게 다시 보내고 읽었는지 확인한다.",
+          "feedback": "많은 사람이 알게 됩니다. 하지만 읽은 것만으로 우리 설비가 달라지지는 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "안전 회의에서 요약해 들려주고 느낀 점을 나눈다.",
+          "feedback": "함께 생각할 기회가 됩니다. 하지만 누가 무엇을 바꿀지 정하지 않으면 이야기로 끝납니다."
+        },
+        {
+          "id": "C",
+          "text": "우리 설비에 같은 조건이 있는지 찾고 할 일을 정한다.",
+          "feedback": "설비를 살피는 품이 들지만, 남의 경험이 우리 일의 변화로 이어집니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 다른 곳의 경험을 우리 설비의 점검과 행동으로 옮기는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "최근에 읽은 사례 가운데 실제로 우리 일을 바꾼 것은 무엇인가요?",
+      "takeaway": "‘읽음’ 다음에는 ‘우리는?’을 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        },
+        {
+          "sourceId": "S1",
+          "page": "9"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "CL1",
+        "PI3"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 업계 기준과 제작사 권고에는 없던 즉시 반응 기능이 설계 과정에서 보호장치에 들어갔습니다. 짧은 전기 이상에도 장치가 반응해 펌프가 멈췄습니다. [가상 장면] 당신은 설계 변경안을 받아 보는 담당자입니다. 제작사 안내서에 없는 보호 기능이 하나 더 들어 있습니다. 설계사는 더 안전해진다고 말합니다.",
+      "prompt": "변경안을 어떻게 다루시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "안전을 더하는 기능이니 받아들이고 까닭을 기록해 둔다.",
+          "feedback": "나중에 까닭을 찾아볼 수 있습니다. 하지만 더한 기능이 다른 문제를 만들지 살피지 못합니다."
+        },
+        {
+          "id": "B",
+          "text": "왜 더했는지 근거를 묻고 다른 전문가의 검토도 받는다.",
+          "feedback": "결정이 늦어지지만, 좋은 뜻으로 더한 기능의 다른 영향까지 살필 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "안내서에 없는 기능은 빼고 다시 보내 달라고 요청한다.",
+          "feedback": "기준을 지키는 데 도움이 됩니다. 하지만 꼭 필요한 까닭이 있었다면 놓칠 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 근거를 묻고 다른 눈으로 한 번 더 살피는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "안전을 위해 더한 것이 오히려 불편이나 새 문제를 만든 일이 있나요?",
+      "takeaway": "더 안전하다는 말에도 근거를 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "3"
+        },
+        {
+          "sourceId": "S1",
+          "page": "5"
+        }
+      ],
+      "causeIds": [
+        "C1",
+        "C2"
+      ],
+      "attributeCodes": [
+        "CO2",
+        "LA5"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 고장 나면 발전소가 멈출 수 있는 기기가 일반 기기와 똑같이 관리된 것으로 평가되었습니다. 사건 뒤에는 최근의 설계 변경 60건을 모두 다시 확인했습니다. [가상 장면] 당신의 팀이 돌보는 물건은 수백 가지입니다. 그중 몇 개는 고장 나면 모든 일이 멈추지만, 관리 목록에서는 모두 똑같은 한 줄입니다.",
+      "prompt": "중요한 하나를 놓치지 않으려면 무엇이 필요할까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "모두를 멈추게 할 물건을 골라 따로 표시하기",
+          "feedback": "눈길을 모아 주지만, 표시되지 않은 물건을 가볍게 여기지 않도록 해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "그 물건을 바꿀 때는 한 사람이 더 살피기",
+          "feedback": "실수를 줄여 주지만, 살피는 사람에게 충분한 시간과 지식이 있어야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "부서마다 흩어진 기록을 한곳에 모아 보기",
+          "feedback": "서로 모르던 사실을 잇지만, 모은 기록을 꾸준히 새로 고칠 사람이 필요합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "우리 일터에서 작아 보이지만 멈추면 모두가 멈추는 것은 무엇인가요?",
+      "takeaway": "작아도 영향이 큰 것을 먼저 챙긴다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "causeIds": [
+        "C4"
+      ],
+      "attributeCodes": [
+        "WP1",
+        "CO3"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2011-0002_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "보호장치가 지나치게 예민하게 설정되어 짧은 전기 이상에도 반응했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "10"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "설계를 바꿀 때 다른 전문가가 살피는 검토가 부족했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "이웃 호기에서 먼저 일어난 비슷한 사건의 교훈이 충분히 반영되지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "발전소를 멈추게 할 수 있는 기기를 따로 챙기는 관리와 설계 변경·정비 관리가 서로 이어지지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "LA5",
+      "attributeName": "변화 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "rationale": "설계를 바꿀 때 영향을 여러 눈으로 살피는 변화 관리와 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "CL1",
+      "attributeName": "운전 경험",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "rationale": "먼저 일어난 사건의 교훈을 우리 설비에 옮기는 일과 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "WP1",
+      "attributeName": "작업 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "page": "6"
+        }
+      ],
+      "rationale": "영향이 큰 기기를 가려내어 더 세심히 관리하는 일과 이어지기 때문입니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "우리 팀이 받은 외부 사례 가운데 ‘읽음’으로 끝난 것은 무엇인가요?",
+    "설비나 방식을 바꿀 때 만든 사람이 아닌 다른 사람이 살펴보나요?",
+    "고장 나면 모든 일이 멈추는 물건을 우리 팀은 알고 있나요?"
+  ],
+  "teamScenarios": [
+    "[가상] 학습팀은 사례 보고서마다 ‘우리에게도 있는가?’ 칸을 채운 뒤 닫기로 했습니다.",
+    "[가상] 설비팀은 멈추면 모두가 멈추는 물건에 같은 색 표시를 붙였습니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "다른 곳의 사례를 읽으면 우리 일터의 비슷한 점을 하나 찾아봅니다."
+    ],
+    "team": [
+      "설계나 방식을 바꿀 때 만든 사람이 아닌 한 사람의 눈을 더 빌립니다."
+    ]
+  }
+}

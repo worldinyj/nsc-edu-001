@@ -30,6 +30,17 @@
       "publishedAt": "unknown",
       "accessedAt": "2027-01-02",
       "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    },
+    {
+      "sourceId": "S2",
+      "documentType": "사건조사보고서",
+      "documentId": "2019-07",
+      "title": "한빛 1호기 부주의한 제어봉 인출에 따른 보조급수계통 작동 및 원자로 수동정지 조사보고서 (2019-07)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=954",
+      "publishedAt": "2019-10-28",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
     }
   ],
   "facts": [
@@ -38,8 +49,8 @@
       "summary": "원자로 특성시험 중 제어봉을 과도하게 인출해 원자로 출력이 0%에서 최대 18.06%까지 올랐다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "2"
         }
       ]
     },
@@ -48,18 +59,18 @@
       "summary": "열출력이 시험 제한치인 5%를 넘으면 즉시 원자로를 정지해야 했으나, 제어봉을 삽입해 출력을 낮췄다. 원자로는 같은 날 22시 2분경 수동정지되었다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "2"
         }
       ]
     },
     {
       "factId": "F3",
-      "summary": "조사에서 면허가 없는 사람이 제어봉을 조작한 사실이 파악되었다.",
+      "summary": "조사에서 원자로조종면허가 없는 정비원이 제어봉 일부를 조작한 사실이 파악되었다. 관련 진술은 보고서 작성 당시 수사 중이어서 내용이 바뀔 수 있다고 적혀 있다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "9"
         }
       ]
     },
@@ -68,15 +79,34 @@
       "summary": "냉각재 방사능 준위에는 변화가 없었고, 소내·외 방사성물질 방출도 없었다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "3"
+        }
+      ]
+    },
+    {
+      "factId": "F5",
+      "summary": "즉시 정지 기준이 적용된다는 점은 조사팀이 검토를 요구할 때까지 약 7시간 동안 인지되지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "15"
+        }
+      ]
+    },
+    {
+      "factId": "F6",
+      "summary": "제어봉을 더 인출하기로 정할 때, 계산 결과를 교차 분석으로 다시 검증하는 일이 이루어지지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "17"
         }
       ]
     }
   ],
   "unknowns": [
-    "첨부된 사건조사보고서와 등급평가 안건 파일은 아직 대조하지 않았습니다.",
-    "OPIS 페이지에서 조사보고서 공개일을 확인하지 못했습니다."
+    "등급은 OPIS 사건 페이지의 확정등급을 따랐으며 등급평가 안건 파일은 대조하지 않았습니다."
   ],
   "learningTags": [
     {
@@ -146,8 +176,12 @@
       "takeaway": "값이 낯설면 시작하기 전에 따로 한 번 더 확인한다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "2"
+        },
+        {
+          "sourceId": "S2",
+          "page": "13"
         }
       ],
       "causeIds": [
@@ -187,8 +221,12 @@
       "takeaway": "일을 넘겨받으면 멈춤 기준부터 함께 확인한다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "2"
+        },
+        {
+          "sourceId": "S2",
+          "page": "17"
         }
       ],
       "causeIds": [
@@ -203,7 +241,7 @@
       "questionId": "Q3",
       "mode": "discussion_only",
       "scenarioType": "fictional_inspired",
-      "scenario": "[실제 사건] 출력이 제한치를 넘었을 때 즉시 정지해야 했지만, 출력을 낮추는 조치를 했고 정지는 그날 밤에 이루어졌습니다. [가상 장면] 당신의 팀이 기준을 잠깐 넘겼다가 정상으로 돌아왔습니다. 한 사람이 “이제 괜찮으니 계속하자”고 합니다.",
+      "scenario": "[실제 사건] 출력이 제한치를 넘으면 즉시 원자로를 정지해야 했지만, 당시 근무조는 그 기준이 있음을 알지 못했다고 진술했습니다. 출력을 낮추는 조치만 이루어졌고, 정지는 그날 밤에 이루어졌습니다. [가상 장면] 당신의 팀이 기준을 잠깐 넘겼다가 정상으로 돌아왔습니다. 한 사람이 “이제 괜찮으니 계속하자”고 합니다.",
       "prompt": "팀은 무엇을 기준으로 판단해야 할까요?",
       "options": [
         {
@@ -228,12 +266,21 @@
       "takeaway": "정상으로 돌아와도 기준을 넘은 사실은 남는다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "13"
+        },
+        {
+          "sourceId": "S2",
+          "page": "14"
+        },
+        {
+          "sourceId": "S2",
+          "page": "2"
         }
       ],
       "causeIds": [
-        "C4"
+        "C4",
+        "C3"
       ],
       "attributeCodes": [
         "DM2",
@@ -253,11 +300,11 @@
       "summary": "제어봉을 과도하게 인출했다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "2"
         }
       ],
-      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
     },
     {
       "causeId": "C2",
@@ -265,23 +312,23 @@
       "summary": "제어봉 편차가 생겼을 때의 정비작업 처리절차를 지키지 않았고, 반응도 계산에 오류가 있었다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "2"
         }
       ],
-      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
     },
     {
       "causeId": "C3",
       "type": "contributing",
-      "summary": "근무 교대 때 작업 전 회의를 다시 하는 절차를 지키지 않아 인수인계가 부적절했다.",
+      "summary": "근무 교대 때 작업 전 회의를 다시 하지 않아 인수인계가 부적절했고, 이는 기준을 넘으면 즉시 정지해야 한다는 규정을 근무조가 알지 못한 데 영향을 주었다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "14"
         }
       ],
-      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+      "classificationStatus": "조사보고서 근거. 원인 구분도 보고서 표현을 따름"
     },
     {
       "causeId": "C4",
@@ -289,11 +336,11 @@
       "summary": "안전문화 점검에서 부적절한 작업 관행, 비정상 상황에 대한 보수적 대응 미흡, 과거 경험 반영 미흡이 파악되었다.",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "2"
         }
       ],
-      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+      "classificationStatus": "조사보고서 근거. 직접·근본·기여 구분은 교육용 검토 필요"
     }
   ],
   "cultureAnalysis": [
@@ -303,13 +350,13 @@
       "attributeName": "절차 준수",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "2"
         }
       ],
-      "rationale": "처리절차 미준수가 사건요약에 직접 언급됩니다.",
+      "rationale": "처리절차 미준수가 조사보고서에 직접 언급됩니다.",
       "assessmentStatus": "candidate",
-      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
     },
     {
       "causeId": "C3",
@@ -317,13 +364,13 @@
       "attributeName": "업무 소통",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "14"
         }
       ],
       "rationale": "교대 시 인수인계가 부적절했다고 적혀 있습니다.",
       "assessmentStatus": "candidate",
-      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
     },
     {
       "causeId": "C4",
@@ -331,13 +378,13 @@
       "attributeName": "보수적 성향",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "2"
         }
       ],
       "rationale": "비정상 상황에 대한 보수적 대응 미흡이 언급됩니다.",
       "assessmentStatus": "candidate",
-      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
     },
     {
       "causeId": "C4",
@@ -345,13 +392,69 @@
       "attributeName": "운전 경험",
       "evidenceRefs": [
         {
-          "sourceId": "S1",
-          "section": "사건요약"
+          "sourceId": "S2",
+          "page": "2"
         }
       ],
       "rationale": "안전문화 결여 사건의 경험 반영 미흡이 언급됩니다.",
       "assessmentStatus": "candidate",
-      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "WP4",
+      "attributeName": "절차 준수",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "17"
+        }
+      ],
+      "rationale": "근무조가 바뀌면 작업 전 회의를 다시 해야 한다는 절차서 사항을 따르지 않았다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C2",
+      "attributeCode": "DM2",
+      "attributeName": "보수적 성향",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "17"
+        }
+      ],
+      "rationale": "출력 변화가 예상되는 결정에서 교차분석을 통한 보수적 판단이 없었다고 적혀 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "PI1",
+      "attributeName": "문제 파악",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "19"
+        }
+      ],
+      "rationale": "이상 상황을 공식 통지 없이 말로 전달하고 개선 프로그램에 등록하지 않는 관행이 확인되었습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "LA3",
+      "attributeName": "인센티브, 보상 및 징벌",
+      "evidenceRefs": [
+        {
+          "sourceId": "S2",
+          "page": "24"
+        }
+      ],
+      "rationale": "정비 기간 연장에 따른 손실을 감점하는 평가 제도가 보수적인 정지 결정을 방해할 우려가 있다고 지적되었습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "조사보고서를 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
     }
   ],
   "applicationQuestions": [
