@@ -18,9 +18,10 @@ jobs:
       - name: Require reviewed lockfile
         run: test -s package-lock.json
       - run: npm ci --no-audit --no-fund
+      # Node tests spawn the Python content validator, so Python packages come first.
+      - run: python -m pip install -r requirements.txt
       - run: npm run check:dependencies
       - run: npm run build
       - run: npm test
-      - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -p '*_test.py'
       - run: node --check public/app.js
