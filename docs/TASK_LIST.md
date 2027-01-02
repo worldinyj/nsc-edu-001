@@ -30,7 +30,7 @@
 | T17-04 | SC-03/SC-04 | B | 클라이언트 revision 역행 무시, 서버 시각 카운트다운, 미응답 표시, 투사 화면 통신 실패 시 이전 결과 숨김 | T17-01,02 | 로컬 Chrome·WebKit E2E | 완료(B). 실기기 미검증 |
 | T17-05 | SC-02 | A/B | 세션당 사례 1~10개 선택(고른 순서로 진행) | 콘텐츠 계약 | rc17-session-guards, rc17-http | 완료(U,H). 사례 안 문항 순서 변경은 미착수 |
 | T17-06 | SC-01 | A | 상태 명칭 draft→review→approved→retired 정렬, 승인판만 실사용(시연 예외 명시) | — | admin_http, archive | 완료(U,H). 명칭은 PRD 5.1의 draft→in_review→published→archived를 유지하고 화면에 한국어로 표시. 승인 사례 전용 실행은 `APPROVED_CASES_ONLY=true` |
-| T17-07 | SC-01 | A | 사용자 제공 공개 자료 기반 사례 MD+JSON | — | content_test, rc17-draft-preview, 브라우저 전 질문 진행 | 초안 완료(U,B): 42건, 질문 126개. 교육 내용 승인과 발행은 제품 책임자 결정 대기 |
+| T17-07 | SC-01 | A | 사용자 제공 공개 자료 기반 사례 MD+JSON | — | content_test, rc17-draft-preview, 브라우저 전 질문 진행 | 완료(U,B): 42건, 질문 126개. 소유자 승인 2027-01-02(전문가 검토 아님). 전문가 검토와 공개 발행은 대기 |
 | T17-08 | SC-05 | C | Firestore Emulator 규칙·트랜잭션 실검증 | firebase-tools 14 | firebase.emulator, rc17-firestore.emulator | 완료(E) |
 | T17-09 | SC-03/04/07 | B/C | 실제 브라우저 E2E(강사·참가·투사 다중 세션), 접근성 측정 | 브라우저 있는 환경 | 로컬 Mac Chrome·WebKit E2E, axe | 부분(46/46, 화면 개편 39/39, RELEASE_RC17_DEV 6차). 실기기·스크린리더 미검증 |
 | T17-10 | 전체 | C | 50~100명 부하 30분 지속·복구, P95·오류율 기록 | — | scripts/load-test.mjs | 완료(파일 저장소). Firestore 부하는 응답 구조 개선 후 |

@@ -143,6 +143,15 @@ def next_record(old,c,action,actor,reason):
     # Actual public-event publication remains gated pending human source/report verification tooling.
     if action=='approve' and c['contentType']!='fictional_demo': raise ValueError('public event publication not enabled')
     return {'content':c,'hash':digest(c),'status':{'submit':'in_review','approve':'published','archive':'archived'}[action],'audit':(old['audit'] if old else [])+[{'action':action,'actor':actor,'reason':reason,'at':datetime.datetime.now(datetime.timezone.utc).isoformat()}]}
+def owner_approved(root=ROOT):
+    record=read(root/'owner-approvals.json')
+    if record['basis']!='owner_approval' or record['expertReview'] is not False: raise ValueError('owner approval must not claim an expert review')
+    out=[]
+    for name,approved in sorted(record['cases'].items()):
+        c=validate(read(root/'drafts'/f'{name}.json'))
+        if f"{c['caseId']}_v{c['version']}"!=name or digest(c)!=approved: raise ValueError(f'{name} changed after the owner approval')
+        out.append({**c,'status':'owner_approved',**({'weakSource':record['weakSource'][c['caseId']]} if c['caseId'] in record['weakSource'] else {})})
+    return out
 def record_path(reg,c): return reg/f"{c['caseId']}_v{c['version']}.json"
 def transition(reg,c,action,actor,reason):
     validate(c)

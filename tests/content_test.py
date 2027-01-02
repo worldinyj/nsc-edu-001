@@ -1,6 +1,6 @@
-import copy, pathlib, sys, tempfile, unittest
+import copy, json, pathlib, sys, tempfile, unittest
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
-from content import ROOT, LIMIT, ContentError, duplicates, iso, problems, read, similarity, transition, validate
+from content import ROOT, LIMIT, owner_approved, ContentError, duplicates, iso, problems, read, similarity, transition, validate
 class ContentTests(unittest.TestCase):
     def setUp(self): self.c=read(ROOT/'samples/DEMO-0001_v1.json')
     def test_valid(self): validate(self.c)
@@ -90,4 +90,18 @@ class ContentTests(unittest.TestCase):
         codes|={x for p in (ROOT/'samples').glob('*.json') for q in read(p)['questions'] for x in q['attributeCodes']}
         self.assertEqual(codes,set(read(ROOT/'attributes.json'))) # with the demos, every attribute has a question
         for x in 'ABC': self.assertGreater(letters.count(x),len(letters)*.18) # no letter gives the answer away
+    def test_owner_approval(self):
+        record=read(ROOT/'owner-approvals.json')
+        self.assertEqual((record['basis'],record['expertReview'],len(record['cases'])),('owner_approval',False,42))
+        self.assertEqual(set(record['weakSource']),{'SC-1994-0001','SC-1997-0001','SC-1999-0001'})
+        self.assertEqual({c['status'] for c in owner_approved()},{'owner_approved'})
+        with tempfile.TemporaryDirectory() as d: # a case edited after the decision is refused
+            root=pathlib.Path(d);(root/'drafts').mkdir();name='SC-1994-0001_v1'
+            c=read(ROOT/'drafts'/f'{name}.json');record['cases']={name:record['cases'][name]}
+            def write(path,value): path.write_text(json.dumps(value,ensure_ascii=False),encoding='utf-8')
+            write(root/'owner-approvals.json',record);write(root/'drafts'/f'{name}.json',c);self.assertEqual(len(owner_approved(root)),1)
+            c['event']['title']='바뀐 제목';write(root/'drafts'/f'{name}.json',c)
+            with self.assertRaisesRegex(ValueError,'changed after'): owner_approved(root)
+            record['expertReview']=True;write(root/'owner-approvals.json',record)
+            with self.assertRaisesRegex(ValueError,'expert review'): owner_approved(root)
 if __name__=='__main__': unittest.main()

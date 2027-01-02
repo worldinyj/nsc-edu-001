@@ -6,3 +6,4 @@
 **/__pycache__
 **/*.zip
 **/firebase-client.js
+**/content/drafts

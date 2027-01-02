@@ -8,7 +8,9 @@ function parseCloudSnapshot(data,code){
  try{if(typeof data?.snapshot!=='string'||Buffer.byteLength(data.snapshot)>800000)throw Error();const s=parseFileSnapshot(data.snapshot,code);const indexed=data.expiresAt instanceof Date?data.expiresAt.getTime():data.expiresAt?.toMillis?.();if(indexed!==s.room.expires)throw Error();return s;}catch{throw unavailable();}
 }
 const check=code=>{if(typeof code!=="string"||!/^\d{6}$/.test(code))throw Object.assign(Error('잘못된 참가 코드'),{status:400});};
-export function memoryStore(){const data=new Map();return {purgeExpired(now=Date.now()){let count=0;for(const [code,snapshot] of data)if(snapshot.room.expires<=now){data.delete(code);count++;}return count;},async run(code,fn){check(code);const {next,result}=fn(structuredClone(data.get(code)??null));if(next)data.set(code,structuredClone(next));return result;}};}
+export function memoryStore(){const data=new Map();return {purgeExpired(now=Date.now()){let count=0;for(const [code,snapshot] of data)if(snapshot.room.expires<=now){data.delete(code);count++;}return count;},async run(code,fn){check(code);const {next,result}=fn(structuredClone(data.get(code)??null));if(next)data.set(code,structuredClone(next));return result;},
+ // Polling only looks at the lesson (tests read a frozen one), so only the answer is copied.
+ async read(code,fn){check(code);const {next,result}=fn(data.get(code)??null);if(next)throw Error('read must not write');return structuredClone(result);}};}
 // Single process only. Atomic rename protects against partial writes, not power-loss durability.
 export function fileStore(dir){
  mkdirSync(dir,{recursive:true,mode:0o700});

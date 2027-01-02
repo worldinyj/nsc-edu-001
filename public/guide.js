@@ -29,6 +29,8 @@ function render({questions}){
   const card=el('section','',root,'guide-question');
   el('h2',`질문 ${q.index+1}/${questions.length} · ${q.title}`,card);
   el('p',`${q.contentType==='fictional_demo'?'가상 사례':'실제 사건 바탕'} ${q.caseId} v${q.version}`,card,'hint');
+  if(q.contentType!=='fictional_demo'&&q.status!=='published')el('p',q.status==='owner_approved'?'소유자 승인 · 전문가 검토 전':'승인 전 초안',card,'hint');
+  if(q.weakSource)el('p',q.weakSource,card,'hint');
   el('p',q.scenario,card,'scenario');el('h3',q.prompt,card);
   for(const o of q.options){const p=el('p','',card,'option-row');el('span',o.id,p,'letter');p.append(' ');el('span',o.text,p,'option-text');}
   tally(card,q);

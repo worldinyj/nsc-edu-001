@@ -6,7 +6,7 @@ import zipfile
 
 FORBIDDEN = {".env", ".env.example", "package-lock.json", "firebase-client.js"}
 FORBIDDEN_PARTS = {".git", "node_modules", ".data", "__pycache__", "tests"}
-REQUIRED = {"README_AI_STUDIO.md", "package.json", "src/server.mjs", "src/preflight.mjs", "public/index.html", "content/catalog.snapshot.json"}
+REQUIRED = {"README_AI_STUDIO.md", "package.json", "src/server.mjs", "src/preview-start.mjs", "src/preflight.mjs", "public/index.html", "content/catalog.snapshot.json"}
 
 
 def verify(path: pathlib.Path):
@@ -27,7 +27,7 @@ def verify(path: pathlib.Path):
         manifest = json.loads(archive.read("package.json"))
         if manifest.get("version") != "1.0.0-rc.17-dev":
             raise ValueError("Unexpected preview manifest version")
-        if manifest.get("scripts", {}).get("start") != "node src/server.mjs":
+        if manifest.get("scripts", {}).get("start") != "node src/preview-start.mjs":
             raise ValueError("Unexpected start command")
         if manifest.get("packageManager") != "npm@10.9.2":
             raise ValueError("Unexpected package manager")
