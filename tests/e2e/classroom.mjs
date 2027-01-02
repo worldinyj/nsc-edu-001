@@ -242,6 +242,74 @@ try {
     const cases = await (await fetch(base + '/api/cases')).json();
     assert.equal(cases.find(c => c.caseId === 'DEMO-0006').version, 2);
   });
+  await step('whole lesson with the keyboard only', async () => {
+    const t = await page({viewport: {width: 1280, height: 800}}), g = await page({viewport: {width: 390, height: 844}});
+    // Reach a control with Tab alone, as a keyboard user would, and check that focus is visible.
+    const reach = async (p, name) => {
+      for (let i = 0; i < 80; i++) {
+        const at = await p.evaluate(() => { const e = document.activeElement; if (e === document.body) return {name: ''}; return {name: e.getAttribute('aria-label') || e.labels?.[0]?.textContent || e.textContent, outline: getComputedStyle(e).outlineStyle}; });
+        if (at.name.includes(name)) { assert.notEqual(at.outline, 'none', name + ': focus not visible'); return; }
+        await p.keyboard.press('Tab');
+      }
+      throw Error('not reachable by Tab: ' + name);
+    };
+    const press = async (p, name, k = 'Enter') => { await reach(p, name); await p.keyboard.press(k); };
+    await t.goto(base);
+    await t.locator('.case-pick').first().waitFor();
+    await press(t, '판단 근거가 엇갈리는', 'Space');
+    await reach(t, '강사 키');
+    await t.keyboard.type(keys.TEACHER_KEY);
+    await press(t, '시연 세션 만들기');
+    await button(t, '질문 열기').waitFor();
+    const c = (await t.locator('.join-code').textContent()).replace(/\D/g, '');
+    await g.goto(base);
+    await reach(g, '참가 코드');
+    await g.keyboard.type(c);
+    await g.keyboard.press('Enter');
+    await button(g, '이 기기에서 나가기').waitFor();
+    await press(t, '질문 열기');
+    await g.locator('button.option').nth(1).waitFor();
+    await press(g, 'B 차이의 근거를', 'Space');
+    await press(g, '선택 제출');
+    await g.getByText('접수 완료: B').waitFor();
+    await press(g, '절차·권한', 'Space');
+    await g.locator('button.signal[aria-pressed=true]').waitFor();
+    for (const [name, phase] of [['투표 마감', '투표 마감'], ['결과 공개', '결과 공개'], ['해설 공개', '해설 및 토론']]) { await press(t, name); await t.locator('.phase-pill', {hasText: phase}).waitFor(); }
+    await press(t, '세션 종료');
+    await t.waitForTimeout(600);
+    await t.keyboard.press('Enter');
+    await g.getByText('함께해 주셔서 고맙습니다.', {exact: false}).waitFor();
+    assert.match(await g.title(), /^종료/);
+    await t.context().close(); await g.context().close();
+  });
+  await step('high contrast keeps the chosen option and result bars visible; doubled text size fits', async () => {
+    const t = await page({forcedColors: 'active', viewport: {width: 1280, height: 800}}), g = await page({forcedColors: 'active', viewport: {width: 390, height: 844}});
+    await t.goto(base);
+    await t.locator('.case-pick input').first().check();
+    await t.getByLabel('강사 키').fill(keys.TEACHER_KEY);
+    await button(t, '시연 세션 만들기').click();
+    await button(t, '질문 열기').waitFor();
+    const c = (await t.locator('.join-code').textContent()).replace(/\D/g, '');
+    await g.goto(`${base}/?code=${c}`);
+    await g.getByText('무엇이 저장되나요?').click();
+    await g.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await accessible(g, 'join, 200% text');
+    await button(g, '안내에 동의하고 입장').click();
+    await button(t, '질문 열기').click();
+    await g.locator('button.option').first().click();
+    const look = await g.evaluate(() => [...document.querySelectorAll('button.option')].map(e => [getComputedStyle(e).outlineStyle, getComputedStyle(e, '::after').content]));
+    assert.equal(look[0][0], 'solid'); assert.match(look[0][1], /✓/); assert.notEqual(look[1][0], 'solid');
+    await accessible(g, 'voting, 200% text');
+    await shot(g, 'e2e-contrast-200');
+    await t.context().close(); await g.context().close();
+  });
+  await step('unknown address leads back to the first page', async () => {
+    const p = await page({viewport: {width: 390, height: 844}});
+    await p.goto(base + '/old-link');
+    await accessible(p, '404');
+    await p.getByRole('link', {name: '첫 화면으로 가기'}).click();
+    await p.getByLabel('참가 코드', {exact: true}).waitFor();
+  });
   await step('no script errors on any page', async () => assert.deepEqual(pageErrors, []));
 } finally {
   await browser?.close();

@@ -1,5 +1,6 @@
 import {existsSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {proxyHops} from './security.mjs';
 // Production runtime must explicitly select the restricted preview profile.
 export function startupPolicy(env=process.env){
  if(env.NODE_ENV==='production'&&env.RELEASE_PROFILE!=='preview')throw Error('Production runtime requires explicit preview profile; release gate closed');
@@ -13,6 +14,7 @@ export function preflight(env=process.env, {bundle=existsSync(new URL('../public
  if(!/^\d+$/.test(env.PORT||'3000')||Number(env.PORT||3000)<1||Number(env.PORT||3000)>65535) errors.push('Invalid PORT');
  if(mode!=='firebase'&&(!env.TEACHER_KEY||env.TEACHER_KEY.length<24)) errors.push('TEACHER_KEY must contain at least 24 characters');
  try {const u=new URL(env.PUBLIC_ORIGIN);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.pathname!=='/'||u.search||u.hash||(profile!=='local'&&u.protocol!=='https:'))throw Error();}catch{errors.push('PUBLIC_ORIGIN must be an origin; HTTPS required outside local profile');}
+ try{proxyHops(env.TRUST_PROXY_HOPS);}catch(e){errors.push(e.message);}
  if(env.ENABLE_CONTENT_ADMIN==='true'&&(catalog==='snapshot'||profile!=='local'))errors.push('Content admin requires local Python catalog');
  if(mode==='firebase'){
   if(!bundle)errors.push('Firebase browser bundle missing');
