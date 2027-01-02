@@ -65,3 +65,17 @@ RC12: source-only preview export: `python3 scripts/prepare-ai-studio.py /path/to
 - Use `docs/GITHUB_AI_STUDIO_HANDOFF_RC16.md` for branch-safe GitHub sync and Google AI Studio Preview.
 - `npm run prepare:ai-studio` and `npm run verify:ai-studio` now target the RC16 archive.
 - Production remains blocked until a reviewed lockfile, npm audit, Firebase integration, browser/device validation, backup/retention review and field pilot are complete.
+
+## RC17 개발 검증 명령 (클라우드 작업공간 기준, 2027-01-02)
+```sh
+npm ci --no-audit --no-fund          # Node 22. RC17 잠금파일은 Node 22에서 firebase-admin까지 설치됨
+python3 -m pip install -r requirements.txt
+npm run check:dependencies && npm run build && npm audit
+npm test                              # 단위 + 실제 로컬 HTTP
+python3 -m unittest discover -s tests -p '*_test.py'
+# Firestore/Auth Emulator (demo-* 프로젝트, loopback 전용). Java 21 환경에서는 firebase-tools 14.x 사용(15 이상은 Java 25 필요)
+npm install -g firebase-tools@14 && CI=true npm run test:firebase:emulator
+# 지속 부하·재시작 복구 (파일 저장소, 100명, 30분)
+node scripts/load-test.mjs --guests 100 --minutes 30 --storage file --restart-at 0.5
+```
+브라우저 E2E는 이 클라우드 환경에서 브라우저 다운로드가 막혀 있어 실행하지 못했다. 브라우저가 있는 개발 PC에서 `tests/browser_smoke.py` 또는 Playwright로 강사·참가·투사 3개 창을 확인한다.

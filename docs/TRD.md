@@ -20,3 +20,13 @@ Per-room storage adapter and API-only Firebase auth prototype: see FIREBASE_V04.
 - `POST /api/vote`: 서버 수신 시각이 `deadline` 이상이면 409. 마감 전에 접수된 동일 응답의 재전송은 기존처럼 같은 상태를 반환.
 - 소수 응답 보호 기준은 서버 환경값 `MIN_GROUP_SIZE`(3~20, 기본 3)이며 세션 생성 시 방에 고정된다. 스냅샷 검증은 새 필드를 선택 필드로 받아 RC16 스냅샷과 호환된다.
 - `POST /api/signal` (참가자 토큰) `{kind: 'question'|'more_time'|'understood', on: boolean}`: 익명 신호를 켜고 끈다. 같은 요청 반복은 한 번으로 센다. lobby·ended 단계는 409, 강사·투사 토큰은 403. 상태 응답에서 강사·투사는 `signals`(종류별 인원수)만, 참가자는 자기 신호 `mySignals`만 받는다. 다음 문항으로 넘어가면 초기화된다. 스냅샷에는 참가자 해시 목록으로 저장되며 구성원이 아닌 해시는 거부된다.
+- 다중 사례 세션: `POST /api/create`의 `caseIds`(1~10개, 중복 금지, 고른 순서대로 진행, 전체 질문 50개 이하). 단일 사례는 RC16 구조 그대로이고, 2개 이상이면 `content.sessionCases`에 사례별 ID·버전·제목·출처·실천과제를 고정하고 각 질문에 `caseRef`를 둔다. 상태 응답에 `caseIndex`, `caseCount`, `cases`가 추가된다.
+- Firestore 읽기 경로: `state`·`analytics`는 트랜잭션 없이 문서를 한 번 읽는다(쓰기 금지). 쓰기(`join`, `vote`, `signal`, `action`)만 방 문서 트랜잭션을 쓴다.
+
+## RC17 측정으로 드러난 구조 위험과 다음 설계안 (미구현)
+Emulator 실측에서 50명이 거의 동시에 투표하면 한 방 문서에 트랜잭션이 몰려 전체 약 19초, P95 약 18초가 걸렸다. 실제 Firestore도 한 문서에 초당 지속 쓰기 한도가 낮아 100명 교실에서 같은 위험이 있다.
+설계안(승인 후 구현):
+1. 응답을 `safeChoiceRooms/{code}/responses/{questionIndex}_{cycle}_{memberHash}` 개별 문서로 `create()`(이미 있으면 같은 선택인지 비교해 멱등 처리). 문서에 서버 수신 시각 `receivedAt` 저장.
+2. 방 문서는 단계·revision·deadline·closedAt만 트랜잭션으로 관리. `close` 시 `closedAt` 기록, 집계는 `receivedAt < min(deadline, closedAt)`인 응답만 센다.
+3. 제출 인원은 집계 쿼리 또는 주기적 요약 문서로 제공해 폴링마다 전체 응답을 읽지 않는다.
+4. 읽기 비용·인덱스·TTL·삭제 절차는 비용 검토 후 확정한다(운영 비용 발생 항목이므로 승인 필요).
