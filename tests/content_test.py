@@ -76,5 +76,5 @@ class ContentTests(unittest.TestCase):
         # Answers must not follow one letter, and a discussion-only case is included.
         self.assertEqual({q['recommendedOptionId'] for c in demos for q in c['questions']},{'A','B','C',None})
         for name,text in case_markdown.documents().items():
-            self.assertEqual((case_markdown.OUT/name).read_text(encoding='utf-8'),text,name)
+            self.assertEqual((case_markdown.ROOT/name).read_text(encoding='utf-8'),text,name)
 if __name__=='__main__': unittest.main()

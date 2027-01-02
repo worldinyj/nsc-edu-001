@@ -4,8 +4,16 @@ import {proxyHops} from './security.mjs';
 import {firestoreCases} from './case-registry.mjs';
 // Production runtime must explicitly select the restricted preview profile.
 export function startupPolicy(env=process.env){
+ draftPreview(env);
  if(env.NODE_ENV==='production'&&env.RELEASE_PROFILE!=='preview')throw Error('Production runtime requires explicit preview profile; release gate closed');
  if(env.RELEASE_PROFILE){const result=preflight(env);if(!result.ok)throw Error(result.errors.join('; '));}
+}
+// Unreviewed drafts of real events: only for trying them out on the reviewer's own computer.
+export function draftPreview(env=process.env){
+ const flag=env.PREVIEW_DRAFT_CASES;if(flag===undefined||flag===''||flag==='false')return false;
+ if(flag!=='true')throw Error('PREVIEW_DRAFT_CASES must be true or false');
+ if(env.NODE_ENV==='production'||(env.RELEASE_PROFILE||'local')!=='local'||(env.STORAGE_MODE||'memory')!=='memory'||(env.CATALOG_MODE||'python')!=='python'||(env.APPROVED_CASES_ONLY||'false')!=='false')throw Error('PREVIEW_DRAFT_CASES is for a local memory-mode review only');
+ return true;
 }
 export function preflight(env=process.env, {bundle=existsSync(new URL('../public/firebase-client.js',import.meta.url))}={}) {
  const errors=[], warnings=[]; const mode=env.STORAGE_MODE||'memory', catalog=env.CATALOG_MODE||'python', profile=env.RELEASE_PROFILE||'local';
@@ -17,6 +25,7 @@ export function preflight(env=process.env, {bundle=existsSync(new URL('../public
  try {const u=new URL(env.PUBLIC_ORIGIN);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.pathname!=='/'||u.search||u.hash||(profile!=='local'&&u.protocol!=='https:'))throw Error();}catch{errors.push('PUBLIC_ORIGIN must be an origin; HTTPS required outside local profile');}
  try{proxyHops(env.TRUST_PROXY_HOPS);}catch(e){errors.push(e.message);}
  try{firestoreCases(env);}catch(e){errors.push(e.message);}
+ try{draftPreview(env);}catch(e){errors.push(e.message);}
  if(env.ENABLE_CONTENT_ADMIN==='true'&&(catalog==='snapshot'||profile!=='local'))errors.push('Content admin requires local Python catalog');
  if(mode==='firebase'){
   if(!bundle)errors.push('Firebase browser bundle missing');

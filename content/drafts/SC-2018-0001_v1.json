@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2018-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "월성3호기-2018-06",
+    "officialTitle": "월성 3호기 계획예방정비 중 가압기 배수밸브 오조작에 의한 원자로냉각재 누설",
+    "title": "비슷하게 생긴 두 개의 밸브 (월성3호기, 2018)",
+    "occurredAt": "2018-06-11T18:43:00+09:00",
+    "facility": "월성3호기",
+    "lifecycle": "operation",
+    "operatingState": "계획예방정비를 위한 정지 중",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "OPIS 사건 상세정보(사건요약)",
+      "documentId": "월성3호기-2018-06",
+      "title": "월성 3호기 계획예방정비 중 가압기 배수밸브 오조작에 의한 원자로냉각재 누설 (월성3호기-2018-06)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=935",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "현장 운전원이 배수밸브를 다른 밸브로 오인해 열었고, 원자로냉각재가 원자로건물 안으로 누설되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "누설된 냉각재는 약 4,078kg으로 평가되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "사건 대응 중 작업자 개인별 최대 피폭선량은 2.53mSv로, 사업자 연간관리기준의 약 13% 수준이었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "재발방지대책으로 밸브 명패 전수점검, 잠금장치 관리 개선, 2인 1조 규정 보완 등이 제시되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "첨부된 사건조사보고서와 등급평가 안건 파일은 아직 대조하지 않았습니다.",
+    "OPIS 페이지에서 조사보고서 공개일을 확인하지 못했습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "가정상황 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA3"
+    },
+    {
+      "label": "불확실성 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA2"
+    },
+    {
+      "label": "문서화",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP3"
+    },
+    {
+      "label": "문제 파악",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PI1"
+    },
+    {
+      "label": "팀워크",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PA3"
+    },
+    {
+      "label": "교육 훈련",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL4"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 운전원이 비슷한 위치의 다른 밸브로 잘못 알고 조작해 냉각재가 누설되었습니다. [가상 장면] 당신은 지시받은 장치 앞에 섰습니다. 위치는 맞는 것 같은데 이름표가 없습니다.",
+      "prompt": "어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "함께 온 동료에게 이 장치가 맞는지 묻고, 둘 다 맞다면 조작한다.",
+          "feedback": "두 사람의 확인은 도움이 되지만, 둘 다 짐작이라면 근거가 없습니다."
+        },
+        {
+          "id": "B",
+          "text": "손대지 않고, 도면이나 담당자를 통해 무엇인지 확인한 뒤 조작한다.",
+          "feedback": "늦어지지만, 짐작이 아니라 근거로 대상을 확인합니다."
+        },
+        {
+          "id": "C",
+          "text": "양옆 장치의 이름표를 보고 순서를 따져 맞는지 판단한다.",
+          "feedback": "논리적인 방법이지만, 배치가 예상과 다르면 틀릴 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 대상이 확실해질 때까지 손대지 않는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "“아마 맞을 거야”라는 생각이 들 때, 우리를 멈추게 하는 장치는 무엇인가요?",
+      "takeaway": "이름을 확인하지 못하면 손대지 않는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "QA3",
+        "QA2"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 밸브 명패와 잠금장치의 관리가 미흡했던 점이 원인으로 확인되었습니다. [가상 장면] 작업을 마친 당신은 이름표가 떨어진 장치를 세 개 보았습니다. 오늘 일과는 관계가 없고, 퇴근 시간입니다.",
+      "prompt": "어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "내일 아침 회의에서 이름표 이야기를 꺼낸다.",
+          "feedback": "잊지 않는다면 좋지만, 오늘 밤 다른 사람이 그 앞에 설 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "알고 있는 이름을 임시로 종이에 써서 붙여 둔다.",
+          "feedback": "선의의 행동이지만, 확인되지 않은 이름표는 새로운 위험이 됩니다."
+        },
+        {
+          "id": "C",
+          "text": "위치를 기록해 지금 바로 정해진 경로로 알린다.",
+          "feedback": "몇 분이 더 들지만, 다음 사람이 헷갈릴 조건을 줄입니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 다음 사람이 만날 위험을 바로 알리는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "내 일이 아닌 작은 불편을 알리기 어렵게 하는 것은 무엇일까요?",
+      "takeaway": "다음 사람이 헷갈릴 것을 보면 바로 알린다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "WP3",
+        "PI1"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 대책으로 2인 1조 규정을 보완하고, 두 사람이 동시에 확인하는 단계를 분명히 하기로 했습니다. [가상 장면] 당신의 팀도 둘이 함께 확인합니다. 하지만 바쁠 때는 한 사람이 말하면 다른 사람이 고개만 끄덕입니다.",
+      "prompt": "함께하는 확인을 진짜 확인으로 만드는 데 무엇이 가장 도움이 될까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "두 사람이 따로 본 다음 결과를 말하기",
+          "feedback": "서로에게 기대지 않게 하지만, 시간이 더 필요합니다."
+        },
+        {
+          "id": "B",
+          "text": "확인하는 사람에게 멈출 권한을 분명히 주기",
+          "feedback": "의견에 힘을 주지만, 실제로 멈췄을 때 지지받아야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "실제 실수 사례로 확인하는 연습을 하기",
+          "feedback": "왜 필요한지 알게 하지만, 연습이 현장으로 이어져야 합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "둘이 함께 있어서 오히려 덜 살피게 된 경험이 있나요?",
+      "takeaway": "고개를 끄덕이기 전에 내 눈으로 본다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [
+        "C3",
+        "C4"
+      ],
+      "attributeCodes": [
+        "PA3",
+        "CL4"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2018-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "배수밸브를 다른 밸브로 오인해 열었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "밸브 명패와 주요 밸브 잠금장치의 관리가 미흡했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "인적오류 예방기법의 적용이 미흡했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+    },
+    {
+      "causeId": "C4",
+      "type": "contributing",
+      "summary": "기본수칙과 현장기기 위치 확인 등에 대한 교육훈련 활동이 미흡했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "WP3",
+      "attributeName": "문서화",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "rationale": "명패 등 현장 식별 정보의 관리 미흡이 언급됩니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "QA3",
+      "attributeName": "가정상황 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "rationale": "조작 대상이 맞는지 확인하는 기법의 적용 미흡이 언급됩니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C4",
+      "attributeCode": "CL4",
+      "attributeName": "교육 훈련",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "rationale": "운전원 교육훈련 활동의 미흡이 언급됩니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "이름표나 표시가 헷갈리는 곳은 어디인가?",
+    "둘이 확인할 때 각자의 역할이 정해져 있는가?",
+    "잘못 조작하기 쉬운 것에는 어떤 방벽이 있는가?"
+  ],
+  "teamScenarios": [
+    "[가상] 확인을 맡은 후배가 선배의 판단이 틀린 것 같다고 느낍니다. 어떤 말로 멈출지 연습해 봅니다.",
+    "[가상] 표시가 없는 장치 때문에 작업이 30분 늦어졌습니다. 팀장이 어떻게 반응해야 할지 이야기해 봅니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "조작하기 전에 대상의 이름을 소리 내어 읽는다."
+    ],
+    "team": [
+      "헷갈리기 쉬운 표시를 함께 찾아 고칠 목록을 만든다."
+    ]
+  }
+}

@@ -154,3 +154,5 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:le
 
 .coverage section{margin:20px 0}.coverage section>h2:first-child{margin-top:0}.coverage caption{text-align:left;font-weight:700;padding-bottom:6px}.coverage tbody tr{border-top:1px solid var(--line)}
 .coverage [data-covered=true]{background:#e9f7ee;font-weight:700}.coverage .gaps-only [data-covered=true]{display:none}
+.scenario-tag{display:inline-block;padding:.1em .6em;border-radius:999px;border:1px solid currentColor;font-size:.8em}
+.projection .scenario{margin-block:.35em}

@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2012-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "고리1호기-2012-04",
+    "officialTitle": "계획예방정비 중 소외전원상실 및 비상디젤발전기 기동실패에 의한 교류전원 완전상실",
+    "title": "12분의 정전, 32일 뒤의 보고 (고리1호기, 2012)",
+    "occurredAt": "2012-02-09T20:34:00+09:00",
+    "facility": "고리1호기",
+    "lifecycle": "operation",
+    "operatingState": "계획예방정비 중",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 2,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "OPIS 사건 상세정보(사건요약)",
+      "documentId": "고리1호기-2012-04",
+      "title": "계획예방정비 중 소외전원상실 및 비상디젤발전기 기동실패에 의한 교류전원 완전상실 (고리1호기-2012-04)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=832",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "보호장치 시험 중 외부전원이 끊기고 비상발전기도 기동하지 못해 발전소의 전력공급이 중단되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "전력은 12분 뒤인 20시 46분에 외부전원으로 다시 공급되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "사업자는 비상발령과 관계기관 보고 등 필요한 조치를 하지 않았고, 32일이 지난 3월 12일에야 안전위원회에 보고했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "첨부된 사건조사보고서와 등급평가 안건 파일은 아직 대조하지 않았습니다.",
+    "OPIS 페이지에서 조사보고서 공개일을 확인하지 못했습니다.",
+    "사건요약에는 원인이 적혀 있지 않습니다. 보고하지 않은 이유나 개인의 의도는 추정하지 않았습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "투명한 정보 공유",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO3"
+    },
+    {
+      "label": "안전건의 프로세스",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "RC2"
+    },
+    {
+      "label": "리더의 솔선수범",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA8"
+    },
+    {
+      "label": "높은 신뢰",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WE3"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 전력공급이 12분 동안 끊겼지만, 이 사실은 32일이 지나서야 보고되었습니다. [가상 장면] 당신의 팀에서 문제가 생겼다가 금방 해결되었습니다. 책임자가 “해결됐으니 굳이 알리지 말자”고 말합니다.",
+      "prompt": "팀원인 당신은 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "책임자의 판단을 따르되, 나중에 설명할 수 있게 내 기록으로 남긴다.",
+          "feedback": "기록은 도움이 되지만, 알아야 할 사람은 여전히 모릅니다."
+        },
+        {
+          "id": "B",
+          "text": "보고해야 하는 일이라고 말하고, 안 되면 다른 보고 경로를 쓴다.",
+          "feedback": "큰 용기가 필요하지만, 숨겨진 위험이 커지는 것을 막습니다."
+        },
+        {
+          "id": "C",
+          "text": "동료들과 먼저 이야기해 같은 생각인 사람을 모은다.",
+          "feedback": "혼자가 아니라는 힘이 되지만, 보고가 늦어질 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 해결되었더라도 정해진 대로 알리는 선택이 투명한 정보 공유에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "보고하지 말자는 말을 들었을 때, 우리 조직에서 실제로 쓸 수 있는 다른 경로는 무엇인가요?",
+      "takeaway": "해결된 문제도 정해진 대로 알린다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [],
+      "attributeCodes": [
+        "CO3",
+        "RC2"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 이 사건에서는 비상발령과 보고 등 필요한 조치가 제때 이루어지지 않았습니다. [가상 장면] 당신은 책임자입니다. 지금 보고하면 일정이 늦어지고 비판도 받을 것입니다. 아직 확인되지 않은 점도 많습니다.",
+      "prompt": "어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "지금 아는 것과 모르는 것을 나누어 바로 보고한다.",
+          "feedback": "부담이 크지만, 함께 대응할 시간을 확보하고 신뢰를 지킵니다."
+        },
+        {
+          "id": "B",
+          "text": "원인을 밝힌 뒤, 정확한 내용으로 한 번에 보고한다.",
+          "feedback": "정확함은 중요하지만, 그동안 다른 사람은 위험을 모릅니다."
+        },
+        {
+          "id": "C",
+          "text": "윗사람에게 말로 먼저 알리고, 공식 보고는 지시에 따른다.",
+          "feedback": "빠른 공유지만, 공식 책임이 다른 사람에게 넘어갑니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 완벽하지 않아도 제때 사실을 알리는 선택이 리더의 책임에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "나쁜 소식을 처음 들은 리더의 반응은 다음 보고에 어떤 영향을 줄까요?",
+      "takeaway": "아는 것과 모르는 것을 나누어 제때 알린다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [],
+      "attributeCodes": [
+        "LA8",
+        "CO3"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 사건이 일어난 사실과 알려지지 않은 사실은 서로 다른 문제입니다. [가상 장면] 조직에서 뒤늦게 알려진 일이 있었습니다. 신뢰를 되찾기 위한 회의가 열립니다.",
+      "prompt": "이 회의에서 가장 먼저 다룰 것은 무엇이어야 할까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "누가 언제 알았고, 왜 말하지 못했는지",
+          "feedback": "말하지 못한 조건을 찾지만, 처벌만 찾는 자리가 되지 않아야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "영향을 받은 사람들에게 무엇을 설명할지",
+          "feedback": "밖의 신뢰를 먼저 생각하지만, 안의 원인도 함께 밝혀야 합니다."
+        },
+        {
+          "id": "C",
+          "text": "다음에 누구든 바로 알릴 수 있는 방법",
+          "feedback": "앞을 보게 하지만, 지난 일을 덮는다는 인상을 줄 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "사건 자체와 늦은 보고 가운데, 신뢰에 더 오래 영향을 주는 것은 무엇일까요?",
+      "takeaway": "늦게 알린 것도 신뢰에 영향을 준다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [],
+      "attributeCodes": [
+        "CO3",
+        "WE3"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2012-0001_v1.md"
+  },
+  "causes": [],
+  "cultureAnalysis": [],
+  "applicationQuestions": [
+    "문제가 해결된 뒤에도 보고해야 하는 기준을 알고 있는가?",
+    "책임자가 보고를 막을 때 쓸 수 있는 경로가 있는가?",
+    "나쁜 소식을 가져온 사람에게 어떻게 반응하는가?"
+  ],
+  "teamScenarios": [
+    "[가상] 팀장이 “우리끼리만 알자”고 합니다. 팀원이 안전하게 말할 방법을 세 가지 찾아봅니다.",
+    "[가상] 뒤늦게 사실을 안 경영자가 되어, 구성원에게 할 첫마디를 써 봅니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "보고할지 망설여지면 보고하는 쪽을 기본으로 삼는다."
+    ],
+    "team": [
+      "책임자를 거치지 않는 보고 경로를 모두에게 다시 알린다."
+    ]
+  }
+}

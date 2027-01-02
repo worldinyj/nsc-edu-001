@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2025-0003",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "신한울2호기-2025-03",
+    "officialTitle": "신한울2호기 보조건물 관리구역 정상배기 공기정화기 입구 방사선감시기 경보 발생",
+    "title": "절차대로 했는데 울린 경보 (신한울2호기, 2025)",
+    "occurredAt": "2025-03-14T03:35:00+09:00",
+    "facility": "신한울2호기",
+    "lifecycle": "operation",
+    "operatingState": "정비를 위한 정지 중",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "OPIS 사건 상세정보(사건요약)",
+      "documentId": "신한울2호기-2025-03",
+      "title": "신한울2호기 보조건물 관리구역 정상배기 공기정화기 입구 방사선감시기 경보 발생 (신한울2호기-2025-03)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=1025",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "정비를 위해 원자로를 정지한 뒤 시료를 채취하는 과정에서 기체 방사성물질이 보조건물로 누출되어 감시기 경보가 울렸다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "종합운전 절차서에 따른 이전 작업으로 시료채취 배관에 기체가 들어와 있었고, 이후 시료를 배수하면서 이동했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "외부 영향은 배출관리기준의 약 110분의 1 수준으로 기준을 만족했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "대책으로 배수 경로 선정 권고, 시료채취 절차 보완, 운전경험 긴급전파 등이 이루어졌다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "첨부된 사건조사보고서와 등급평가 안건 파일은 아직 대조하지 않았습니다.",
+    "OPIS 페이지에서 조사보고서 공개일을 확인하지 못했습니다.",
+    "절차서와 안내의 미흡은 대책에서 거꾸로 읽은 것으로, 사건요약이 원인으로 확정한 표현은 아닙니다."
+  ],
+  "learningTags": [
+    {
+      "label": "업무 소통",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO1"
+    },
+    {
+      "label": "가정상황 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA3"
+    },
+    {
+      "label": "보수적 성향",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "DM2"
+    },
+    {
+      "label": "규정",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PA1"
+    },
+    {
+      "label": "투명한 정보 공유",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CO3"
+    },
+    {
+      "label": "운전 경험",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL1"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 앞선 작업으로 배관 안의 상태가 달라져 있었고, 뒤이은 시료채취 과정에서 경보가 울렸습니다. [가상 장면] 당신은 늘 하던 작업을 준비합니다. 오늘은 다른 팀이 같은 계통에서 먼저 일했습니다.",
+      "prompt": "시작하기 전에 무엇을 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "내 절차서를 처음부터 끝까지 다시 읽어 빠진 단계가 없게 하고 시작한다.",
+          "feedback": "기본을 지키지만, 절차서에는 오늘의 변화가 적혀 있지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "다른 팀의 작업이 모두 끝났는지만 확인하고 시작한다.",
+          "feedback": "겹치는 일은 막지만, 끝난 뒤 무엇이 달라졌는지는 모릅니다."
+        },
+        {
+          "id": "C",
+          "text": "다른 팀에게 무엇이 달라졌는지 묻고 내 일에 줄 영향을 따진다.",
+          "feedback": "시간이 들지만, 두 작업 사이에 숨은 영향을 찾을 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 앞선 작업이 바꾼 조건을 묻는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "서로 다른 팀의 일이 만나는 곳에서 정보가 끊기는 이유는 무엇일까요?",
+      "takeaway": "시작하기 전에 앞선 일이 바꾼 것을 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "CO1",
+        "QA3"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 새벽에 경보가 울렸고, 조사 결과 외부 영향은 기준보다 훨씬 낮았습니다. [가상 장면] 새벽 3시 반, 경보가 울렸습니다. 수치는 낮아 보입니다. 동료는 “아침에 전문가가 오면 보자”고 합니다.",
+      "prompt": "어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "정해진 대로 바로 알리고 대응하면서 수치의 변화를 살핀다.",
+          "feedback": "사람들을 깨우게 되지만, 모르는 상태를 혼자 판단하지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "수치를 10분마다 기록하다가, 오르기 시작하면 담당자에게 알린다.",
+          "feedback": "자료는 쌓이지만, 대응할 시간을 잃을 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "경보기가 고장인지부터 확인하고, 아니라면 알린다.",
+          "feedback": "원인을 찾는 일이지만, 고장이라는 가정에서 출발합니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 장면에서는 수치가 낮아 보여도 정해진 대응을 바로 시작하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "새벽에 깨운 일이 별일이 아니었을 때, 다음 날 우리는 뭐라고 말하나요?",
+      "takeaway": "경보가 울리면 진짜라고 생각하고 시작한다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [
+        "C1"
+      ],
+      "attributeCodes": [
+        "DM2",
+        "PA1"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 기준보다 훨씬 낮은 영향이었지만, 이 사건은 조사를 거쳐 공개되었고 대책도 마련되었습니다. [가상 장면] 영향이 작았던 일을 어디까지 알려야 할지 회의가 열렸습니다.",
+      "prompt": "알리는 기준으로 무엇이 가장 중요할까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "배울 점이 있는지",
+          "feedback": "학습에 좋지만, 배울 점이 없다고 쉽게 판단할 수 있습니다."
+        },
+        {
+          "id": "B",
+          "text": "사람들이 알고 싶어 하는지",
+          "feedback": "신뢰를 높이지만, 관심이 없는 위험은 빠질 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "미리 정해 둔 공개 기준에 드는지",
+          "feedback": "일관되지만, 기준에 들지 않는 일은 묻힐 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "“영향은 작았다”는 말을 믿게 하려면 어떤 설명을 함께 해야 할까요?",
+      "takeaway": "영향이 작아도 사실과 배운 점을 함께 나눈다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "CO3",
+        "CL1"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2025-0003_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "이전 작업에서 배관에 들어온 기체 방사성물질이 시료 배수 과정에서 건물 안으로 이동했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "대책으로 시료채취 때 배수 경로를 고르는 절차와 안내를 보완했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "classificationStatus": "대책에서 거꾸로 읽은 추정. 사건요약이 원인으로 확정하지 않음"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "WP3",
+      "attributeName": "문서화",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "rationale": "시료채취 절차 보완이 대책으로 제시되었습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C2",
+      "attributeCode": "CO1",
+      "attributeName": "업무 소통",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "rationale": "앞 작업의 영향이 뒤 작업에 전해져야 했다고 볼 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "앞선 작업이 내 작업에 준 영향을 어떻게 알 수 있는가?",
+    "밤이나 휴일에 경보가 울리면 누구에게 먼저 알리는가?",
+    "작은 사건에서 배운 점을 누구와 나누는가?"
+  ],
+  "teamScenarios": [
+    "[가상] 두 팀이 각자 절차를 지켰는데 문제가 생겼습니다. 두 절차 사이에 무엇이 필요했는지 찾아봅니다.",
+    "[가상] 새벽 경보로 나온 전문가가 “별일 아니네요”라고 말합니다. 다음에도 알리게 만드는 말로 바꿔 봅니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "작업 전에 같은 곳에서 누가 먼저 일했는지 확인한다."
+    ],
+    "team": [
+      "팀 사이에 주고받을 “달라진 점” 한 줄을 정한다."
+    ]
+  }
+}

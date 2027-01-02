@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "SC-2023-0001",
+  "version": 1,
+  "status": "draft",
+  "contentType": "public_event",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": "월성2호기-2023-03",
+    "officialTitle": "월성2호기 계획예방정비 중 등급4전원 모선 인입차단기 개방에 의한 예비디젤발전기 #2 자동기동",
+    "title": "조건이 맞는지 묻지 않은 시험 (월성2호기, 2023)",
+    "occurredAt": "2023-04-05T10:34:00+09:00",
+    "facility": "월성2호기",
+    "lifecycle": "operation",
+    "operatingState": "계획예방정비 중",
+    "officialCauseCategory": "인적 오류",
+    "ines": {
+      "value": 1,
+      "status": "confirmed"
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "S1",
+      "documentType": "OPIS 사건 상세정보(사건요약)",
+      "documentId": "월성2호기-2023-03",
+      "title": "월성2호기 계획예방정비 중 등급4전원 모선 인입차단기 개방에 의한 예비디젤발전기 #2 자동기동 (월성2호기-2023-03)",
+      "publisher": "한국원자력안전기술원(KINS) 원전안전운영정보시스템(OPIS)",
+      "officialUrl": "https://opis.kins.re.kr/accident/AccidentFailPresentDetailPop.do?eventSeqn=993",
+      "publishedAt": "unknown",
+      "accessedAt": "2027-01-02",
+      "rights": "공개자료. 원문을 옮기지 않고 사실을 요약·재구성했으며 공식 링크를 제공함."
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "summary": "시험을 시작할 조건이 갖추어지지 않은 상태에서 보호장치 시험이 진행되어 전원 차단기가 열렸다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F2",
+      "summary": "이 영향으로 예비디젤발전기가 자동으로 기동했고, 잔열 제거에 필요한 안전기능은 유지되었다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F3",
+      "summary": "작업을 설계하고 검토하고 승인하는 과정에서 전원이 끊길 가능성을 고려하지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    },
+    {
+      "factId": "F4",
+      "summary": "이 시험은 전원 상실을 일으킬 수 있는 작업으로 분류되거나 관리되지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "첨부된 사건조사보고서와 등급평가 안건 파일은 아직 대조하지 않았습니다.",
+    "OPIS 페이지에서 조사보고서 공개일을 확인하지 못했습니다.",
+    "Q3에 언급한 2014년 사건은 OPIS 관리번호 한빛2호기-2014-14의 사건요약을 참고했습니다."
+  ],
+  "learningTags": [
+    {
+      "label": "가정상황 확인",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA3"
+    },
+    {
+      "label": "업무 책임의식",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "PA2"
+    },
+    {
+      "label": "작업 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "WP1"
+    },
+    {
+      "label": "원자력의 특수성",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "QA1"
+    },
+    {
+      "label": "운전 경험",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "CL1"
+    },
+    {
+      "label": "일관적 프로세스",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "DM1"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 시험을 시작할 조건이 갖추어지지 않은 상태에서 시험이 진행되었습니다. [가상 장면] 승인된 작업허가서를 받았습니다. 시작 조건 중 하나가 현장 표시와 달라 보이지만, 이미 세 사람이 서명했습니다.",
+      "prompt": "어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "세 사람이 검토했으니, 표시가 틀렸다고 보고 진행한다.",
+          "feedback": "검토를 믿는 것도 협업이지만, 세 사람이 지금의 현장을 본 것은 아닙니다."
+        },
+        {
+          "id": "B",
+          "text": "시작하지 않고, 서명한 사람과 현장 상태를 함께 확인한다.",
+          "feedback": "다시 묻기 부담스럽지만, 승인할 때와 지금의 차이를 찾을 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "영향이 적은 단계부터 시작하며, 그동안 확인을 부탁한다.",
+          "feedback": "시간을 아끼지만, 어느 단계가 안전한지도 조건에 달려 있습니다."
+        }
+      ],
+      "recommendedOptionId": "B",
+      "recommendationRationale": "이 가상 장면에서는 서명보다 지금의 조건을 확인하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "서명이 여러 개일수록 각자의 책임감은 커질까요, 작아질까요?",
+      "takeaway": "승인서가 있어도 시작 조건은 내 눈으로 본다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "QA3",
+        "PA2"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 작업을 검토하고 승인하는 과정에서 전원이 끊길 가능성을 고려하지 못했습니다. [가상 장면] 당신은 오늘 작업 20건을 검토해야 합니다. 그중 하나에 처음 보는 조합이 있지만, 분류는 “일반 작업”입니다.",
+      "prompt": "검토자로서 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "분류대로 처리하되, 주의하라는 의견을 적어 승인한다.",
+          "feedback": "걱정은 남기지만, 무엇을 주의할지는 현장이 알아내야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "지난번 비슷한 작업에 문제가 없었는지 기록을 찾아보고 같으면 승인한다.",
+          "feedback": "근거를 찾는 좋은 습관이지만, 처음 보는 조합은 기록에 없을 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "최악의 경우 무엇이 멈출지 담당자에게 묻고, 답을 본 뒤 정한다.",
+          "feedback": "다른 검토가 늦어지지만, 분류에서 빠진 영향을 찾을 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 장면에서는 분류 이름보다 실제 영향을 묻는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "검토할 건수가 너무 많을 때, 검토자는 무엇을 줄이고 무엇을 지켜야 할까요?",
+      "takeaway": "검토할 때는 “잘못되면 무엇이 멈추나”를 묻는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [
+        "C2"
+      ],
+      "attributeCodes": [
+        "WP1",
+        "QA1"
+      ]
+    },
+    {
+      "questionId": "Q3",
+      "mode": "discussion_only",
+      "scenarioType": "fictional_inspired",
+      "scenario": "[실제 사건] 2014년 한빛2호기에서도 전원 상실을 일으킬 수 있는 작업으로 분류되지 않은 시험 중에 비슷한 유형의 사건이 있었습니다. [가상 장면] 당신은 다른 발전소의 사례를 읽었습니다. 동료는 “우리와 설비가 다르다”고 말합니다.",
+      "prompt": "다른 곳의 경험을 우리 일로 바꾸는 데 무엇이 가장 중요할까요?",
+      "options": [
+        {
+          "id": "A",
+          "text": "설비보다 일하는 방식에서 닮은 점 찾기",
+          "feedback": "배울 점이 넓어지지만, 지나친 일반화는 조심해야 합니다."
+        },
+        {
+          "id": "B",
+          "text": "우리에게도 일어날 수 있는지 직접 시험해 보지 않고 따져 보기",
+          "feedback": "안전하게 점검할 수 있지만, 전문가의 도움이 필요합니다."
+        },
+        {
+          "id": "C",
+          "text": "읽은 사람이 바꿀 것 하나를 정해 실행하기",
+          "feedback": "행동으로 이어지지만, 중요한 것을 고르는 기준이 필요합니다."
+        }
+      ],
+      "recommendedOptionId": null,
+      "recommendationRationale": null,
+      "discussionPrompt": "“우리와는 다르다”는 말이 맞을 때와 핑계일 때를 어떻게 구별할까요?",
+      "takeaway": "다른 곳의 사건에서 우리와 닮은 점부터 찾는다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "causeIds": [
+        "C3"
+      ],
+      "attributeCodes": [
+        "CL1",
+        "DM1"
+      ]
+    }
+  ],
+  "analysisReport": {
+    "version": 1,
+    "status": "draft",
+    "fileId": "docs/opis/SC-2023-0001_v1.md"
+  },
+  "causes": [
+    {
+      "causeId": "C1",
+      "type": "direct",
+      "summary": "전기가 공급되는 상태에서 보호장치 시험을 진행했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+    },
+    {
+      "causeId": "C2",
+      "type": "contributing",
+      "summary": "작업의 설계·검토·승인 과정에서 전원 상실 가능성을 고려하지 못했다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+    },
+    {
+      "causeId": "C3",
+      "type": "contributing",
+      "summary": "전원 상실을 일으킬 수 있는 작업으로 분류·관리하지 않았다.",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "classificationStatus": "사건요약에는 직접·근본·기여 구분이 없어 교육용으로 나눈 초안"
+    }
+  ],
+  "cultureAnalysis": [
+    {
+      "causeId": "C2",
+      "attributeCode": "WP1",
+      "attributeName": "작업 관리",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "rationale": "작업 설계·검토·승인 과정의 미흡이 언급됩니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C2",
+      "attributeCode": "QA3",
+      "attributeName": "가정상황 확인",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "rationale": "시작 조건에 대한 가정이 확인되지 않은 것으로 볼 수 있습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    },
+    {
+      "causeId": "C3",
+      "attributeCode": "DM1",
+      "attributeName": "일관적 프로세스",
+      "evidenceRefs": [
+        {
+          "sourceId": "S1",
+          "section": "사건요약"
+        }
+      ],
+      "rationale": "위험 작업의 분류 기준이 적용되지 않았습니다.",
+      "assessmentStatus": "candidate",
+      "limitations": "사건요약만 근거로 한 교육용 해석 후보이며 규제기관의 판정이 아닙니다."
+    }
+  ],
+  "applicationQuestions": [
+    "시작 조건을 현장에서 직접 확인하는 단계가 있는가?",
+    "위험 작업으로 분류하는 기준을 모두 알고 있는가?",
+    "다른 곳의 사건을 읽고 실제로 바꾼 것이 있는가?"
+  ],
+  "teamScenarios": [
+    "[가상] 검토자가 승인을 미루자 작업팀이 항의합니다. 양쪽이 서로에게 필요한 정보를 적어 봅니다.",
+    "[가상] 일반 작업으로 분류된 일에서 큰 영향을 발견했습니다. 분류를 바꾸는 과정을 정해 봅니다."
+  ],
+  "practiceTasks": {
+    "individual": [
+      "시작하기 전에 조건 하나하나를 현장 표시와 맞춰 본다."
+    ],
+    "team": [
+      "이번 달 다른 곳의 사건 하나를 골라 닮은 점을 이야기한다."
+    ]
+  }
+}

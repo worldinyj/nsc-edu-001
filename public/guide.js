@@ -28,7 +28,7 @@ function render({questions}){
  for(const q of questions){
   const card=el('section','',root,'guide-question');
   el('h2',`질문 ${q.index+1}/${questions.length} · ${q.title}`,card);
-  el('p',`${q.contentType==='fictional_demo'?'가상 사례':'사례'} ${q.caseId} v${q.version}`,card,'hint');
+  el('p',`${q.contentType==='fictional_demo'?'가상 사례':'실제 사건 바탕'} ${q.caseId} v${q.version}`,card,'hint');
   el('p',q.scenario,card,'scenario');el('h3',q.prompt,card);
   for(const o of q.options){const p=el('p','',card,'option-row');el('span',o.id,p,'letter');p.append(' ');el('span',o.text,p,'option-text');}
   tally(card,q);
