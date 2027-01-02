@@ -1,9 +1,11 @@
 from content import ROOT, read, validate, digest
 import json
+# Reviewed list of built-in fictional demos; a stray file in samples/ is never published.
+BUILTIN={f'DEMO-000{n}_v1.json' for n in range(1,7)}
 cases={}
 for p in sorted((ROOT/'samples').glob('*.json')):
     c=validate(read(p))
-    if p.name in {'DEMO-0001_v1.json','DEMO-0002_v1.json','DEMO-0003_v1.json'} and c['contentType']=='fictional_demo': cases[(c['caseId'],c['version'])]=c
+    if p.name in BUILTIN and c['contentType']=='fictional_demo': cases[(c['caseId'],c['version'])]=c
 for p in sorted((ROOT/'registry').glob('*.json')):
     r=read(p); c=validate(r['content']); key=(c['caseId'],c['version'])
     if r['hash']!=digest(c): raise ValueError('content hash mismatch')

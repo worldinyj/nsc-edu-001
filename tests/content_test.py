@@ -17,4 +17,14 @@ class ContentTests(unittest.TestCase):
             with self.assertRaises(ValueError): transition(p,changed,'approve','reviewer','test')
             r=transition(p,self.c,'approve','reviewer','test');self.assertEqual(r['status'],'published')
             self.assertEqual(len(transition(p,self.c,'archive','reviewer','test')['audit']),3)
+    def test_builtin_demos(self):
+        import case_markdown
+        demos=[read(p) for p in sorted((ROOT/'samples').glob('*.json'))]
+        self.assertEqual(len(demos),6)
+        for c in demos:
+            validate(c);self.assertEqual((c['contentType'],c['status'],c['sources']),('fictional_demo','draft',[]))
+        # Answers must not follow one letter, and a discussion-only case is included.
+        self.assertEqual({q['recommendedOptionId'] for c in demos for q in c['questions']},{'A','B','C',None})
+        for name,text in case_markdown.documents().items():
+            self.assertEqual((case_markdown.OUT/name).read_text(encoding='utf-8'),text,name)
 if __name__=='__main__': unittest.main()

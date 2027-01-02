@@ -1,9 +1,10 @@
 import {browserAuth,authHeaders} from './auth.js';
-let auth=null;
+let auth=null,contentAdmin=false;
 const app=document.querySelector('#app'),notice=document.querySelector('#notice');const projection=location.pathname==='/projector';let lastQuestion=null, failures=0, nextPoll=0;let token=projection?location.hash.slice(1):localStorage.getItem('sc-token'),selected=null,signature='';
 // RC17: ignore out-of-order state (lower revision), server-clock countdown.
 let lastRevision=-1,lastCode=null,clockOffset=0,deadlineAt=0,countdownEl=null;
 const SIGNAL_LABELS={question:'질문 있어요',more_time:'시간이 더 필요해요',understood:'이해했어요'};
+const REASON_LABELS={evidence:'사실·근거 확인',procedure:'절차·권한',team:'팀과의 소통',time:'일정·시간',experience:'이전 경험'};
 const PHASE_LABELS={lobby:'대기 중',open:'투표 중',closed:'투표 마감',results:'결과 공개',explain:'해설 및 토론',ended:'종료'};
 // Screen readers: one persistent live region outside #app, updated only when the step or own answer changes.
 const announcer=document.querySelector('#announce');let announced='';
@@ -30,7 +31,7 @@ function run(fn,key=actionKey){if(pendingActions.has(key))return;pendingActions.
 async function apply(request){const t=token,s=await request;if(token===t)render(s);}
 function login(){app.replaceChildren();delete app.dataset.phase;delete app.dataset.role;el('h1','안전 판단의 순간');el('p','실명·소속을 수집하지 않습니다. 시연 중 기술적 참가 토큰과 응답이 서버에 저장됩니다. 개인 평가에 사용하지 않습니다.');const code=el('input','');code.placeholder='6자리 참가 코드';code.inputMode='numeric';code.autocomplete='off';code.setAttribute('enterkeyhint','go');code.setAttribute('aria-label','참가 코드');const clean=v=>String(v||'').replace(/\D/g,'').slice(0,6);code.value=clean(new URLSearchParams(location.search).get('code'));code.oninput=()=>{code.value=clean(code.value);};const joinNow=()=>run(async()=>{const c=clean(code.value);if(c.length!==6)throw Error('강사 화면에 보이는 6자리 숫자 코드를 입력해 주세요.');if(auth)await auth.guest();try{await enter(await api('join',{code:c}));}catch(e){if(e.status===404)throw Error('참가 코드를 찾을 수 없어요. 코드를 다시 확인하거나, 세션이 끝났는지 강사에게 물어보세요.');throw e;}},'join');code.onkeydown=e=>{if(e.key==='Enter')joinNow();};const joinBtn=button('안내에 동의하고 입장',joinNow);if(code.value.length===6){const hint=el('p',`QR로 들어왔어요. 코드 ${spaced(code.value)} · 아래 버튼만 누르면 입장합니다.`);code.before(hint);setTimeout(()=>joinBtn.focus(),0);}joinBtn.className='primary';
 // Trainees arriving by QR see only the join form; the teacher form stays one tap away.
-const desk=box('teacher-entry',app,'details');desk.open=code.value.length!==6;el('h2','강사용 · 세션 만들기',el('summary','',desk));embedNote(desk);const picked=[];const pickBox=el('fieldset','',desk);el('legend','교육 사례 선택(1~10개, 고른 순서대로 진행)',pickBox);const catalogInfo=el('p','',desk);catalogInfo.setAttribute('aria-live','polite');const filter=el('input','',desk);filter.placeholder='사례 제목 또는 속성 코드 검색';filter.setAttribute('aria-label',filter.placeholder);pickBox.before(filter);const list=el('div','',pickBox);api('cases').then(items=>{const describe=()=>{const chosen=picked.map(id=>items.find(x=>x.caseId===id)).filter(Boolean);catalogInfo.textContent=chosen.length?`선택 ${chosen.length}개 · 질문 총 ${chosen.reduce((n,c)=>n+c.questionCount,0)}개 · 순서: ${chosen.map((c,i)=>(i+1)+'. '+c.title).join(' → ')}${chosen.some(c=>!['approved','published'].includes(c.status))?' · 승인 전 사례가 있어 시연·검토용으로만 쓰세요.':''}`:(items.length?'진행할 사례를 골라 주세요.':'사용 가능한 사례 없음');};const populate=()=>{list.replaceChildren();const term=filter.value.trim().toLowerCase();for(const c of items.filter(c=>[c.title,c.caseId,...c.attributeCodes].join(' ').toLowerCase().includes(term))){const row=el('label','',list);row.className='case-pick';const box=document.createElement('input');box.type='checkbox';box.value=c.caseId;box.checked=picked.includes(c.caseId);box.onchange=()=>{const k=picked.indexOf(c.caseId);if(box.checked&&k<0){if(picked.length>=10){box.checked=false;say('사례는 최대 10개까지 고를 수 있어요.');return;}picked.push(c.caseId);}if(!box.checked&&k>=0)picked.splice(k,1);describe();};row.append(box,` ${c.title} · 질문 ${c.questionCount}개 · ${c.contentType==='fictional_demo'?'가상 시연':'사례'} · ${({draft:'승인 전(초안)',review:'검토 중',in_review:'검토 중',approved:'승인됨',published:'승인됨',retired:'사용 중지',archived:'사용 중지'})[c.status]??'상태 미표기'}`);}describe();};if(items.length===1)picked.push(items[0].caseId);filter.oninput=populate;populate();}).catch(e=>say(e.message));const email=auth?el('input','',desk):null;if(email){email.type='email';email.placeholder='강사 이메일';email.setAttribute('aria-label','강사 이메일');}const key=el('input','',desk);key.type='password';key.placeholder=auth?'비밀번호':'강사 키';key.setAttribute('aria-label',key.placeholder);const limit=el('select','',desk);limit.setAttribute('aria-label','투표 제한시간');for(const [v,l] of [['','제한시간 없음(토론형)'],['30','제한시간 30초'],['60','제한시간 60초'],['90','제한시간 90초'],['120','제한시간 120초'],['180','제한시간 180초']]){const o=el('option',l,limit);o.value=v;}button(auth?'세션 만들기':'시연 세션 만들기',()=>run(async()=>{if(!picked.length)throw Error('교육 사례를 하나 이상 선택하세요.');if(auth)await auth.teacher(email.value,key.value);await enter(await api('create',{key:auth?undefined:key.value,caseId:picked[0],caseIds:[...picked],timeLimitSec:limit.value?Number(limit.value):undefined}));}),desk).className='primary';if(auth)button('계정 로그아웃',()=>run(async()=>{await auth.signOut();localStorage.removeItem('sc-token');token=null;login();}),desk).className='secondary';}
+const desk=box('teacher-entry',app,'details');desk.open=code.value.length!==6;el('h2','강사용 · 세션 만들기',el('summary','',desk));embedNote(desk);const picked=[];const pickBox=el('fieldset','',desk);el('legend','교육 사례 선택(1~10개, 고른 순서대로 진행)',pickBox);const catalogInfo=el('p','',desk);catalogInfo.setAttribute('aria-live','polite');const filter=el('input','',desk);filter.placeholder='사례 제목 또는 속성 코드 검색';filter.setAttribute('aria-label',filter.placeholder);pickBox.before(filter);const list=el('div','',pickBox),order=el('ol','',desk);order.className='picked';order.setAttribute('aria-label','진행 순서');api('cases').then(items=>{const describe=()=>{const chosen=picked.map(id=>items.find(x=>x.caseId===id)).filter(Boolean);catalogInfo.textContent=chosen.length?`선택 ${chosen.length}개 · 질문 총 ${chosen.reduce((n,c)=>n+c.questionCount,0)}개${chosen.some(c=>!['approved','published'].includes(c.status))?' · 승인 전 사례가 있어 시연·검토용으로만 쓰세요.':''}`:(items.length?'진행할 사례를 골라 주세요.':'사용 가능한 사례 없음');order.replaceChildren();for(const [i,c] of chosen.entries()){const li=el('li',c.title+' ',order);if(!i)continue;const up=el('button','위로',li);up.type='button';up.className='secondary';up.setAttribute('aria-label',`${c.title} 순서 위로`);up.onclick=()=>{[picked[i-1],picked[i]]=[picked[i],picked[i-1]];describe();(order.children[i-1].querySelector('button')??order.children[i]?.querySelector('button'))?.focus();};}};const populate=()=>{list.replaceChildren();const term=filter.value.trim().toLowerCase();for(const c of items.filter(c=>[c.title,c.caseId,...c.attributeCodes].join(' ').toLowerCase().includes(term))){const row=el('label','',list);row.className='case-pick';const box=document.createElement('input');box.type='checkbox';box.value=c.caseId;box.checked=picked.includes(c.caseId);box.onchange=()=>{const k=picked.indexOf(c.caseId);if(box.checked&&k<0){if(picked.length>=10){box.checked=false;say('사례는 최대 10개까지 고를 수 있어요.');return;}picked.push(c.caseId);}if(!box.checked&&k>=0)picked.splice(k,1);describe();};row.append(box,` ${c.title} · 질문 ${c.questionCount}개 · ${c.contentType==='fictional_demo'?'가상 시연':'사례'} · ${({draft:'승인 전(초안)',review:'검토 중',in_review:'검토 중',approved:'승인됨',published:'승인됨',retired:'사용 중지',archived:'사용 중지'})[c.status]??'상태 미표기'}`);}describe();};if(items.length===1)picked.push(items[0].caseId);filter.oninput=populate;populate();}).catch(e=>say(e.message));const email=auth?el('input','',desk):null;if(email){email.type='email';email.placeholder='강사 이메일';email.setAttribute('aria-label','강사 이메일');}const key=el('input','',desk);key.type='password';key.placeholder=auth?'비밀번호':'강사 키';key.setAttribute('aria-label',key.placeholder);const limit=el('select','',desk);limit.setAttribute('aria-label','투표 제한시간');for(const [v,l] of [['','제한시간 없음(토론형)'],['30','제한시간 30초'],['60','제한시간 60초'],['90','제한시간 90초'],['120','제한시간 120초'],['180','제한시간 180초']]){const o=el('option',l,limit);o.value=v;}button(auth?'세션 만들기':'시연 세션 만들기',()=>run(async()=>{if(!picked.length)throw Error('교육 사례를 하나 이상 선택하세요.');if(auth)await auth.teacher(email.value,key.value);await enter(await api('create',{key:auth?undefined:key.value,caseId:picked[0],caseIds:[...picked],timeLimitSec:limit.value?Number(limit.value):undefined}));}),desk).className='primary';const more=el('p','',desk);el('a','누적 교육 현황 보기',more).href='/coverage';if(contentAdmin){more.append(' · ');el('a','교육 사례 관리',more).href='/admin';}if(auth)button('계정 로그아웃',()=>run(async()=>{await auth.signOut();localStorage.removeItem('sc-token');token=null;login();}),desk).className='secondary';}
 async function enter(r){token=r.token;projectorHref='';lastRevision=-1;lastCode=null;localStorage.setItem('sc-token',token);signature='';await refresh();}
 // One QR element per session is reused across renders, so votes and signals cause neither flicker nor repeated /api/qr calls.
 let qrEl=null,qrCode=null,qrRetryAt=0;
@@ -73,11 +74,13 @@ function renderTeacherLinks(s){
  if(projectorHref){const link=el('a','전용 투사 화면 열기',row);link.className='projector-link link-button';link.href=projectorHref;link.target='_blank';link.rel='noopener';
   button('투사 주소 복사',()=>run(async()=>{await copyText(location.origin+projectorHref);say('투사 주소를 복사했어요. 투사용 브라우저의 주소창에 붙여 넣으세요. 교육생에게는 보내지 마세요.');}),row).className='secondary';}
  else button('투사 화면 열기',()=>run(async()=>{const t=token,p=await api('projector',{});if(token!==t)return;projectorHref='/projector#'+p.token;signature='';await refresh();app.querySelector('.projector-link')?.focus({preventScroll:true});}),row).className='secondary';
+ const g=el('a','진행안 보기·인쇄(해설 포함)',row);g.className='link-button';g.href='/guide';g.target='_blank';g.rel='noopener';
  const a=el('a','참가 링크 열기',row);a.className='link-button';a.href=joinUrl(s.code);a.target='_blank';a.rel='noopener';
 }
 function renderQuestion(s,parent){
  const q=box('question-box',parent),voting=s.role==='guest'&&s.phase==='open'&&!s.mine;
  el('p',s.question.scenario,q).className='scenario';el('h2',s.question.prompt,q);
+ if(voting&&s.firstChoice)el('p',`1차에서는 ${s.firstChoice}를 골랐어요. 그대로 유지해도, 바꿔도 좋습니다.`,q).className='hint';
  const list=box('options',q);let submit;
  for(const o of s.question.options){
   if(!voting){const p=el('p','',list);p.className='option-row'+(s.mine===o.id?' mine':'');optionText(p,o.id,o.text);continue;}
@@ -87,6 +90,10 @@ function renderQuestion(s,parent){
  if(voting){submit=button('선택 제출',()=>{const option=selected;run(async()=>{await apply(api('vote',{cycle:s.cycle,option,questionIndex:s.questionIndex}));selected=null;});},q);submit.disabled=!selected;submit.className='submit-vote';}
  if(s.mine)el('p','접수 완료: '+s.mine,q).className='received';
 }
+function renderReasonPicker(s){
+ const panel=box('signals',app,'section');el('h2','왜 그렇게 골랐나요? (선택 사항)',panel);el('p','가장 가까운 이유 하나를 익명으로 남길 수 있어요. 결과가 공개되기 전까지 바꿀 수 있습니다.',panel).className='hint';const row=box('signal-row',panel);
+ for(const [k,label] of Object.entries(REASON_LABELS)){const on=s.myReason===k;const b=button(label,()=>run(()=>apply(api('reason',{cycle:s.cycle,questionIndex:s.questionIndex,kind:on?null:k}))),row);b.className='signal';b.setAttribute('aria-pressed',String(on));}
+}
 function renderGuestSignals(s){
  const panel=box('signals',app,'section');el('h2','강사에게 익명으로 알리기',panel);el('p','누가 보냈는지는 표시되지 않아요. 다시 누르면 취소됩니다.',panel).className='hint';const row=box('signal-row',panel);
  for(const [k,label] of Object.entries(SIGNAL_LABELS)){const on=s.mySignals.includes(k);const b=button(label,()=>run(()=>apply(api('signal',{kind:k,on:!on}))),row);b.className='signal';b.setAttribute('aria-pressed',String(on));}
@@ -94,6 +101,11 @@ function renderGuestSignals(s){
 function renderSignalSummary(s,parent){
  el('p','교육생 신호(익명) · '+Object.entries(SIGNAL_LABELS).map(([k,l])=>`${l} ${s.signals[k]??0}명`).join(' · '),parent).className='signal-summary';
  if(s.role==='teacher'&&(s.signals.question>0||s.signals.more_time>0))el('p','질문이나 시간 요청이 있어요. 마감 전에 잠시 확인해 보세요.',parent);
+}
+function renderOwn(s){
+ const mine=s.mine??'미제출';let text=`내 선택: ${mine}`;
+ if(s.cycle===2){const first=s.firstChoice??'미제출';text=`내 선택: 1차 ${first} → 2차 ${mine}`;if(s.firstChoice&&s.mine)text+=s.firstChoice===s.mine?' · 생각을 다시 확인했어요.':' · 새로운 관점을 반영했어요.';}
+ el('p',text,app).className='received';
 }
 function renderHistory(s){
  const h2=box('history');el('h2','이전 질문 결과',h2);
@@ -103,7 +115,12 @@ function renderResults(s,parent){
  const r0=box('results-box',parent);
  for(const [i,r] of s.results.entries()){const round=box('round',r0);el('h2',`${i+1}차 결과 · ${r.total}명`,round);
   if(!r.counts){el('p',r.total===0?'응답 없음':'소수 응답 보호를 위해 분포 비공개',round);continue;}
-  for(const [o,n] of Object.entries(r.counts)){const row=box('bar',round);el('p',`${o} · ${n}명 · ${Math.round(n/r.total*100)}%`,row);const p=el('progress','',row);p.max=r.total;p.value=n;p.setAttribute('aria-label',o+' 응답 수');}}
+  for(const [o,n] of Object.entries(r.counts)){const row=box('bar',round);el('p',`${o} · ${n}명 · ${Math.round(n/r.total*100)}%`,row);const p=el('progress','',row);p.max=r.total;p.value=n;p.setAttribute('aria-label',o+' 응답 수');}
+  renderReasons(s.reasons?.[i],round);}
+}
+function renderReasons(r,parent){
+ if(!r?.total)return;
+ el('p',`선택 이유(익명) ${r.total}명 · ${r.counts?Object.entries(r.counts).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${REASON_LABELS[k]??k} ${n}명`).join(' · '):'소수 응답 보호를 위해 비공개'}`,parent).className='reasons';
 }
 function renderExplanation(s,parent){
  const x=s.explanation,e=box('explain-box',parent);el('h2','해설 및 토론',e);
@@ -123,7 +140,7 @@ function renderAnalysis(r){
  panel.scrollIntoView({block:'nearest'});
 }
 function renderTeacherControls(s){
- const actions={lobby:[['open','질문 열기']],open:[['close','투표 마감']],closed:[['results','결과 공개']],results:[['explain','해설 공개']],explain:[...(s.questionIndex+1<s.questionCount?[['next','다음 질문']]:[]),...(s.cycle===1?[['repeat','재투표','secondary']]:[]),['end','세션 종료','secondary danger']]}[s.phase]||[];
+ const actions={lobby:[['open','질문 열기']],open:[['close','투표 마감'],...(s.deadline?[['extend','30초 연장','secondary']]:[])],closed:[['results','결과 공개']],results:[['explain','해설 공개']],explain:[...(s.questionIndex+1<s.questionCount?[['next','다음 질문']]:[]),...(s.cycle===1?[['repeat','재투표','secondary']]:[]),['end','세션 종료','secondary danger']]}[s.phase]||[];
  if(actions.length){const bar=box('controls');for(const [a,label,kind] of actions)button(label,()=>run(async()=>{selected=null;await apply(api('action',{action:a,expectedRevision:s.revision}));}),bar).className=kind??'primary';}
  if(!s.results&&!s.history?.length)return;
  const tools=box('tools');
@@ -151,22 +168,25 @@ function render(s){
  const sig=JSON.stringify({...s,serverNow:undefined});if(sig===signature)return;signature=sig;
  const focused=document.activeElement,focusedText=['BUTTON','A'].includes(focused?.tagName)?focused.textContent:null;
  const qkey=s.questionIndex+":"+s.cycle;if(lastQuestion!==qkey){selected=null;lastQuestion=qkey;}
- app.replaceChildren();app.dataset.phase=s.phase;app.dataset.role=s.role;countdownEl=null;
+ app.classList.toggle('step-in',app.dataset.phase!==s.phase);app.replaceChildren();app.dataset.phase=s.phase;app.dataset.role=s.role;countdownEl=null;
  if(projection)renderProjector(s);
  else{
   renderHead(s);renderCounts(s,app);renderTimer(s,app);
   if(s.role==='teacher'){renderTeacherLinks(s);if(s.phase==='lobby')renderJoinBox(s,app);}
   else if(s.phase==='lobby')el('p','입장했습니다. 강사가 질문을 열면 이 화면이 자동으로 바뀝니다.',app).className='waiting';
   if(s.question)renderQuestion(s,app);
+  if(s.role==='guest'&&s.results)renderOwn(s);
   if(s.results)renderResults(s,app);
   if(s.explanation)renderExplanation(s,app);
+  if(s.role==='guest'&&s.mine&&['open','closed'].includes(s.phase))renderReasonPicker(s);
   if(s.role==='guest'&&Array.isArray(s.mySignals)&&!['lobby','ended'].includes(s.phase))renderGuestSignals(s);
   if(s.signals&&s.phase!=='lobby')renderSignalSummary(s,app);
   if(s.history?.length)renderHistory(s);
+  if(s.role==='guest'&&s.phase==='ended')el('p','함께해 주셔서 고맙습니다. 오늘 고른 실천 하나를 다음 업무에서 떠올려 보세요. 이 QR은 이번 수업에서만 쓸 수 있습니다.',app).className='waiting';
   if(s.role==='teacher')renderTeacherControls(s);
   button('이 기기에서 나가기',()=>{localStorage.removeItem('sc-token');token=null;projectorHref='';signature='';selected=null;say('');connection('');announced='';announcer.textContent='';login();},box('leave')).className='quiet';
  }
  tick();fitStage();announce(s);
  if(focusedText)[...app.querySelectorAll('button,a')].find(b=>b.textContent===focusedText)?.focus({preventScroll:true});
 }
-async function refresh(background=false){if(token){const t=token,epoch=actionEpoch;const s=await api('state');if(token===t&&epoch===actionEpoch&&!(background&&Date.now()<pressUntil))render(s);}}if(projection){document.body.classList.add('projection');if(!token){el('h1','투사 화면');el('p','강사 화면에서 투사 링크를 열어 주세요.');el('p','링크로 열었는데도 이 안내가 보이면 주소의 연결 정보가 빠진 것입니다. 강사 화면의 “투사 주소 복사”를 누르고, 이 창의 주소창에 붙여 넣어 주세요.');}}async function boot(){if(!projection){const c=await api('config');if(c.mode==='firebase')auth=await browserAuth(c.firebase);if(auth&&!auth.user){localStorage.removeItem('sc-token');token=null;}}if(token)await run(refresh);else if(!projection)login();}let ready=false;boot().then(()=>{ready=true;}).catch(e=>{app.replaceChildren();el('h1','초기화 실패');say(e.message);button('다시 시도',()=>location.reload());});async function poll(){if(!ready||!token||polling||pendingActions.size||Date.now()<nextPoll||document.hidden)return;polling=true;const t=token;try{await refresh(true);failures=0;connection('');}catch(e){if(token!==t)return;failures++;nextPoll=Date.now()+Math.min(30000,1000*2**Math.min(failures,5));connection(e.message+' · 연결 복구 중');if(projection&&failures>=2&&![401,403,410].includes(e.status)){app.replaceChildren();delete app.dataset.phase;el('h1','연결이 불안정합니다');el('p','연결이 불안정해 최신 결과를 확인할 수 없습니다. 오래된 결과는 숨겼습니다.');signature='';}if([401,403,410].includes(e.status)){if(!projection)localStorage.removeItem('sc-token');token=null;signature='';if(!projection)login();else{app.replaceChildren();delete app.dataset.phase;el('h1','투사 세션이 만료되었습니다');el('p','강사 화면에서 투사 링크를 다시 열어 주세요.');}}}finally{polling=false;}}setInterval(poll,1000);window.addEventListener('online',()=>{nextPoll=0;poll();});document.addEventListener('visibilitychange',()=>{if(!document.hidden){nextPoll=0;poll();}});
+async function refresh(background=false){if(token){const t=token,epoch=actionEpoch;const s=await api('state');if(token===t&&epoch===actionEpoch&&!(background&&Date.now()<pressUntil))render(s);}}if(projection){document.body.classList.add('projection');if(!token){el('h1','투사 화면');el('p','강사 화면에서 투사 링크를 열어 주세요.');el('p','링크로 열었는데도 이 안내가 보이면 주소의 연결 정보가 빠진 것입니다. 강사 화면의 “투사 주소 복사”를 누르고, 이 창의 주소창에 붙여 넣어 주세요.');}}async function boot(){if(!projection){const c=await api('config');contentAdmin=c.contentAdmin===true;if(c.mode==='firebase')auth=await browserAuth(c.firebase);if(auth&&!auth.user){localStorage.removeItem('sc-token');token=null;}}if(token)await run(refresh);else if(!projection)login();}let ready=false;boot().then(()=>{ready=true;}).catch(e=>{app.replaceChildren();el('h1','초기화 실패');say(e.message);button('다시 시도',()=>location.reload());});async function poll(){if(!ready||!token||polling||pendingActions.size||Date.now()<nextPoll||document.hidden)return;polling=true;const t=token;try{await refresh(true);failures=0;connection('');}catch(e){if(token!==t)return;failures++;nextPoll=Date.now()+Math.min(30000,1000*2**Math.min(failures,5));connection(e.message+' · 연결 복구 중');if(projection&&failures>=2&&![401,403,410].includes(e.status)){app.replaceChildren();delete app.dataset.phase;el('h1','연결이 불안정합니다');el('p','연결이 불안정해 최신 결과를 확인할 수 없습니다. 오래된 결과는 숨겼습니다.');signature='';}if([401,403,410].includes(e.status)){if(!projection)localStorage.removeItem('sc-token');token=null;signature='';if(!projection)login();else{app.replaceChildren();delete app.dataset.phase;el('h1','투사 세션이 만료되었습니다');el('p','강사 화면에서 투사 링크를 다시 열어 주세요.');}}}finally{polling=false;}}setInterval(poll,1000);window.addEventListener('online',()=>{nextPoll=0;poll();});document.addEventListener('visibilitychange',()=>{if(!document.hidden){nextPoll=0;poll();}});

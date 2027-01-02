@@ -1,0 +1,236 @@
+// Real-browser check of one whole lesson plus the guide, content admin and coverage pages.
+// Not part of `npm test`: it needs Playwright and a browser, which this project does not install.
+//   PLAYWRIGHT_MODULE  path or name of an installed Playwright (default "playwright")
+//   CHROME_PATH        optional browser executable
+//   AXE_PATH           optional axe.min.js; adds accessibility checks
+//   SHOTS              optional existing directory for screenshots
+import {createRequire} from 'node:module';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {cpSync, existsSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {randomBytes} from 'node:crypto';
+import net from 'node:net';
+import assert from 'node:assert/strict';
+
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const {chromium} = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const axeSource = process.env.AXE_PATH ? readFileSync(process.env.AXE_PATH, 'utf8') : null;
+const secret = () => randomBytes(16).toString('hex');
+const keys = {TEACHER_KEY: secret(), CONTENT_AUTHOR_KEY: secret(), CONTENT_REVIEWER_KEY: secret(), CONTENT_ADMIN_KEY: secret()};
+const dir = mkdtempSync(join(tmpdir(), 'sc-e2e-'));
+let passed = 0, failed = 0, child, browser;
+const pageErrors = [];
+
+async function step(name, fn) {
+  try { await fn(); passed++; console.log('PASS', name); }
+  catch (e) { failed++; console.log('FAIL', name, '::', String(e.message).split('\n').slice(0, 3).join(' | ')); }
+}
+const button = (p, name) => p.getByRole('button', {name, exact: true});
+const shot = (p, name) => process.env.SHOTS ? p.screenshot({path: resolve(process.env.SHOTS, name + '.png'), fullPage: true}) : null;
+async function page(options = {}) {
+  const p = await (await browser.newContext({locale: 'ko-KR', ...options})).newPage();
+  p.setDefaultTimeout(8000);
+  p.on('pageerror', e => pageErrors.push(e.message));
+  return p;
+}
+async function accessible(p, label) {
+  const size = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  assert.ok(size[0] <= size[1], `${label}: horizontal overflow ${size}`);
+  if (!axeSource) return;
+  const found = await p.evaluate(async src => {
+    if (!window.axe) (0, eval)(src);
+    const r = await window.axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']});
+    return r.violations.map(v => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`);
+  }, axeSource);
+  assert.deepEqual(found, [], label);
+}
+
+try {
+  for (const p of ['src', 'scripts', 'content', 'public', 'package.json']) cpSync(join(root, p), join(dir, p), {recursive: true});
+  // QR images need the qrcode package; without node_modules the lesson still runs with the join code.
+  const probe = net.createServer().listen(0, '127.0.0.1');
+  await once(probe, 'listening');
+  const port = probe.address().port;
+  await new Promise(r => probe.close(r));
+  const base = `http://127.0.0.1:${port}`;
+  const env = {...process.env, ...keys, PORT: String(port), PUBLIC_ORIGIN: base, STORAGE_MODE: 'memory', CATALOG_MODE: 'python', ENABLE_CONTENT_ADMIN: 'true'};
+  delete env.RELEASE_PROFILE;
+  const start = async () => {
+    child = spawn(process.execPath, ['src/server.mjs'], {cwd: dir, env, stdio: ['ignore', 'ignore', 'inherit']});
+    for (let i = 0; i < 150; i++) {
+      if (child.exitCode !== null) throw Error('server exited');
+      try { if ((await fetch(base + '/healthz')).ok) return; } catch {}
+      await new Promise(r => setTimeout(r, 100));
+    }
+    throw Error('server not ready');
+  };
+  const stop = async () => { const gone = once(child, 'exit'); child.kill('SIGKILL'); await gone; };
+  await start();
+  browser = await chromium.launch({headless: true, ...(process.env.CHROME_PATH ? {executablePath: process.env.CHROME_PATH} : {})});
+
+  const teacher = await page({viewport: {width: 1280, height: 800}, acceptDownloads: true});
+  const phones = [];
+  let code;
+  await teacher.goto(base);
+  await step('teacher reorders the chosen cases and creates a session', async () => {
+    const list = teacher.locator('.case-pick');
+    await list.first().waitFor();
+    assert.equal(await list.count(), 6);
+    for (const i of [0, 4]) await list.nth(i).locator('input').check();
+    await teacher.getByRole('button', {name: /순서 위로$/}).click();
+    assert.match(await teacher.locator('ol.picked li').first().textContent(), /바뀐 역할/);
+    await accessible(teacher, 'first screen');
+    await shot(teacher, 'e2e-start');
+    await teacher.getByLabel('강사 키').fill(keys.TEACHER_KEY);
+    await teacher.getByLabel('투표 제한시간').selectOption('30');
+    await button(teacher, '시연 세션 만들기').click();
+    await button(teacher, '질문 열기').waitFor();
+    assert.match(await teacher.locator('h1').textContent(), /바뀐 역할/);
+    code = (await teacher.locator('.join-code').textContent()).replace(/\D/g, '');
+  });
+  await button(teacher, '투사 화면 열기').click();
+  const href = await teacher.getByRole('link', {name: '전용 투사 화면 열기'}).getAttribute('href');
+  const projector = await page({viewport: {width: 1920, height: 1080}});
+  await projector.goto(base + href);
+
+  await step('four trainees join by link', async () => {
+    for (const width of [320, 390, 390, 412]) {
+      const p = await page({viewport: {width, height: 800}, isMobile: true, hasTouch: true});
+      await p.goto(`${base}/?code=${code}`);
+      await button(p, '안내에 동의하고 입장').click();
+      await button(p, '이 기기에서 나가기').waitFor();
+      phones.push(p);
+    }
+  });
+  const vote = async (p, letter) => {
+    await p.locator('button.option').nth('ABC'.indexOf(letter)).click();
+    await button(p, '선택 제출').click();
+    await p.getByText('접수 완료: ' + letter).waitFor();
+  };
+  await step('teacher adds time; trainees and projector see it', async () => {
+    await button(teacher, '질문 열기').click();
+    const seconds = async p => Number((await p.locator('.countdown').textContent()).match(/\d+/)[0]);
+    await phones[0].locator('.countdown').waitFor();
+    assert.ok(await seconds(phones[0]) <= 30);
+    await button(teacher, '30초 연장').click();
+    for (const p of [teacher, phones[0], projector]) await p.waitForFunction(() => Number(document.querySelector('.countdown')?.textContent.match(/\d+/)?.[0]) > 32);
+    await accessible(teacher, 'teacher voting');
+  });
+  await step('optional reasons after voting; nothing shown before results', async () => {
+    for (const [i, p] of phones.entries()) await vote(p, 'ABBC'[i]);
+    for (const p of phones.slice(0, 3)) {
+      await button(p, '팀과의 소통').click();
+      await p.locator('button.signal[aria-pressed=true]').waitFor();
+    }
+    await accessible(phones[0], 'trainee reason 320px');
+    await shot(phones[0], 'e2e-reason-320');
+    for (const p of [teacher, projector]) assert.doesNotMatch(await p.locator('#app').innerText(), /선택 이유|팀과의 소통/);
+  });
+  await step('results show own choice and grouped reasons', async () => {
+    await button(teacher, '투표 마감').click();
+    await button(teacher, '결과 공개').click();
+    await phones[1].getByText('내 선택: B').waitFor();
+    for (const p of [teacher, projector, phones[1]]) await p.getByText('선택 이유(익명) 3명 · 팀과의 소통 3명').waitFor();
+    await accessible(projector, 'projector results');
+    await shot(projector, 'e2e-projector-results');
+  });
+  await step('second vote invites keeping or changing, then compares', async () => {
+    await button(teacher, '해설 공개').click();
+    await button(teacher, '재투표').click();
+    await phones[0].getByText('1차에서는 A를 골랐어요.', {exact: false}).waitFor();
+    for (const p of phones) await vote(p, 'B');
+    for (const name of ['투표 마감', '결과 공개']) await button(teacher, name).click();
+    await phones[0].getByText('내 선택: 1차 A → 2차 B', {exact: false}).waitFor();
+    await button(teacher, '해설 공개').click();
+    await projector.locator('.explain-box').waitFor();
+    await projector.waitForFunction(() => { const s = document.querySelector('.stage'); return s.scrollHeight <= s.clientHeight + 1 && s.scrollWidth <= s.clientWidth + 1; });
+    await shot(projector, 'e2e-projector-explain');
+  });
+  await step('printable guide opens for the teacher only', async () => {
+    const [guide] = await Promise.all([teacher.context().waitForEvent('page'), teacher.getByRole('link', {name: /진행안 보기/}).click()]);
+    await guide.locator('.guide-question').nth(1).waitFor();
+    assert.equal(await guide.locator('.tally').count(), 2);
+    await accessible(guide, 'guide');
+    await shot(guide, 'e2e-guide');
+    await guide.close();
+    await phones[0].goto(base + '/guide');
+    await phones[0].getByText('강사 화면에서만 볼 수 있어요.').waitFor();
+    await phones[0].goto(base);
+    await phones[0].getByText('내 선택: 1차 A → 2차 B', {exact: false}).waitFor();
+  });
+  let archive;
+  await step('next question starts clean; lesson ends with thanks and an aggregate file', async () => {
+    await button(teacher, '다음 질문').click();
+    await button(teacher, '질문 열기').click();
+    for (const [i, p] of phones.entries()) { await p.locator('button.option').first().waitFor(); await vote(p, 'AABB'[i]); assert.equal(await p.locator('button.signal[aria-pressed=true]').count(), 0); }
+    for (const name of ['투표 마감', '결과 공개', '해설 공개', '세션 종료']) await button(teacher, name).click();
+    await phones[2].getByText('함께해 주셔서 고맙습니다.', {exact: false}).waitFor();
+    await accessible(phones[2], 'trainee end');
+    await shot(phones[2], 'e2e-trainee-end');
+    const [file] = await Promise.all([teacher.waitForEvent('download'), button(teacher, '익명 집계 JSON 보관').click()]);
+    archive = join(dir, 'aggregate.json');
+    await file.saveAs(archive);
+  });
+  await step('coverage page reads the file and filters gaps', async () => {
+    const p = await page({viewport: {width: 390, height: 844}});
+    await p.goto(base + '/coverage');
+    await button(p, '분석').click();
+    await p.getByText('먼저 집계 JSON 파일을 골라 주세요.').waitFor();
+    await p.locator('#files').setInputFiles(archive);
+    await button(p, '분석').click();
+    await p.getByText('40개 속성 중 4개를 다뤘고, 36개가 남아 있습니다.').waitFor();
+    await accessible(p, 'coverage');
+    await shot(p, 'e2e-coverage');
+    await p.getByLabel('아직 다루지 않은 속성만 보기').check();
+    assert.equal(await p.locator('#coverage tr:visible').count(), 36);
+  });
+
+  const admin = await page({viewport: {width: 1100, height: 800}, acceptDownloads: true});
+  const signIn = async key => { await admin.getByLabel('역할별 관리 키').fill(key); await button(admin, '로그인').click(); };
+  const draft = JSON.parse(readFileSync(join(root, 'content/samples/DEMO-0006_v1.json'), 'utf8'));
+  draft.version = 2; draft.event.title = '반복되는 사소한 불편(개정)';
+  const upload = value => admin.getByLabel('내 컴퓨터의 JSON 파일 불러오기').setInputFiles({name: 'case.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(value))});
+  await step('content admin explains errors with their position', async () => {
+    await admin.goto(base + '/admin');
+    await signIn('wrong-key');
+    await admin.getByText('인증 실패').waitFor();
+    await signIn(keys.CONTENT_AUTHOR_KEY);
+    await admin.getByText('로그인 역할: 작성자').waitFor();
+    await accessible(admin, 'admin signed in');
+    await upload({...draft, questions: [{...draft.questions[0], prompt: ''}]});
+    await button(admin, '검증 및 미리보기').click();
+    await admin.getByText(/수정할 위치 \$\.questions\[0\]\.prompt/).waitFor();
+  });
+  await step('author submits, reviewer publishes, and it is used after a restart', async () => {
+    await upload(draft);
+    await admin.getByText('미리보기 · 반복되는 사소한 불편(개정)').waitFor();
+    await accessible(admin, 'admin preview');
+    await shot(admin, 'e2e-admin');
+    await button(admin, '이전 버전과 비교').click();
+    await admin.getByText('v1 → v2에서 바뀐 항목').waitFor();
+    await accessible(admin, 'admin compare');
+    assert.equal(await button(admin, '승인 및 발행').count(), 0);
+    await admin.getByLabel('사유(500자 이하, 기록에 남음)').fill('제목 보완');
+    await button(admin, '검토 요청').click();
+    await admin.getByText('DEMO-0006 v2 · 검토 요청 완료', {exact: false}).waitFor();
+    await button(admin, '로그아웃').click();
+    await signIn(keys.CONTENT_REVIEWER_KEY);
+    await admin.getByRole('button', {name: /개정.*검토 대기/}).click();
+    await admin.getByLabel('사유(500자 이하, 기록에 남음)').fill('시연용 확인');
+    await button(admin, '승인 및 발행').click();
+    await admin.getByText('승인 및 발행 완료', {exact: false}).waitFor();
+    await stop(); await start();
+    const cases = await (await fetch(base + '/api/cases')).json();
+    assert.equal(cases.find(c => c.caseId === 'DEMO-0006').version, 2);
+  });
+  await step('no script errors on any page', async () => assert.deepEqual(pageErrors, []));
+} finally {
+  await browser?.close();
+  if (child && child.exitCode === null) child.kill('SIGKILL');
+  if (existsSync(dir)) rmSync(dir, {recursive: true, force: true});
+}
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exitCode = failed ? 1 : 0;

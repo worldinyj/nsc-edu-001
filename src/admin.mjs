@@ -18,7 +18,9 @@ export function adminService({env=process.env,verify=null,bridge=callBridge}={})
   else {const match=keys.find(([,k])=>typeof token==='string'&&timingSafeEqual(digest(k),digest(token)));if(!match)throw fail('인증 실패',401);identity={uid:'local:'+match[0],contentRole:match[0]};}
   if(!roles[action].includes(identity.contentRole))throw fail('권한 없음',403);
   if(!['list','validate','reference'].includes(action)&&(typeof body.reason!=='string'||!body.reason.trim()||body.reason.length>500))throw fail('사유 입력 필요 (500자 이하)',400);
-  return bridge({action,content:body.content,reason:body.reason,actor:identity.uid});
+  const result=await bridge({action,content:body.content,reason:body.reason,actor:identity.uid});
+  // The page shows only the actions this role may use; the server still checks every call.
+  return action==='reference'?{...result,role:identity.contentRole}:result;
  }};
 }
 // Bound queue residence separately from execution. Never start an expired mutation.

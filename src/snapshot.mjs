@@ -3,6 +3,7 @@ const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const hash=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
 const text=x=>typeof x==='string'&&x.length>0;
+const reasonKinds=['evidence','procedure','team','time','experience'];
 const choices=['A','B','C'];
 const invalid=()=>{throw Error('Invalid session snapshot');};
 export function validateSnapshot(s,code){
@@ -19,6 +20,7 @@ export function validateSnapshot(s,code){
  for(const entry of s.auth){if(!Array.isArray(entry)||entry.length!==2)invalid();const [id,a]=entry;if(!hash(id)||seen.has(id)||!record(a)||![null,undefined].includes(a.uid)&&!text(a.uid))invalid();seen.add(id);if(a.role==='teacher'){teachers++;if(members.has(id))invalid();}else if(a.role==='guest'){guests++;if(!members.has(id))invalid();if(a.uid!=null){if(uids.has(a.uid))invalid();uids.add(a.uid);}}else if(a.role==='projector'){projectors++;if(members.has(id)||a.uid!=null)invalid();}else invalid();}
  if(teachers!==1||guests!==members.size||projectors>10)invalid();
  for(const votes of r.votes){if(!Array.isArray(votes)||votes.length>members.size)invalid();const ids=new Set();for(const entry of votes){if(!Array.isArray(entry)||entry.length!==2||!members.has(entry[0])||ids.has(entry[0])||!choices.includes(entry[1]))invalid();ids.add(entry[0]);}}
+ if(r.reasons!==undefined&&(!Array.isArray(r.reasons)||r.reasons.length!==2||!r.reasons.every((m,i)=>record(m)&&Object.entries(m).every(([id,k])=>reasonKinds.includes(k)&&r.votes[i].some(v=>v[0]===id)))))invalid();
  if((r.cycle===1&&r.votes[1].length)||(r.phase==='lobby'&&(r.cycle!==1||r.votes[0].length)))invalid();
  if(r.history.length!==r.questionIndex)invalid();
  for(const [i,h] of r.history.entries()){if(!record(h)||h.questionIndex!==i||!Array.isArray(h.results)||h.results.length<1||h.results.length>2)invalid();for(const v of h.results){if(!record(v)||!integer(v.total,0,members.size))invalid();if(v.total<min){if(v.counts!==null)invalid();}else if(!record(v.counts)||Object.keys(v.counts).length!==3||!choices.every(k=>integer(v.counts[k],0,v.total))||choices.reduce((n,k)=>n+v.counts[k],0)!==v.total)invalid();}}

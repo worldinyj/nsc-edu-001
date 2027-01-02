@@ -29,6 +29,18 @@ test('RC17 HTTP: server deadline, revision guard, duplicate retransmission, 60 p
     assert.equal(ms.caseCount, 2);
     assert.deepEqual(ms.cases.map(c => c.caseId), ['DEMO-0003', 'DEMO-0001']);
     assert.equal(ms.questionCount, 2);
+    // Classroom tools: teacher-only guide, time extension only with a limit, reasons only after an own vote.
+    const trainee = await call('join', {code: multi.code});
+    assert.equal((await call('guide', null, multi.token)).questions.length, 2);
+    await call('guide', null, trainee.token, 403);
+    await call('guide', null, '', 401);
+    await call('action', {action: 'open'}, multi.token);
+    await call('action', {action: 'extend'}, multi.token, 409);
+    await call('reason', {cycle: 1, questionIndex: 0, kind: 'team'}, trainee.token, 409);
+    await call('vote', {cycle: 1, questionIndex: 0, option: 'A'}, trainee.token);
+    assert.equal((await call('reason', {cycle: 1, questionIndex: 0, kind: 'team'}, trainee.token)).myReason, 'team');
+    await call('reason', {cycle: 1, questionIndex: 0, kind: 'other'}, trainee.token, 400);
+    for (const page of ['/guide', '/guide.js', '/coverage', '/admin']) assert.equal((await fetch(base + page)).status, 200, page);
     await call('create', {key, caseIds: ['DEMO-0001', 'DEMO-0001']}, null, 400);
     const t = await call('create', {key, timeLimitSec: 10});
     const guests = await Promise.all(Array.from({length: 60}, () => call('join', {code: t.code})));
