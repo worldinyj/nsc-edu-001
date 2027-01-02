@@ -33,3 +33,25 @@ body.projection .join-qr{width:min(56vh,520px)}
 fieldset{border:2px solid #cbd5e1;border-radius:12px;padding:8px 12px}
 label.case-pick{display:flex;align-items:center;gap:8px;min-height:44px}
 label.case-pick input{width:24px;height:24px;min-height:24px;margin:0}
+
+/* RC17 messages stay in view while the page is scrolled. */
+html{scroll-padding-top:6rem}
+#notice:not(:empty){position:sticky;top:0;z-index:1;background:white;border:2px solid #14263d;border-radius:12px;padding:10px 14px}
+
+/* RC17 projection: QR, results and explanation fit the first 16:9 screen. Sizes follow width and height. */
+body.projection header{padding:8px 24px}body.projection header small{display:inline;margin-left:12px}
+body.projection main{max-width:none;padding:12px 24px}
+body.projection #notice:empty{display:none}
+body.projection #app{max-width:none;padding:16px 28px;font-size:clamp(16px,min(1.5vw,2.6vh),44px);line-height:1.4}
+body.projection #app h1{font-size:1.5em;margin:0 0 .25em}body.projection #app h2{font-size:1.2em;margin:.5em 0 .3em}body.projection #app p{margin:.35em 0}
+body.projection .stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.5em;align-items:start}
+body.projection .question-box:only-child{grid-column:1/-1;font-size:1.25em}
+body.projection progress{height:.8em}
+body.projection .explain-box{grid-column:2;grid-row:1/span 2}
+body.projection #app:is([data-phase=explain],[data-phase=ended]) .results-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));column-gap:1.5em}
+body.projection .join-box{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:2em;align-items:center;margin:.5em 0 0}
+body.projection .join-box>p{grid-column:1}body.projection .join-box>p:first-child{grid-row:1;align-self:end}
+body.projection .join-box .join-code{grid-row:2;font-size:min(9vw,18vh);line-height:1.1}
+body.projection .join-box .join-host{grid-row:3;font-size:min(2.6vw,5vh)}
+body.projection .join-box .join-qr{grid-column:2;grid-row:1/-1;width:min(60vh,36vw);margin:0}
+@media(max-width:800px){body.projection .stage,body.projection .join-box{display:block}body.projection .join-box .join-qr{width:min(360px,70vw);margin:1rem auto}}
