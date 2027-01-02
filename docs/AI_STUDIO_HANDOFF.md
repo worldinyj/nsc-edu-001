@@ -7,7 +7,7 @@
 - RC17 개발분은 로컬 작업 브랜치 `work/rc17-session-guards`에만 있다. 원격 반영은 사용자 확인 후 진행한다.
 - `main`, `planning-docs`는 변경하지 않는다. force push 금지.
 
-## 운영 배포 전제 (Robert, 2027-01-02)
+## 운영 배포 전제 (제품 책임자 결정, 2027-01-02)
 운영 배포는 Google AI Studio Build(앱빌더)를 기반으로 한다.
 공식 문서(https://ai.google.dev/gemini-api/docs/aistudio-build-mode, 2026-11 기준 사본)로 확인한 내용:
 - 배포 대상은 **Cloud Run**이며 공개 URL이 생긴다. 사용량에 따라 Cloud Run 요금이 발생할 수 있다.
@@ -22,15 +22,15 @@
 | Firestore 단일 방 문서 | 그룹 커밋 전 50명 동시 투표 P95 약 18초 | RC17 그룹 커밋 구현: 100명 P95 307ms(인스턴스 1). Cloud Run 최대 인스턴스 1 고정 여부를 비용·가용성과 함께 결정 |
 | 폴링 읽기 | 100명×1초 폴링이 트랜잭션이면 경합 | RC17에서 상태 읽기를 트랜잭션 없는 읽기로 변경(완료) |
 | 요청 제한 | 현재 프로세스 내 제한이라 인스턴스마다 따로 센다 | 운영 전 최대 인스턴스 수 고정 또는 공유 저장소 기반 제한 검토 |
-| Firebase 자동 생성 | AI Studio가 새 Firebase 프로젝트를 만들 수 있다 | 생성·요금·IAM은 Robert 승인 후. 서버는 서비스 계정(최소 권한)으로 firebase-admin 사용, 브라우저 직접 DB 접근은 Rules로 거부 유지 |
+| Firebase 자동 생성 | AI Studio가 새 Firebase 프로젝트를 만들 수 있다 | 생성·요금·IAM은 제품 책임자 승인 후. 서버는 서비스 계정(최소 권한)으로 firebase-admin 사용, 브라우저 직접 DB 접근은 Rules로 거부 유지 |
 | 양방향 GitHub 동기화 | AI Studio가 만든 커밋이 개발 브랜치와 충돌할 수 있다 | AI Studio 전용 브랜치를 따로 두고, 검토 후 개발 브랜치로 병합 |
 | 공유 시 코드 공개 | 공유받은 사람이 코드를 포크 가능 | 비밀값은 Secrets 패널에만, 실제 자료·원문 PDF는 저장소에 넣지 않음 |
 
 ### 단계 구분 (섞어 부르지 않는다)
 1. **개발**: 이 저장소와 로컬·클라우드 테스트.
-2. **비공개 Preview**: AI Studio에서 Robert만 보는 실행. memory 저장소 가능. 운영 배포가 아니다.
+2. **비공개 Preview**: AI Studio에서 제품 책임자만 보는 실행. memory 저장소 가능. 운영 배포가 아니다.
 3. **현장 인수**: 승인된 독립 Firebase 환경 + Cloud Run 비공개 또는 제한 공개, 파일럿 교육장.
-4. **정식 운영**: 릴리스 게이트(ACCEPTANCE_MATRIX) 전부 통과 후 Robert 승인으로만 Cloud Run 배포.
+4. **정식 운영**: 릴리스 게이트(ACCEPTANCE_MATRIX) 전부 통과 후 제품 책임자 승인으로만 Cloud Run 배포.
 
 ## 절차 (사용자가 인증된 브라우저에서 수행)
 1. Google AI Studio Build(https://aistudio.google.com/apps)를 연다. 현재 UI·지원 범위는 공식 문서 https://ai.google.dev/gemini-api/docs/aistudio-build-mode 에서 확인한다.
