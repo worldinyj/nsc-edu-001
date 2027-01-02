@@ -14,3 +14,9 @@
 - 참가 코드 입력에서 공백·하이픈 제거, Enter 입장, QR 링크로 온 경우 버튼 하나로 입장, 잘못된 코드 안내 문구 개선.
 - 익명 신호 `POST /api/signal`(질문 있어요·시간이 더 필요해요·이해했어요). 강사·투사 화면은 인원수만 표시.
 - 실측: Node 79/80(기존 QR 환경 실패 1건 동일), Python 7/7, RC17 HTTP 시험에 신호 경로 포함 통과.
+
+## 3차 (같은 날): 설치 승인 후 실검증과 보강
+- 설치(클라우드 작업공간): `npm ci`, pip 요구 패키지, firebase-tools 14.27.0(Java 21 호환). 브라우저는 환경 설정으로 다운로드가 막혀 설치하지 못함.
+- 발견: RC16 잠금파일이 firebase-admin 하위 @firebase 패키지를 Node 24.12 이상 전용 버전으로 묶어, Node 22(CI 기준)에서 `npm ci`가 firebase-admin을 조용히 건너뜀. overrides로 Node 20+ 호환 버전(database-compat 2.1.7, database-types 1.0.22) 고정 후 해결.
+- 추가: 세션당 사례 1~10개, 요청 도착 시각 기준 마감, Firestore 상태 읽기 트랜잭션 제거, QR 512px, 사례 승인 상태 표시, 부하 스크립트, Emulator RC17 시험.
+- 실측은 ACCEPTANCE_MATRIX의 "실측 요약" 참조. 원시 결과: 부하 JSON은 저장소 밖 산출물로 보관.
