@@ -13,6 +13,7 @@ export function validateSnapshot(s,code){
  if(r.timeLimitSec!==undefined&&r.timeLimitSec!==null&&!integer(r.timeLimitSec,10,3600))invalid();
  if(r.deadline!==undefined&&r.deadline!==null&&(!integer(r.deadline,0,8640000000000000)||r.phase!=='open'))invalid();
  const min=r.minGroup??3;
+ if(r.signals!==undefined){if(!record(r.signals)||Object.keys(r.signals).sort().join()!=='more_time,question,understood')invalid();for(const list of Object.values(r.signals)){if(!Array.isArray(list)||list.length>100||new Set(list).size!==list.length||!list.every(h=>r.members.includes(h)))invalid();}}
  if(r.archiveId!==undefined&&(typeof r.archiveId!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(r.archiveId)))invalid();
  const members=new Set(r.members), seen=new Set(),uids=new Set();let teachers=0,guests=0,projectors=0;
  for(const entry of s.auth){if(!Array.isArray(entry)||entry.length!==2)invalid();const [id,a]=entry;if(!hash(id)||seen.has(id)||!record(a)||![null,undefined].includes(a.uid)&&!text(a.uid))invalid();seen.add(id);if(a.role==='teacher'){teachers++;if(members.has(id))invalid();}else if(a.role==='guest'){guests++;if(!members.has(id))invalid();if(a.uid!=null){if(uids.has(a.uid))invalid();uids.add(a.uid);}}else if(a.role==='projector'){projectors++;if(members.has(id)||a.uid!=null)invalid();}else invalid();}

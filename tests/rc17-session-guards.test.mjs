@@ -125,3 +125,46 @@ test('service passes time limit and expected revision through the persisted stor
   now += 15_000;
   await assert.rejects(svc.room('vote', p.token, {cycle: 1, option: 'A', questionIndex: 0}), e => e.status === 409);
 });
+
+test('interaction: anonymous participant signals are counts only, toggle idempotently, reset on next question', () => {
+  const g = game(key);
+  const t = g.create(key);
+  const p = Array.from({length: 3}, () => g.join(t.code));
+  assert.throws(() => g.signal(p[0].token, 'question', true), e => e.status === 409, 'no signals in lobby');
+  g.action(t.token, 'open');
+  g.signal(p[0].token, 'question', true);
+  g.signal(p[0].token, 'question', true); // retransmission does not double count
+  g.signal(p[1].token, 'more_time', true);
+  assert.throws(() => g.signal(p[2].token, 'rude', true));
+  assert.throws(() => g.signal(t.token, 'question', true), e => e.status === 403, 'teacher cannot send participant signals');
+  const teacherView = g.state(t.token);
+  assert.deepEqual(teacherView.signals, {question: 1, more_time: 1, understood: 0});
+  assert.equal(teacherView.mySignals, undefined);
+  const mine = g.state(p[0].token);
+  assert.deepEqual(mine.mySignals, ['question']);
+  assert.equal(mine.signals, undefined, 'participants do not see other participants\' signals');
+  assert.ok(!JSON.stringify(teacherView).includes(p[0].token.slice(7)), 'no participant identifiers exposed');
+  g.signal(p[0].token, 'question', false);
+  assert.equal(g.state(t.token).signals.question, 0);
+  const snap = JSON.parse(JSON.stringify(g.exportRoom(t.code)));
+  assert.doesNotThrow(() => validateSnapshot(snap, t.code));
+  snap.room.signals.question.push('f'.repeat(64));
+  assert.throws(() => validateSnapshot(snap, t.code), 'signal from a non-member is rejected');
+});
+
+test('interaction: signals reset when the teacher moves to the next question', () => {
+  const base = game(key).cases();
+  assert.ok(base.length >= 1);
+  // Build a two-question case from the bundled demo.
+  const g0 = game(key);
+  const t0 = g0.create(key);
+  const demo = g0.exportRoom(t0.code).room.content;
+  const twoQ = {...demo, caseId: 'TEST-2Q', questions: [demo.questions[0], {...demo.questions[0], questionId: 'q2'}]};
+  const g = game(key, Date.now, [twoQ]);
+  const t = g.create(key, 'TEST-2Q');
+  const p = g.join(t.code);
+  g.action(t.token, 'open');
+  g.signal(p.token, 'understood', true);
+  for (const a of ['close', 'results', 'explain', 'next']) g.action(t.token, a);
+  assert.deepEqual(g.state(t.token).signals, {question: 0, more_time: 0, understood: 0});
+});

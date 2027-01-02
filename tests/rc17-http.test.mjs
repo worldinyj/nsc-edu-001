@@ -31,6 +31,13 @@ test('RC17 HTTP: server deadline, revision guard, duplicate retransmission, 60 p
     // Stale double-click from the old screen state.
     await call('action', {action: 'close', expectedRevision: s0.revision}, t.token, 409);
     assert.ok(opened.deadline - opened.serverNow <= 10000 && opened.deadline - opened.serverNow > 9000);
+    // Anonymous interaction signals over HTTP: parallel duplicates count once; teacher and projector see counts only.
+    await Promise.all([1, 2].map(() => call('signal', {kind: 'question', on: true}, guests[1].token)));
+    await call('signal', {kind: 'more_time', on: true}, guests[2].token);
+    await call('signal', {kind: 'question', on: true}, t.token, 403);
+    const proj = await call('projector', {}, t.token);
+    assert.deepEqual((await call('state', null, proj.token)).signals, {question: 1, more_time: 1, understood: 0});
+    assert.deepEqual((await call('state', null, guests[1].token)).mySignals, ['question']);
     // Duplicate retransmission of the same vote in parallel: one stored answer.
     const first = guests[0];
     const dup = await Promise.all([1, 2, 3].map(() => call('vote', {cycle: 1, option: 'A', questionIndex: 0}, first.token)));

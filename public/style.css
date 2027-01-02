@@ -16,3 +16,14 @@ button,select,textarea{max-width:100%}button{overflow-wrap:anywhere}table{width:
 /* RC17 server-clock countdown: text plus weight, no colour-only meaning, no animation. */
 .countdown{font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;border-left:6px solid #0f766e;padding:4px 10px}
 body.projection .countdown{font-size:2.5rem}
+
+/* RC17 easy joining and interaction */
+.join-box{text-align:center;border:2px solid #14263d;border-radius:16px;padding:12px;margin:12px 0}
+.join-code{font-size:clamp(2.5rem,12vw,5rem);font-weight:800;letter-spacing:.08em;font-variant-numeric:tabular-nums;margin:.2em 0;color:#14263d}
+.join-host{font-size:1.25rem;font-weight:600;overflow-wrap:anywhere}
+body.projection .join-code{font-size:clamp(4rem,10vw,9rem)}
+.signals{border-top:1px solid #cbd5e1;margin-top:12px;padding-top:8px}
+button.signal{background:white;color:#14263d;border:2px solid #0f766e;margin-right:8px}
+button.signal[aria-pressed=true]{background:#0f766e;color:white}
+button.signal[aria-pressed=true]::before{content:'✓ '}
+.signal-summary{font-weight:700}

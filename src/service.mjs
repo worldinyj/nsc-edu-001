@@ -9,6 +9,6 @@ export function service({store,key,catalog,verify=null,now=Date.now,minGroup}){
  async function room(method,t,body={},idToken){if(typeof t!=='string'||!/^\d{6}\.[a-f0-9]{64}$/.test(t))throw error('인증 필요',401);const code=t.slice(0,6);
  // Projection is deliberately read-only bearer capability, independent of Firebase identity.
  const i=verify&&idToken?await identity(idToken):{uid:null,teacher:false};
- return store.run(code,snapshot=>{if(!snapshot)throw error('인증 필요',401);const g=fresh(snapshot);g.authorize(t,i.uid,!verify||i.teacher);let result;switch(method){case 'state':return {result:g.state(t)};case 'analytics':return {result:g.analytics(t)};case 'projector':result=g.projector(t);break;case 'action':result=g.action(t,body.action,body.expectedRevision);break;case 'vote':result=g.vote(t,body.cycle,body.option,body.questionIndex);break;default:throw error('경로 없음',404);}return {result,next:g.exportRoom(code)};});}
+ return store.run(code,snapshot=>{if(!snapshot)throw error('인증 필요',401);const g=fresh(snapshot);g.authorize(t,i.uid,!verify||i.teacher);let result;switch(method){case 'state':return {result:g.state(t)};case 'analytics':return {result:g.analytics(t)};case 'projector':result=g.projector(t);break;case 'action':result=g.action(t,body.action,body.expectedRevision);break;case 'vote':result=g.vote(t,body.cycle,body.option,body.questionIndex);break;case 'signal':result=g.signal(t,body.kind,body.on);break;default:throw error('경로 없음',404);}return {result,next:g.exportRoom(code)};});}
  return {create,join,room,cases:()=>fresh().cases()};
 }

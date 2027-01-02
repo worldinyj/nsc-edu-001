@@ -19,3 +19,4 @@ Per-room storage adapter and API-only Firebase auth prototype: see FIREBASE_V04.
 - `POST /api/action` 선택 필드 `expectedRevision`: 현재 revision과 다르면 409(변경 없음). 생략 시 RC16과 동일.
 - `POST /api/vote`: 서버 수신 시각이 `deadline` 이상이면 409. 마감 전에 접수된 동일 응답의 재전송은 기존처럼 같은 상태를 반환.
 - 소수 응답 보호 기준은 서버 환경값 `MIN_GROUP_SIZE`(3~20, 기본 3)이며 세션 생성 시 방에 고정된다. 스냅샷 검증은 새 필드를 선택 필드로 받아 RC16 스냅샷과 호환된다.
+- `POST /api/signal` (참가자 토큰) `{kind: 'question'|'more_time'|'understood', on: boolean}`: 익명 신호를 켜고 끈다. 같은 요청 반복은 한 번으로 센다. lobby·ended 단계는 409, 강사·투사 토큰은 403. 상태 응답에서 강사·투사는 `signals`(종류별 인원수)만, 참가자는 자기 신호 `mySignals`만 받는다. 다음 문항으로 넘어가면 초기화된다. 스냅샷에는 참가자 해시 목록으로 저장되며 구성원이 아닌 해시는 거부된다.
