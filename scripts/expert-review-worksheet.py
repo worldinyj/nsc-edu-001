@@ -84,7 +84,7 @@ def build():
             for o in q.get("options", []):
                 mark = " (권장)" if o.get("id") == q.get("recommendedOptionId") else ""
                 w(f"- **{o.get('id')}{mark}:** {o.get('text','')} — {o.get('feedback','')}\n")
-            w(f"\n권장 근거: {q.get('recommendationRationale','')}\n\n")
+            w(f"\n권장 근거: {q.get('recommendationRationale') or '없음(정답 없는 토론형 질문)'}\n\n")
             w(f"근거 쪽수: {pages(q.get('evidenceRefs'))} · 속성: {', '.join(q.get('attributeCodes', [])) or '-'}\n\n")
             w("| 항목 | 맞음 | 고칠 점 |\n|---|---|---|\n")
             for k, _ in CHECKS:
