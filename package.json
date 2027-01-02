@@ -1,6 +1,6 @@
 {
   "name": "safe-choice",
-  "version": "1.0.0-rc.16",
+  "version": "1.0.0-rc.17-dev",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,8 +10,8 @@
     "build": "esbuild browser/firebase-client.mjs --bundle --format=esm --outfile=public/firebase-client.js",
     "dev": "node src/server.mjs",
     "preflight": "node src/preflight.mjs",
-    "prepare:ai-studio": "mkdir -p dist && python3 scripts/prepare-ai-studio.py dist/SAFE_CHOICE_AI_STUDIO_RC16.zip",
-    "verify:ai-studio": "python3 scripts/verify-ai-studio-package.py dist/SAFE_CHOICE_AI_STUDIO_RC16.zip",
+    "prepare:ai-studio": "mkdir -p dist && python3 scripts/prepare-ai-studio.py dist/SAFE_CHOICE_AI_STUDIO_RC17_DEV.zip",
+    "verify:ai-studio": "python3 scripts/verify-ai-studio-package.py dist/SAFE_CHOICE_AI_STUDIO_RC17_DEV.zip",
     "check:dependencies": "node scripts/dependency-readiness.mjs",
     "release:readiness": "node scripts/release-readiness.mjs",
     "sync:github": "bash scripts/publish-development-branch.sh",

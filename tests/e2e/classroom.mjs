@@ -71,7 +71,7 @@ try {
   await start();
   browser = await chromium.launch({headless: true, ...(process.env.CHROME_PATH ? {executablePath: process.env.CHROME_PATH} : {})});
 
-  const teacher = await page({viewport: {width: 1280, height: 800}, acceptDownloads: true});
+  let teacher = await page({viewport: {width: 1280, height: 800}, acceptDownloads: true});
   const phones = [];
   let code;
   await teacher.goto(base);
@@ -149,6 +149,19 @@ try {
     await projector.waitForFunction(() => { const s = document.querySelector('.stage'); return s.scrollHeight <= s.clientHeight + 1 && s.scrollWidth <= s.clientWidth + 1; });
     await shot(projector, 'e2e-projector-explain');
   });
+  await step('another computer takes over the lesson', async () => {
+    const old = teacher;
+    teacher = await page({viewport: {width: 1280, height: 800}, acceptDownloads: true});
+    await teacher.goto(base);
+    await teacher.getByLabel('강사 키').fill(keys.TEACHER_KEY);
+    await teacher.getByText('다른 기기에서 하던 수업 이어가기').click();
+    await accessible(teacher, 'resume form');
+    await teacher.getByLabel('이어갈 수업의 6자리 코드').fill(code);
+    await button(teacher, '수업 이어가기').click();
+    await button(teacher, '다음 질문').waitFor();
+    await old.getByLabel('강사 키').waitFor();
+    await old.context().close();
+  });
   await step('printable guide opens for the teacher only', async () => {
     const [guide] = await Promise.all([teacher.context().waitForEvent('page'), teacher.getByRole('link', {name: /진행안 보기/}).click()]);
     await guide.locator('.guide-question').nth(1).waitFor();
@@ -167,6 +180,9 @@ try {
     await button(teacher, '질문 열기').click();
     for (const [i, p] of phones.entries()) { await p.locator('button.option').first().waitFor(); await vote(p, 'AABB'[i]); assert.equal(await p.locator('button.signal[aria-pressed=true]').count(), 0); }
     for (const name of ['투표 마감', '결과 공개', '해설 공개', '세션 종료']) await button(teacher, name).click();
+    assert.match(await teacher.locator('.phase-pill').textContent(), /해설/, 'one press does not end the lesson');
+    await teacher.waitForTimeout(600);
+    await button(teacher, '한 번 더 누르면 종료합니다').click();
     await phones[2].getByText('함께해 주셔서 고맙습니다.', {exact: false}).waitFor();
     await accessible(phones[2], 'trainee end');
     await shot(phones[2], 'e2e-trainee-end');

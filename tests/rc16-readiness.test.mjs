@@ -9,15 +9,15 @@ const externalProbe = readFileSync('scripts/check-external-connectivity.sh', 'ut
 const generator = readFileSync('scripts/prepare-ai-studio.py', 'utf8');
 const verifier = readFileSync('scripts/verify-ai-studio-package.py', 'utf8');
 
-test('RC16 package scripts point to RC16 preview archive', () => {
-  assert.equal(packageJson.version, '1.0.0-rc.16');
-  assert.match(packageJson.scripts['prepare:ai-studio'], /SAFE_CHOICE_AI_STUDIO_RC16\.zip/);
-  assert.match(packageJson.scripts['verify:ai-studio'], /SAFE_CHOICE_AI_STUDIO_RC16\.zip/);
+test('package scripts point to the RC17 development preview archive', () => {
+  assert.equal(packageJson.version, '1.0.0-rc.17-dev');
+  assert.match(packageJson.scripts['prepare:ai-studio'], /SAFE_CHOICE_AI_STUDIO_RC17_DEV\.zip/);
+  assert.match(packageJson.scripts['verify:ai-studio'], /SAFE_CHOICE_AI_STUDIO_RC17_DEV\.zip/);
 });
 
-test('RC16 preview generator and verifier agree on release version', () => {
-  assert.match(generator, /1\.0\.0-rc\.16/);
-  assert.match(verifier, /1\.0\.0-rc\.16/);
+test('preview generator and verifier agree on release version', () => {
+  assert.match(generator, /1\.0\.0-rc\.17-dev/);
+  assert.match(verifier, /1\.0\.0-rc\.17-dev/);
   assert.doesNotMatch(generator, /RC15|rc\.15/);
   assert.doesNotMatch(verifier, /rc\.15/);
 });

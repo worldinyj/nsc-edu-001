@@ -39,7 +39,7 @@ class AIStudioPackageTests(unittest.TestCase):
                 self.assertNotIn('firebase-admin', manifest.get('dependencies', {}))
                 self.assertNotIn('firebase-admin', manifest.get('optionalDependencies', {}))
                 self.assertEqual(manifest['scripts']['start'], 'node src/server.mjs')
-                self.assertEqual(manifest['version'], '1.0.0-rc.16')
+                self.assertEqual(manifest['version'], '1.0.0-rc.17-dev')
                 self.assertEqual(manifest['packageManager'], 'npm@10.9.2')
                 self.assertEqual(manifest['dependencies'], {'firebase': '11.0.0', 'qrcode': '1.5.4'})
 

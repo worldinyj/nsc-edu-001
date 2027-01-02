@@ -31,7 +31,7 @@ async function startServer() {
 }
 async function stopServer() { child.kill('SIGTERM'); await once(child, 'exit'); }
 
-const lat = {state: [], vote: [], join: [], action: []};
+const lat = {state: [], vote: [], reason: [], join: [], action: []};
 const errors = {};
 const countErr = k => { errors[k] = (errors[k] || 0) + 1; };
 async function call(kind, path, body, token) {
@@ -50,6 +50,7 @@ await startServer();
 const endAt = Date.now() + MINUTES * 60000;
 const restartAt = Date.now() + MINUTES * 60000 * RESTART_AT;
 let restarted = false, recovery = null;
+let expectedReasons = 0, storedReasons = 0;
 let sessions = 0, expectedVotes = 0, storedVotes = 0, duplicates = 0, missing = 0, requests = 0;
 let polling = true;
 let current = {guests: [], teacher: null};
@@ -81,6 +82,8 @@ while (Date.now() < endAt) {
       const option = ['A', 'B', 'C'][(i + cycle) % 3];
       const r = await call('vote', 'vote', {cycle, option, questionIndex: 0}, g.token);
       if (Math.random() < 0.05) await call('vote', 'vote', {cycle, option, questionIndex: 0}, g.token);
+      // Two of three participants also leave an anonymous reason.
+      if (i % 3 && !r.error) { expectedReasons++; await call('reason', 'reason', {cycle, questionIndex: 0, kind: 'team'}, g.token); }
       return r;
     }));
     expectedVotes += guests.length;
@@ -92,12 +95,17 @@ while (Date.now() < endAt) {
       const after = await call('state', 'state', null, t.token);
       const guestView = await call('state', 'state', null, guests[0].token);
       recovery = {restartMs: Date.now() - t0, submittedBefore: before, submittedAfter: after.submitted, guestRecoveredOwnVote: guestView.mine !== null && guestView.mine !== undefined};
+      // The instructor also continues from another computer after the restart.
+      const moved = await call('action', 'resume', {key, code: t.code});
+      if (!moved.error) current.teacher = t.token = moved.token;
+      recovery.teacherResumed = !moved.error;
       restarted = true;
     }
     await call('action', 'action', {action: 'close'}, t.token);
     const res = await call('action', 'action', {action: 'results'}, t.token);
     const stored = res.results?.[cycle - 1]?.total ?? 0;
     storedVotes += stored;
+    storedReasons += res.reasons?.[cycle - 1]?.total ?? 0;
     if (stored > guests.length) duplicates += stored - guests.length;
     if (stored < guests.length) missing += guests.length - stored;
     await call('action', 'action', {action: 'explain'}, t.token);
@@ -118,5 +126,5 @@ console.log(JSON.stringify({
   event: 'safe_choice_load_result', storage: STORAGE, guestsPerSession: GUESTS, minutes: MINUTES, sessions,
   requests: total, errorCount, errorRatePct: Math.round(errorCount / total * 10000) / 100, errors,
   latencyMs: Object.fromEntries(Object.entries(lat).map(([k, xs]) => [k, {n: xs.length, p50: pct(xs, 0.5), p95: pct(xs, 0.95), p99: pct(xs, 0.99)}])),
-  expectedVotes, storedVotes, duplicateVotes: duplicates, missingVotes: missing, recovery,
+  expectedVotes, storedVotes, duplicateVotes: duplicates, missingVotes: missing, expectedReasons, storedReasons, recovery,
 }, null, 1));

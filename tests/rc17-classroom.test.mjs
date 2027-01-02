@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import {game, REASONS} from '../src/game.mjs';
 import {validateSnapshot} from '../src/snapshot.mjs';
 import {reportText} from '../src/report-export.mjs';
+import {service} from '../src/service.mjs';
+import {memoryStore} from '../src/store.mjs';
 import {archiveReport} from '../src/archive.mjs';
 
 const key = 'local-test-key-123456';
@@ -103,4 +105,36 @@ test('guide with answers is for the teacher only', () => {
   assert.ok(q[0].options.every(o => o.feedback) && q[0].discussion);
   assert.throws(() => g.guide(p[0]), e => e.status === 403);
   assert.throws(() => g.guide(g.projector(t).token), e => e.status === 403);
+});
+
+test('teacher resumes on another device; the old token stops, trainees and votes stay', () => {
+  const {g, t, p, code} = room({timeLimitSec: 60});
+  g.action(t, 'open');
+  g.vote(p[0], 1, 'A');
+  const show = g.projector(t).token;
+  assert.throws(() => g.resume('wrong-test-key-123456', code), e => e.status === 403);
+  assert.throws(() => g.resume(key, '000000'), e => e.status === 404);
+  const next = g.resume(key, code).token;
+  assert.throws(() => g.state(t), e => e.status === 401);
+  assert.equal(g.state(next).submitted, 1);
+  assert.equal(g.state(show).role, 'projector');
+  assert.equal(g.state(p[0]).mine, 'A');
+  validateSnapshot(JSON.parse(JSON.stringify(g.exportRoom(code))), code);
+});
+
+test('resume over the service: key is checked before the code; another instructor account is refused', async () => {
+  const local = service({store: memoryStore(), key, catalog: undefined});
+  const made = await local.create({key});
+  await assert.rejects(local.resume({key: 'x'.repeat(21), code: '000000'}), {status: 403});
+  await assert.rejects(local.resume({key, code: made.code === '999999' ? '999998' : '999999'}), {status: 404});
+  const moved = await local.resume({key, code: made.code});
+  await assert.rejects(local.room('state', made.token), {status: 401});
+  assert.equal((await local.room('state', moved.token)).role, 'teacher');
+  const cloud = service({store: memoryStore(), key, catalog: undefined, verify: async id => ({uid: id, teacher: id !== 'trainee'})});
+  const own = await cloud.create({}, 'teacher-1');
+  await assert.rejects(cloud.resume({code: own.code}, 'teacher-2'), {status: 403});
+  await assert.rejects(cloud.resume({code: own.code}, 'trainee'), {status: 403});
+  await assert.rejects(cloud.resume({code: own.code}), {status: 401});
+  const again = await cloud.resume({code: own.code}, 'teacher-1');
+  assert.equal((await cloud.room('state', again.token, {}, 'teacher-1')).role, 'teacher');
 });

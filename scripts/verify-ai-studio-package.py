@@ -25,7 +25,7 @@ def verify(path: pathlib.Path):
             if p.name.startswith(".env") or "service-account" in p.name.lower():
                 raise ValueError(f"Secret-like entry: {name}")
         manifest = json.loads(archive.read("package.json"))
-        if manifest.get("version") != "1.0.0-rc.16":
+        if manifest.get("version") != "1.0.0-rc.17-dev":
             raise ValueError("Unexpected preview manifest version")
         if manifest.get("scripts", {}).get("start") != "node src/server.mjs":
             raise ValueError("Unexpected start command")

@@ -14,11 +14,11 @@ FILES = [
     ROOT / "public",
 ]
 
-README = """# SAFE CHOICE - Google AI Studio private preview\n\nRelease candidate: v1.0.0-RC16. This is a source-only preview package. It is not approved for public production deployment.\n\n## Runtime\n- Node.js 22\n- `npm install`\n- `npm run build`\n- `npm start`\n\n## Required server secrets / environment\n- `RELEASE_PROFILE=preview`\n- `STORAGE_MODE=memory`\n- `CATALOG_MODE=snapshot`\n- `TEACHER_KEY`: random secret, at least 24 characters\n- `PUBLIC_ORIGIN`: exact HTTPS origin assigned to this preview\n- `ENABLE_CONTENT_ADMIN=false`\n- `ALLOW_FIREBASE_CLOUD=false`\n\nThe app binds to `0.0.0.0` and uses the platform-provided `PORT`.\nThe memory store loses sessions when an instance restarts and is not suitable for a public classroom deployment.\nDo not publish publicly until Firebase Authentication, durable Firestore storage, instructor custom claims, retention, and concurrent-write tests have been completed.\n\nNo credentials, `.env` files, session data, service-account keys, test fixtures, or authoring scripts are included.\n"""
+README = """# SAFE CHOICE - Google AI Studio private preview\n\nDevelopment build: v1.0.0-RC17 (dev). This is a source-only preview package. It is not approved for public production deployment.\n\n## Runtime\n- Node.js 22\n- `npm install`\n- `npm run build`\n- `npm start`\n\n## Required server secrets / environment\n- `RELEASE_PROFILE=preview`\n- `STORAGE_MODE=memory`\n- `CATALOG_MODE=snapshot`\n- `TEACHER_KEY`: random secret, at least 24 characters\n- `PUBLIC_ORIGIN`: exact HTTPS origin assigned to this preview\n- `ENABLE_CONTENT_ADMIN=false`\n- `ALLOW_FIREBASE_CLOUD=false`\n\nThe app binds to `0.0.0.0` and uses the platform-provided `PORT`.\nThe memory store loses sessions when an instance restarts and is not suitable for a public classroom deployment.\nDo not publish publicly until Firebase Authentication, durable Firestore storage, instructor custom claims, retention, and concurrent-write tests have been completed.\n\nNo credentials, `.env` files, session data, service-account keys, test fixtures, or authoring scripts are included.\n"""
 
 MANIFEST = {
     "name": "safe-choice-ai-studio-preview",
-    "version": "1.0.0-rc.16",
+    "version": "1.0.0-rc.17-dev",
     "private": True,
     "type": "module",
     "engines": {"node": ">=22"},

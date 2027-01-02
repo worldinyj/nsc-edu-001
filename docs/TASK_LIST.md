@@ -43,5 +43,6 @@
 | T17-17 | SC-02/03/04 | B/C | 30초 연장, 익명 선택 이유, 1차 선택·변화 안내, 사례 순서 조정 | T17-01,12 | rc17-classroom, rc17-http, tests/e2e | 완료(U,H,B). Emulator 미검증 |
 | T17-18 | SC-07 | B | 강사용 진행안 보기·인쇄(오프라인 손들기 진행) | — | rc17-classroom, tests/e2e | 완료(U,H,B) |
 | T17-19 | SC-01 | A/B | 콘텐츠 관리·누적 현황 화면 개편, 가상 사례 3건, 읽기용 Markdown | — | content_test, admin_http, tests/e2e | 완료(U,H,B). 가상 사례 내용은 제품 책임자 검토 전 |
+| T17-20 | SC-02/05 | B/C | 강사 수업 이어가기, 종료·나가기 두 번 확인, 버전 표기 RC17 | T17-02 | rc17-classroom, firestore-contract, tests/e2e, load-test | 완료(U,H,B). Emulator 미검증 |
 
 사용자 방향(2027-01-02, 제품 책임자): 앞으로의 게임은 사용자 편의성을 최우선으로 한다. QR을 보여 주고 강사·관리자가 코드를 전달해 쉽게 접속하게 하고, 강사와 교육생 간 상호작용에 관심을 둔다.
