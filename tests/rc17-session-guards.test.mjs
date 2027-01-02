@@ -1,0 +1,127 @@
+// RC17 session guards: SC-02 / SC-03 / SC-04 / SC-05.
+// Unit level only (in-process engine). These are not HTTP, emulator or browser evidence.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {game, normalizeMinGroup} from '../src/game.mjs';
+import {service} from '../src/service.mjs';
+import {memoryStore} from '../src/store.mjs';
+import {validateSnapshot} from '../src/snapshot.mjs';
+
+const key = 'local-test-key-123456';
+const clock = () => { let t = 1_000_000; return {now: () => t, advance: ms => { t += ms; }}; };
+
+test('SC-05 time limit is judged by server receive time; late votes rejected, early retry idempotent', () => {
+  const c = clock();
+  const g = game(key, c.now);
+  const t = g.create(key, undefined, null, {timeLimitSec: 30});
+  const guests = Array.from({length: 4}, () => g.join(t.code));
+  assert.equal(g.state(t.token).timeLimitSec, 30);
+  assert.equal(g.state(t.token).deadline, null, 'no deadline before the question opens');
+  const opened = g.action(t.token, 'open');
+  assert.equal(opened.deadline, c.now() + 30_000);
+  c.advance(29_999);
+  g.vote(guests[0].token, 1, 'A');
+  c.advance(1);
+  assert.throws(() => g.vote(guests[1].token, 1, 'B'), e => e.status === 409);
+  // The same answer already accepted before the deadline returns the same state (retransmission).
+  assert.equal(g.vote(guests[0].token, 1, 'A').mine, 'A');
+  assert.equal(g.state(t.token).submitted, 1);
+  g.action(t.token, 'close');
+  assert.equal(g.state(t.token).deadline, null, 'deadline cleared after closing');
+});
+
+test('SC-02 unlimited (discussion) mode has no deadline; invalid limits rejected', () => {
+  const c = clock();
+  const g = game(key, c.now);
+  const t = g.create(key);
+  const p = g.join(t.code);
+  g.action(t.token, 'open');
+  assert.equal(g.state(t.token).deadline, null);
+  c.advance(3_600_000);
+  assert.equal(g.vote(p.token, 1, 'C').mine, 'C');
+  for (const bad of [5, 3601, 1.5, '30', -1]) {
+    assert.throws(() => g.create(key, undefined, null, {timeLimitSec: bad}), e => e.status === 400, String(bad));
+  }
+});
+
+test('SC-05 repeat round gets a fresh deadline; stale previous-round votes cannot land', () => {
+  const c = clock();
+  const g = game(key, c.now);
+  const t = g.create(key, undefined, null, {timeLimitSec: 10});
+  const p = Array.from({length: 3}, () => g.join(t.code));
+  g.action(t.token, 'open');
+  p.forEach(x => g.vote(x.token, 1, 'A'));
+  for (const a of ['close', 'results', 'explain']) g.action(t.token, a);
+  c.advance(60_000);
+  const reopened = g.action(t.token, 'repeat');
+  assert.equal(reopened.cycle, 2);
+  assert.equal(reopened.deadline, c.now() + 10_000);
+  assert.throws(() => g.vote(p[0].token, 1, 'B'), 'round 1 vote after repeat is rejected');
+  assert.equal(g.vote(p[0].token, 2, 'B').mine, 'B');
+});
+
+test('SC-03 revision increases on every transition; stale teacher command is rejected', () => {
+  const g = game(key);
+  const t = g.create(key);
+  const r0 = g.state(t.token).revision;
+  assert.equal(r0, 1);
+  const s1 = g.action(t.token, 'open', r0);
+  assert.equal(s1.revision, 2);
+  // A double click (or a second teacher tab) still holding revision 1 must not close the vote.
+  assert.throws(() => g.action(t.token, 'close', r0), e => e.status === 409);
+  assert.equal(g.state(t.token).phase, 'open');
+  // Commands without a revision keep the RC16 behaviour.
+  assert.equal(g.action(t.token, 'close').revision, 3);
+});
+
+test('SC-04 small-group suppression threshold is configurable and persisted per room', () => {
+  assert.equal(normalizeMinGroup(undefined), 3);
+  assert.equal(normalizeMinGroup('5'), 5);
+  for (const bad of ['2', '21', 'x', '4.5']) assert.throws(() => normalizeMinGroup(bad));
+  const g = game(key, Date.now, undefined, null, null, {minGroup: 5});
+  const t = g.create(key);
+  const p = Array.from({length: 4}, () => g.join(t.code));
+  g.action(t.token, 'open');
+  p.forEach((x, i) => g.vote(x.token, 1, ['A', 'B', 'C', 'A'][i]));
+  g.action(t.token, 'close');
+  const s = g.action(t.token, 'results');
+  assert.equal(s.minGroup, 5);
+  assert.equal(s.results[0].total, 4);
+  assert.equal(s.results[0].counts, null, '4 responses are hidden when the minimum is 5');
+  const exported = g.exportRoom(t.code);
+  assert.equal(exported.room.minGroup, 5);
+  assert.doesNotThrow(() => validateSnapshot(JSON.parse(JSON.stringify(exported)), t.code));
+});
+
+test('snapshot validation rejects tampered RC17 fields and accepts RC16 snapshots', () => {
+  const g = game(key);
+  const t = g.create(key, undefined, null, {timeLimitSec: 20});
+  const base = JSON.parse(JSON.stringify(g.exportRoom(t.code)));
+  const legacy = structuredClone(base);
+  for (const k of ['revision', 'minGroup', 'timeLimitSec', 'deadline']) delete legacy.room[k];
+  assert.doesNotThrow(() => validateSnapshot(legacy, t.code), 'RC16 snapshot without new fields');
+  const cases = [
+    s => { s.room.minGroup = 2; },
+    s => { s.room.timeLimitSec = 5; },
+    s => { s.room.deadline = 123; }, // deadline while phase is lobby
+    s => { s.room.revision = -1; },
+  ];
+  for (const mutate of cases) {
+    const s = structuredClone(base);
+    mutate(s);
+    assert.throws(() => validateSnapshot(s, t.code));
+  }
+});
+
+test('service passes time limit and expected revision through the persisted store', async () => {
+  let now = 5_000_000;
+  const svc = service({store: memoryStore(), key, catalog: undefined, now: () => now, minGroup: 3});
+  const t = await svc.create({key, timeLimitSec: 15});
+  const p = await svc.join({code: t.code});
+  const s0 = await svc.room('state', t.token);
+  const s1 = await svc.room('action', t.token, {action: 'open', expectedRevision: s0.revision});
+  assert.equal(s1.deadline, now + 15_000);
+  await assert.rejects(svc.room('action', t.token, {action: 'close', expectedRevision: s0.revision}), e => e.status === 409);
+  now += 15_000;
+  await assert.rejects(svc.room('vote', p.token, {cycle: 1, option: 'A', questionIndex: 0}), e => e.status === 409);
+});

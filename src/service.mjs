@@ -1,14 +1,14 @@
 import {randomInt} from 'node:crypto';
 import {game} from './game.mjs';
 const error=(message,status)=>Object.assign(Error(message),{status});
-export function service({store,key,catalog,verify=null,now=Date.now}){
- const fresh=(snapshot=null,code=null)=>game(key,now,catalog,snapshot,code);
+export function service({store,key,catalog,verify=null,now=Date.now,minGroup}){
+ const fresh=(snapshot=null,code=null)=>game(key,now,catalog,snapshot,code,{minGroup});
  async function identity(idToken){if(!verify)return {uid:null,teacher:false};if(!idToken)throw error('Firebase 인증 필요',401);try{const i=await verify(idToken);if(typeof i?.uid!=='string'||!i.uid)throw Error();return i;}catch{throw error('Firebase 인증 실패',401);}}
- async function create(body,idToken){const i=await identity(idToken);if(verify&&!i.teacher)throw error('강사 권한 필요',403);for(let n=0;n<20;n++){const code=String(randomInt(100000,1000000));const r=await store.run(code,snapshot=>{if(snapshot&&snapshot.room.expires>now())return {result:null};const g=fresh(null,code);const result=g.create(verify?key:body.key,body.caseId,i.uid);return {result,next:g.exportRoom(code)};});if(r)return r;}throw error('세션 코드 할당 실패',503);}
+ async function create(body,idToken){const i=await identity(idToken);if(verify&&!i.teacher)throw error('강사 권한 필요',403);for(let n=0;n<20;n++){const code=String(randomInt(100000,1000000));const r=await store.run(code,snapshot=>{if(snapshot&&snapshot.room.expires>now())return {result:null};const g=fresh(null,code);const result=g.create(verify?key:body.key,body.caseId,i.uid,{timeLimitSec:body.timeLimitSec});return {result,next:g.exportRoom(code)};});if(r)return r;}throw error('세션 코드 할당 실패',503);}
  async function join(body,idToken){const i=await identity(idToken);return store.run(body.code,snapshot=>{if(!snapshot)throw error('입장 불가',404);const g=fresh(snapshot);const result=g.join(body.code,i.uid);return {result,next:g.exportRoom(body.code)};});}
  async function room(method,t,body={},idToken){if(typeof t!=='string'||!/^\d{6}\.[a-f0-9]{64}$/.test(t))throw error('인증 필요',401);const code=t.slice(0,6);
  // Projection is deliberately read-only bearer capability, independent of Firebase identity.
  const i=verify&&idToken?await identity(idToken):{uid:null,teacher:false};
- return store.run(code,snapshot=>{if(!snapshot)throw error('인증 필요',401);const g=fresh(snapshot);g.authorize(t,i.uid,!verify||i.teacher);let result;switch(method){case 'state':return {result:g.state(t)};case 'analytics':return {result:g.analytics(t)};case 'projector':result=g.projector(t);break;case 'action':result=g.action(t,body.action);break;case 'vote':result=g.vote(t,body.cycle,body.option,body.questionIndex);break;default:throw error('경로 없음',404);}return {result,next:g.exportRoom(code)};});}
+ return store.run(code,snapshot=>{if(!snapshot)throw error('인증 필요',401);const g=fresh(snapshot);g.authorize(t,i.uid,!verify||i.teacher);let result;switch(method){case 'state':return {result:g.state(t)};case 'analytics':return {result:g.analytics(t)};case 'projector':result=g.projector(t);break;case 'action':result=g.action(t,body.action,body.expectedRevision);break;case 'vote':result=g.vote(t,body.cycle,body.option,body.questionIndex);break;default:throw error('경로 없음',404);}return {result,next:g.exportRoom(code)};});}
  return {create,join,room,cases:()=>fresh().cases()};
 }

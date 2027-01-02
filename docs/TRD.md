@@ -12,3 +12,10 @@ Draft schema is content/case.schema.json; content/attributes.json preserves orig
 
 ## v0.4 architecture delta
 Per-room storage adapter and API-only Firebase auth prototype: see FIREBASE_V04.md. Single-document snapshot is a transitional design, not production schema.
+
+## RC17 세션 계약 추가
+- `POST /api/create` 선택 필드 `timeLimitSec`: 정수 10~3600, 생략·0·null이면 무제한(토론형). 범위 밖은 400.
+- `GET /api/state` 및 상태 반환 응답에 `revision`(전이마다 +1), `timeLimitSec`, `deadline`(open 단계에서만, 서버 epoch ms), `serverNow`, `minGroup` 추가. 클라이언트는 `deadline - serverNow`로 남은 시간을 계산하고, 같은 세션의 낮은 revision 응답은 버린다.
+- `POST /api/action` 선택 필드 `expectedRevision`: 현재 revision과 다르면 409(변경 없음). 생략 시 RC16과 동일.
+- `POST /api/vote`: 서버 수신 시각이 `deadline` 이상이면 409. 마감 전에 접수된 동일 응답의 재전송은 기존처럼 같은 상태를 반환.
+- 소수 응답 보호 기준은 서버 환경값 `MIN_GROUP_SIZE`(3~20, 기본 3)이며 세션 생성 시 방에 고정된다. 스냅샷 검증은 새 필드를 선택 필드로 받아 RC16 스냅샷과 호환된다.

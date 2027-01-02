@@ -12,3 +12,7 @@ body.projection main{max-width:1248px} section{min-width:0;overflow-wrap:anywher
 textarea:focus-visible, input[type=file]:focus-visible {outline:3px solid #14263d;outline-offset:3px}
 button,select,textarea{max-width:100%}button{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:6px;overflow-wrap:anywhere}th:first-child{width:20%}th:last-child{width:22%}
 @media(max-width:480px){#results{padding:10px}th,td{padding:4px;font-size:14px}input[type=file]{padding:8px;max-width:100%}}
+
+/* RC17 server-clock countdown: text plus weight, no colour-only meaning, no animation. */
+.countdown{font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;border-left:6px solid #0f766e;padding:4px 10px}
+body.projection .countdown{font-size:2.5rem}

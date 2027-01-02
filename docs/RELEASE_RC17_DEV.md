@@ -1,0 +1,10 @@
+# SAFE CHOICE RC17 개발 기록 (진행 중, 릴리스 아님)
+
+- 기준: `develop/safe-choice` RC16 `7b909af` (원격 확인, 공개 저장소 읽기).
+- 작업 브랜치: `work/rc17-session-guards` (로컬 전용, 원격 미반영).
+- 변경: 서버 시각 제한시간, 상태 revision·오래된 강사 명령 거부, `MIN_GROUP_SIZE` 설정, 클라이언트 카운트다운·revision 역행 무시·미응답 표시·투사 화면 오래된 결과 숨김, 문서(ACCEPTANCE_MATRIX, AI_STUDIO_HANDOFF, TASK_LIST, TRD).
+- 실측(2027-01-02, Node 22.24.0, 의존성 미설치 상태):
+  - RC16 그대로: Node 69/70, Python 7/7. 실패 1건은 `tests/http.test.mjs`의 QR 생성 503(`qrcode` npm/Python 패키지 미설치). 코드 결함이 아닌 환경 요인으로 판단하나, 의존성 설치 후 재확인 전까지 통과로 보지 않는다.
+  - RC17 변경 후: Node 77/78(같은 1건 실패), Python 7/7, `node --check public/app.js` 통과.
+  - 신규 실제 로컬 HTTP: 60명 병렬 입장, 제한시간 10초, 마감 전 50건 전부 200, 마감 후 10건 전부 409, 동일 응답 3중 재전송 저장 1건, 오래된 revision 마감 명령 409.
+- 수행하지 못함: npm 의존성 설치(`npm ci`)·빌드·audit, Firestore Emulator, 실제 브라우저 E2E, 실기기, 30분 부하, 원격 CI 확인, GitHub Push, AI Studio Import.
