@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/server.mjs",
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
-    "test:firebase": "node --test tests/firebase.emulator.mjs",
+    "test:firebase": "node --test --test-concurrency=1 tests/firebase.emulator.mjs tests/rc17-firestore.emulator.mjs",
     "build": "esbuild browser/firebase-client.mjs --bundle --format=esm --outfile=public/firebase-client.js",
     "dev": "node src/server.mjs",
     "preflight": "node src/preflight.mjs",
@@ -34,7 +34,11 @@
   "packageManager": "npm@10.9.2",
   "overrides": {
     "@grpc/grpc-js": "1.14.7",
-    "uuid": "11.1.1"
+    "uuid": "11.1.1",
+    "firebase-admin": {
+      "@firebase/database-compat": "2.1.7",
+      "@firebase/database-types": "1.0.22"
+    }
   },
   "allowScripts": {
     "esbuild@0.25.0": true

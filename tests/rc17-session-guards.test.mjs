@@ -168,3 +168,23 @@ test('interaction: signals reset when the teacher moves to the next question', (
   for (const a of ['close', 'results', 'explain', 'next']) g.action(t.token, a);
   assert.deepEqual(g.state(t.token).signals, {question: 0, more_time: 0, understood: 0});
 });
+
+test('SC-05 deadline uses the time the request was received, not when a queued transaction runs', async () => {
+  let now = 9_000_000;
+  let release;
+  const gate = new Promise(r => { release = r; });
+  const inner = memoryStore();
+  // A store whose next transaction waits, as under Firestore single-document contention.
+  let hold = false;
+  const store = {...inner, run: async (code, fn) => { if (hold) { hold = false; await gate; } return inner.run(code, fn); }};
+  const svc = service({store, key, catalog: undefined, now: () => now});
+  const t = await svc.create({key, timeLimitSec: 10});
+  const p = await svc.join({code: t.code});
+  await svc.room('action', t.token, {action: 'open'});
+  now += 9_000; // received 1 s before the deadline
+  hold = true;
+  const pending = svc.room('vote', p.token, {cycle: 1, option: 'B', questionIndex: 0});
+  now += 5_000; // the transaction only runs after the deadline
+  release();
+  assert.equal((await pending).mine, 'B');
+});

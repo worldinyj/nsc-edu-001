@@ -27,3 +27,5 @@ button.signal{background:white;color:#14263d;border:2px solid #0f766e;margin-rig
 button.signal[aria-pressed=true]{background:#0f766e;color:white}
 button.signal[aria-pressed=true]::before{content:'✓ '}
 .signal-summary{font-weight:700}
+.join-qr{image-rendering:pixelated;background:white;padding:8px;border-radius:8px}
+body.projection .join-qr{width:min(56vh,520px)}
