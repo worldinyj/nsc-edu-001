@@ -37,7 +37,8 @@
 2. 기존 GitHub 저장소를 Import(Add files → Import from GitHub)하고 AI Studio 전용 브랜치를 연결한다. 기준은 `develop/safe-choice`(또는 승인된 RC17 브랜치).
 3. 비공개 Preview로만 유지한다. Preview는 운영 배포가 아니다.
 4. 환경값: `RELEASE_PROFILE=preview`, `STORAGE_MODE=memory`, `CATALOG_MODE=snapshot`, `ENABLE_CONTENT_ADMIN=false`, `TEACHER_KEY`(24자 이상, 플랫폼 비밀 저장소), `PUBLIC_ORIGIN`(Preview의 https 주소), 선택 `MIN_GROUP_SIZE`(3~20, 기관 검토 전 기본 3).
-5. 점검: `/healthz`, `/`, `/projector`, `/api/cases`. 강사 세션 생성 → 제한시간 선택 → 참가 → 투표 → 마감 → 공개 → 해설 → 재투표 → 종료.
+5. 내장 미리보기 창이 아니라 **새 탭**에서 앱을 연 뒤 세션을 만든다. 내장 창에서는 투사 링크의 `#` 뒤 연결 정보가 빠질 수 있다. 그때는 강사 화면의 "투사 주소 복사"를 쓴다.
+6. 점검: `/healthz`, `/`, `/projector`, `/api/cases`. 강사 세션 생성 → 제한시간 선택 → 참가 → 투표 → 마감 → 공개 → 해설 → 재투표 → 종료.
 
 ## 금지·승인 필요
 - Firebase·Cloud Run 신규 생성, Publish, 공개 범위 변경, 비용 발생: 사용자 승인 전 금지.
