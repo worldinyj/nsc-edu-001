@@ -32,7 +32,7 @@
 | T17-06 | SC-01 | A | 상태 명칭 draft→review→approved→retired 정렬, 승인판만 실사용(시연 예외 명시) | 사용자 결정 | 예정 | 미착수 |
 | T17-07 | SC-01 | A | 사용자 제공 공개 자료 기반 사례 MD+JSON | 자료·권리 확인 | 예정 | BLOCKED(자료 없음) |
 | T17-08 | SC-05 | C | Firestore Emulator 규칙·트랜잭션 실검증 | firebase-tools 14 | firebase.emulator, rc17-firestore.emulator | 완료(E) |
-| T17-09 | SC-03/04/07 | B/C | 실제 브라우저 E2E(강사·참가·투사 다중 세션), 접근성 측정 | 브라우저 있는 환경 | 로컬 Mac Chrome·WebKit E2E, axe | 부분(44/46, RELEASE_RC17_DEV 4차). 실기기·스크린리더 미검증 |
+| T17-09 | SC-03/04/07 | B/C | 실제 브라우저 E2E(강사·참가·투사 다중 세션), 접근성 측정 | 브라우저 있는 환경 | 로컬 Mac Chrome·WebKit E2E, axe | 부분(46/46, RELEASE_RC17_DEV 5차). 실기기·스크린리더 미검증 |
 | T17-10 | 전체 | C | 50~100명 부하 30분 지속·복구, P95·오류율 기록 | — | scripts/load-test.mjs | 완료(파일 저장소). Firestore 부하는 응답 구조 개선 후 |
 | T17-13 | 전체 | C | Node 22에서 firebase-admin이 설치되지 않던 잠금파일 수정(중첩 @firebase 패키지 고정) | — | npm ci + Emulator(Node 22) | 완료 |
 | T17-14 | SC-05 | C | 폴링 읽기 트랜잭션 제거 | — | firestore-contract, Emulator | 완료(U,E) |
