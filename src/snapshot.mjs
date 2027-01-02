@@ -15,6 +15,11 @@ export function validateSnapshot(s,code){
  if(r.deadline!==undefined&&r.deadline!==null&&(!integer(r.deadline,0,8640000000000000)||r.phase!=='open'))invalid();
  if(r.joinClosed!==undefined&&typeof r.joinClosed!=='boolean')invalid();
  if(r.endedEarly!==undefined&&(r.endedEarly!==true||r.phase!=='ended'||r.cycle!==1||r.votes[0].length))invalid();
+ if(r.lessonTitle!==undefined&&r.lessonTitle!==null&&(!text(r.lessonTitle)||r.lessonTitle.length>160))invalid();
+ if(r.repeatEnabled!==undefined&&typeof r.repeatEnabled!=='boolean')invalid();
+ // An older server does not clear a pause when the step changes.
+ if(r.paused&&r.phase!=='open')r.paused=null;
+ if(r.paused&&(!record(r.paused)||!integer(r.paused.at,0,8640000000000000)||r.deadline||r.paused.left!==null&&!integer(r.paused.left,1,3600000)))invalid();
  const min=r.minGroup??3;
  if(r.signals!==undefined){if(!record(r.signals)||Object.keys(r.signals).sort().join()!=='more_time,question,understood')invalid();for(const list of Object.values(r.signals)){if(!Array.isArray(list)||list.length>100||new Set(list).size!==list.length||!list.every(h=>r.members.includes(h)))invalid();}}
  if(r.archiveId!==undefined&&(typeof r.archiveId!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(r.archiveId)))invalid();

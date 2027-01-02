@@ -38,6 +38,8 @@ progress::-webkit-progress-bar{background:#dbe2ea}progress::-webkit-progress-val
 .join-box.locked{grid-template-columns:1fr}
 h3{font-size:1.1em;line-height:1.35;margin:.8em 0 .4em}
 .summary-box{grid-column:1/-1}.projection .summary-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(40%,1fr));gap:.5em 1.5em}.summary-case{min-width:0}
+.lesson-name{font-weight:700}.lesson-name:empty{display:none}.question-pick{margin-left:34px}.recent h3{margin-top:0}
+.countdown.paused::before{content:'Ⅱ ';content:'Ⅱ ' / ''}
 .sources{padding-left:1.2em;font-size:1rem}
 .embed-note{background:#fffbeb;border:2px solid #92400e;border-radius:12px;padding:12px 16px;margin:12px 0}.embed-note p{margin:0 0 10px}
 
@@ -83,7 +85,7 @@ button.signal[aria-pressed=true]{background:#0f766e;color:white}button.signal[ar
 .teacher-entry{border-top:1px solid var(--line);margin-top:28px;padding-top:12px}.teacher-entry summary{cursor:pointer;min-height:48px;padding:8px 0}.teacher-entry summary h2{display:inline;font-size:1.2rem}
 ol.picked{margin:8px 0;padding-left:1.6em}ol.picked:empty{display:none}ol.picked li{padding:4px 0}ol.picked button{width:auto;margin:0 0 0 8px;padding:6px 14px}
 fieldset{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;min-width:0}
-label.case-pick{display:flex;align-items:center;gap:10px;min-height:44px}label.case-pick input{flex:none;width:24px;height:24px;min-height:24px;margin:0}
+:is(label.case-pick,label.check-row){display:flex;align-items:center;gap:10px;min-height:44px}:is(label.case-pick,label.check-row) input{flex:none;width:24px;height:24px;min-height:24px;margin:0}
 
 @media(max-width:600px){main{padding:12px}section{padding:16px;border-radius:14px}h1{font-size:1.4rem}button,.link-button{width:100%}button.quiet{width:auto}.join-box{grid-template-columns:1fr}.controls{margin:20px -16px 0;padding:12px 16px;gap:10px}.controls .danger{margin-left:0}.signal-row{gap:8px}}
 @media(prefers-reduced-motion:no-preference){.step-in progress{animation:grow .35s ease-out}.step-in .received{animation:settle .25s ease-out}}
