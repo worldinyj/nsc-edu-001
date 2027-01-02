@@ -26,8 +26,12 @@ button.danger{color:#b91c1c;border-color:#b91c1c}
 button.quiet{background:none;color:var(--muted);font-weight:400;font-size:1rem;text-decoration:underline;padding:10px 12px}
 @media(hover:hover){button:not(:disabled):hover,.link-button:hover{box-shadow:0 0 0 3px #1d4ed833}}
 button:disabled{background:#e2e8f0;color:#475569;cursor:not-allowed}
-input,select{width:100%;border:1px solid #64748b;background:white;color:inherit}select{min-height:48px;border-radius:12px;padding:8px 12px;margin:6px 0}
+input,select{width:100%;border:1px solid #64748b;background:white;color:inherit}select{min-height:48px;border-radius:12px;padding:8px 2.4em 8px 12px;margin:6px 0;appearance:none;-webkit-appearance:none;background:linear-gradient(45deg,#0000 50%,var(--ink) 50%) right 1.25em center/.4em .4em no-repeat,linear-gradient(-45deg,#0000 50%,var(--ink) 50%) right .85em center/.4em .4em no-repeat,white}
+@media(forced-colors:active){select{appearance:auto;-webkit-appearance:auto}}
+summary{cursor:pointer;min-height:48px;padding:10px 0}
 :is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* Headings take focus only so that reading continues in the right place. */
+:is(h1,.received)[tabindex]:focus{outline:none}
 progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:20px;border:0;border-radius:10px;overflow:hidden;background:#dbe2ea;color:var(--phase)}
 progress::-webkit-progress-bar{background:#dbe2ea}progress::-webkit-progress-value{background:var(--phase)}progress::-moz-progress-bar{background:var(--phase)}
 
@@ -79,7 +83,7 @@ button.signal[aria-pressed=true]{background:#0f766e;color:white}button.signal[ar
 .join-code{font-size:clamp(2.5rem,9vw,4.5rem);line-height:1.15;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin:.15em 0;white-space:nowrap}
 .join-label{font-weight:700;margin:.6em 0 0}
 .join-host{font-size:1.2rem;font-weight:600;margin:.3em 0}
-.join-qr{image-rendering:pixelated;background:white;display:block;width:min(260px,70vw);margin:auto}
+.join-qr{aspect-ratio:1;image-rendering:pixelated;background:white;display:block;width:min(260px,70vw);margin:auto}
 
 /* First screen */
 .teacher-entry{border-top:1px solid var(--line);margin-top:28px;padding-top:12px}.teacher-entry summary{cursor:pointer;min-height:48px;padding:8px 0}.teacher-entry summary h2{display:inline;font-size:1.2rem}
@@ -134,7 +138,7 @@ progress{forced-color-adjust:none;border:1px solid CanvasText;background:Canvas;
  .projection :is([data-phase=explain],[data-phase=ended]) .round{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:1.2em;align-items:center}
  .projection [data-phase=lobby] .stage{grid-template-rows:1fr auto}
  .projection .join-box{border:0;padding:0;margin:0;gap:3vw}.projection .join-box .join-code{font-size:min(10vw,19vh)}.projection .join-box .join-host{font-size:min(2.6vw,5vh)}
- .projection .join-box .join-qr{width:min(66vh,38vw)}.projection .stage .counts{font-size:min(2.6vw,4.6vh)}
+ /* In em, so that fitStage can shrink it under a long lesson name. */.projection .join-box .join-qr{width:min(11.7em,38vw)}.projection .stage .counts{font-size:min(2.6vw,4.6vh)}
 }
 
 /* Admin and coverage pages */
@@ -158,4 +162,4 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:le
 .projection .scenario{margin-block:.35em}
 
 .case-list{max-height:min(60vh,560px);overflow-y:auto}
-.sources-line{font-size:1rem;}
+.projection .sources-line{font-size:.75em}
