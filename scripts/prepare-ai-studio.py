@@ -30,6 +30,8 @@ MANIFEST = {
     },
     "dependencies": {"firebase": "11.0.0", "qrcode": "1.5.4"},
     "devDependencies": {"esbuild": "0.25.0"},
+    # Same pin as the repository package.json; Firebase 11 otherwise resolves a vulnerable transitive version.
+    "overrides": {"@grpc/grpc-js": "1.14.7"},
 }
 
 
