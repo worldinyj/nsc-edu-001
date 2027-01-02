@@ -188,3 +188,36 @@ test('SC-05 deadline uses the time the request was received, not when a queued t
   release();
   assert.equal((await pending).mine, 'B');
 });
+
+test('SC-02 one session runs 1-10 cases in the chosen order with per-case metadata', () => {
+  const base = game(key);
+  const demo = base.exportRoom(base.create(key).code).room.content;
+  const mk = (id, title, n) => ({...structuredClone(demo), caseId: id, version: 2, event: {...demo.event, title}, sources: [{id: 'S-' + id}], questions: Array.from({length: n}, (_, i) => ({...structuredClone(demo.questions[0]), questionId: `${id}-q${i + 1}`}))});
+  const catalog = [mk('C1', '사례 하나', 2), mk('C2', '사례 둘', 1), mk('C3', '사례 셋', 1)];
+  const g = game(key, Date.now, catalog);
+  assert.throws(() => g.create(key, undefined, null, {caseIds: []}));
+  assert.throws(() => g.create(key, undefined, null, {caseIds: ['C1', 'C1']}));
+  assert.throws(() => g.create(key, undefined, null, {caseIds: Array.from({length: 11}, (_, i) => 'C' + i)}));
+  assert.throws(() => g.create(key, undefined, null, {caseIds: ['C1', 'NOPE']}), e => e.status === 404);
+  const t = g.create(key, undefined, null, {caseIds: ['C3', 'C1']});
+  const p = Array.from({length: 3}, () => g.join(t.code));
+  let s = g.state(t.token);
+  assert.equal(s.caseCount, 2);
+  assert.equal(s.questionCount, 3);
+  assert.deepEqual(s.cases.map(c => c.caseId), ['C3', 'C1']);
+  assert.equal(s.caseId, 'C3');
+  const seen = [];
+  for (let qi = 0; qi < 3; qi++) {
+    g.action(t.token, 'open');
+    p.forEach(x => g.vote(x.token, 1, 'A', qi));
+    for (const a of ['close', 'results', 'explain']) s = g.action(t.token, a);
+    seen.push([s.caseId, s.title, s.explanation.sources[0].id, s.caseIndex]);
+    assert.doesNotThrow(() => validateSnapshot(JSON.parse(JSON.stringify(g.exportRoom(t.code))), t.code));
+    if (qi < 2) g.action(t.token, 'next');
+  }
+  assert.deepEqual(seen, [['C3', '사례 셋', 'S-C3', 0], ['C1', '사례 하나', 'S-C1', 1], ['C1', '사례 하나', 'S-C1', 1]]);
+  assert.deepEqual(g.state(t.token).history.map(h => h.caseId), ['C3', 'C1']);
+  const snap = JSON.parse(JSON.stringify(g.exportRoom(t.code)));
+  snap.room.content.questions[0].caseRef = 7;
+  assert.throws(() => validateSnapshot(snap, t.code), 'question pointing at a missing case is rejected');
+});

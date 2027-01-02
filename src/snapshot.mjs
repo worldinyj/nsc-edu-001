@@ -23,6 +23,7 @@ export function validateSnapshot(s,code){
  if(r.history.length!==r.questionIndex)invalid();
  for(const [i,h] of r.history.entries()){if(!record(h)||h.questionIndex!==i||!Array.isArray(h.results)||h.results.length<1||h.results.length>2)invalid();for(const v of h.results){if(!record(v)||!integer(v.total,0,members.size))invalid();if(v.total<min){if(v.counts!==null)invalid();}else if(!record(v.counts)||Object.keys(v.counts).length!==3||!choices.every(k=>integer(v.counts[k],0,v.total))||choices.reduce((n,k)=>n+v.counts[k],0)!==v.total)invalid();}}
  const c=r.content;if(!text(c.caseId)||!integer(c.version,1,Number.MAX_SAFE_INTEGER)||!text(c.event?.title)||!Array.isArray(c.sources)||!record(c.practiceTasks)&&!Array.isArray(c.practiceTasks))invalid();
+ if(c.sessionCases!==undefined){if(!Array.isArray(c.sessionCases)||c.sessionCases.length<2||c.sessionCases.length>10||c.questions.length>50||!c.sessionCases.every(x=>record(x)&&text(x.caseId)&&integer(x.version,1,Number.MAX_SAFE_INTEGER)&&text(x.title)&&Array.isArray(x.sources))||!c.questions.every(q=>integer(q?.caseRef,0,c.sessionCases.length-1)))invalid();}
  for(const q of c.questions){if(!record(q)||!text(q.scenario)||!text(q.prompt)||!Array.isArray(q.options)||q.options.length!==3||!choices.every(k=>q.options.filter(o=>o?.id===k&&text(o.text)).length===1))invalid();}
  return s;
 }

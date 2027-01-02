@@ -23,6 +23,13 @@ test('RC17 HTTP: server deadline, revision guard, duplicate retransmission, 60 p
     for (let i = 0; i < 200 && !ready; i++) { try { ready = (await fetch(base + '/healthz', {signal: AbortSignal.timeout(500)})).ok; } catch {} if (!ready) await delay(50); }
     assert.ok(ready, 'server ready');
     await call('create', {key, timeLimitSec: 5}, null, 400);
+    // SC-02 multi-case session over HTTP with the bundled fictional catalog.
+    const multi = await call('create', {key, caseIds: ['DEMO-0003', 'DEMO-0001']});
+    const ms = await call('state', null, multi.token);
+    assert.equal(ms.caseCount, 2);
+    assert.deepEqual(ms.cases.map(c => c.caseId), ['DEMO-0003', 'DEMO-0001']);
+    assert.equal(ms.questionCount, 2);
+    await call('create', {key, caseIds: ['DEMO-0001', 'DEMO-0001']}, null, 400);
     const t = await call('create', {key, timeLimitSec: 10});
     const guests = await Promise.all(Array.from({length: 60}, () => call('join', {code: t.code})));
     const s0 = await call('state', null, t.token);

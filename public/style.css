@@ -29,3 +29,7 @@ button.signal[aria-pressed=true]::before{content:'✓ '}
 .signal-summary{font-weight:700}
 .join-qr{image-rendering:pixelated;background:white;padding:8px;border-radius:8px}
 body.projection .join-qr{width:min(56vh,520px)}
+/* RC17 multi-case picker */
+fieldset{border:2px solid #cbd5e1;border-radius:12px;padding:8px 12px}
+label.case-pick{display:flex;align-items:center;gap:8px;min-height:44px}
+label.case-pick input{width:24px;height:24px;min-height:24px;margin:0}
