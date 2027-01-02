@@ -47,7 +47,7 @@ async function main(){
 
  const finish=el('section','',work);el('h2','4. 처리',finish);
  const stepNote=el('p','',finish,'hint');const reason=field('사유(500자 이하, 기록에 남음)',finish);reason.maxLength=500;
- const act=button('',async()=>{const c=current();await api(ROLE_ACTION[role],{content:c,reason:reason.value});reason.value='';await refresh();return `${c.caseId} v${c.version} · ${ACTIONS[ROLE_ACTION[role]]} 완료${role==='author'?'. 다른 사람이 검토해야 발행됩니다.':'. 서버를 다시 시작하면 적용됩니다.'}`;},finish,'primary');
+ const act=button('',async()=>{const c=current();const done=await api(ROLE_ACTION[role],{content:c,reason:reason.value});reason.value='';await refresh();return `${c.caseId} v${c.version} · ${ACTIONS[ROLE_ACTION[role]]} 완료${role==='author'?'. 다른 사람이 검토해야 발행됩니다.':done.applied?'. 새로 만드는 수업부터 바로 적용됩니다.':'. 저장했지만 사례 목록을 새로 읽지 못했습니다. 서버를 다시 시작해 주세요.'}`;},finish,'primary');
 
  function show(signedIn){form.hidden=signedIn;who.hidden=out.hidden=work.hidden=!signedIn;}
  async function signIn(){

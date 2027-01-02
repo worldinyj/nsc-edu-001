@@ -8,6 +8,7 @@ import {mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import net from 'node:net';
+import {randomBytes} from 'node:crypto';
 import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
 
@@ -51,7 +52,7 @@ const endAt = Date.now() + MINUTES * 60000;
 const restartAt = Date.now() + MINUTES * 60000 * RESTART_AT;
 let restarted = false, recovery = null;
 let expectedReasons = 0, storedReasons = 0;
-let sessions = 0, expectedVotes = 0, storedVotes = 0, duplicates = 0, missing = 0, requests = 0;
+let sessions = 0, expectedVotes = 0, storedVotes = 0, duplicates = 0, missing = 0, wrongCounts = 0, wrongOwn = 0, requests = 0;
 let polling = true;
 let current = {guests: [], teacher: null};
 // Background polling: every guest and the teacher poll state once per second, like the real client.
@@ -69,7 +70,7 @@ while (Date.now() < endAt) {
   const sessionStart = Date.now();
   const t = await call('action', 'create', {key});
   if (t.error) { await delay(1000); continue; }
-  const joined = await Promise.all(Array.from({length: GUESTS}, () => call('join', 'join', {code: t.code})));
+  const joined = await Promise.all(Array.from({length: GUESTS}, () => call('join', 'join', {code: t.code, device: randomBytes(16).toString('hex')})));
   const guests = joined.filter(g => !g.error);
   current = {guests, teacher: t.token};
   sessions++;
@@ -105,6 +106,12 @@ while (Date.now() < endAt) {
     const res = await call('action', 'action', {action: 'results'}, t.token);
     const stored = res.results?.[cycle - 1]?.total ?? 0;
     storedVotes += stored;
+    // Totals alone could hide one lost and one doubled vote, so compare each option and each person's own answer.
+    const want = {A: 0, B: 0, C: 0};
+    guests.forEach((g, i) => { want['ABC'[(i + cycle) % 3]]++; });
+    wrongCounts += ['A', 'B', 'C'].reduce((n, k) => n + Math.abs(want[k] - (res.results?.[cycle - 1]?.counts?.[k] ?? 0)), 0);
+    const own = await Promise.all(guests.map(g => call('state', 'state', null, g.token)));
+    wrongOwn += own.filter((s, i) => s.mine !== 'ABC'[(i + cycle) % 3]).length;
     storedReasons += res.reasons?.[cycle - 1]?.total ?? 0;
     if (stored > guests.length) duplicates += stored - guests.length;
     if (stored < guests.length) missing += guests.length - stored;
@@ -126,5 +133,5 @@ console.log(JSON.stringify({
   event: 'safe_choice_load_result', storage: STORAGE, guestsPerSession: GUESTS, minutes: MINUTES, sessions,
   requests: total, errorCount, errorRatePct: Math.round(errorCount / total * 10000) / 100, errors,
   latencyMs: Object.fromEntries(Object.entries(lat).map(([k, xs]) => [k, {n: xs.length, p50: pct(xs, 0.5), p95: pct(xs, 0.95), p99: pct(xs, 0.99)}])),
-  expectedVotes, storedVotes, duplicateVotes: duplicates, missingVotes: missing, expectedReasons, storedReasons, recovery,
+  expectedVotes, storedVotes, duplicateVotes: duplicates, missingVotes: missing, wrongOptionCounts: wrongCounts, wrongOwnAnswers: wrongOwn, expectedReasons, storedReasons, recovery,
 }, null, 1));

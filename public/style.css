@@ -34,6 +34,11 @@ progress::-webkit-progress-bar{background:#dbe2ea}progress::-webkit-progress-val
 /* Messages */
 #notice{margin:0}
 #notice:not(:empty){position:sticky;top:8px;z-index:2;background:#fffbeb;border:2px solid #92400e;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+#retry{margin:0 0 12px}#retry[hidden]{display:none}#retry::before{content:'↻ ';content:'↻ ' / ''}
+.join-box.locked{grid-template-columns:1fr}
+h3{font-size:1.1em;line-height:1.35;margin:.8em 0 .4em}
+.summary-box{grid-column:1/-1}.projection .summary-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(40%,1fr));gap:.5em 1.5em}.summary-case{min-width:0}
+.sources{padding-left:1.2em;font-size:1rem}
 .embed-note{background:#fffbeb;border:2px solid #92400e;border-radius:12px;padding:12px 16px;margin:12px 0}.embed-note p{margin:0 0 10px}
 
 /* Session screens (teacher, trainee) */

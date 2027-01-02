@@ -220,7 +220,7 @@ try {
     await button(admin, '검증 및 미리보기').click();
     await admin.getByText(/수정할 위치 \$\.questions\[0\]\.prompt/).waitFor();
   });
-  await step('author submits, reviewer publishes, and it is used after a restart', async () => {
+  await step('author submits, reviewer publishes, and it is used at once, without a restart', async () => {
     await upload(draft);
     await admin.getByText('미리보기 · 반복되는 사소한 불편(개정)').waitFor();
     await accessible(admin, 'admin preview');
@@ -238,7 +238,6 @@ try {
     await admin.getByLabel('사유(500자 이하, 기록에 남음)').fill('시연용 확인');
     await button(admin, '승인 및 발행').click();
     await admin.getByText('승인 및 발행 완료', {exact: false}).waitFor();
-    await stop(); await start();
     const cases = await (await fetch(base + '/api/cases')).json();
     assert.equal(cases.find(c => c.caseId === 'DEMO-0006').version, 2);
   });
@@ -253,7 +252,7 @@ try {
       }
       throw Error('not reachable by Tab: ' + name);
     };
-    const press = async (p, name, k = 'Enter') => { await reach(p, name); await p.keyboard.press(k); };
+    const press = async (p, name, k = 'Enter') => { await reach(p, name); await p.waitForFunction(() => !document.querySelector('[aria-disabled=true]')); await p.keyboard.press(k); };
     await t.goto(base);
     await t.locator('.case-pick').first().waitFor();
     await press(t, '판단 근거가 엇갈리는', 'Space');
@@ -281,6 +280,91 @@ try {
     await g.getByText('함께해 주셔서 고맙습니다.', {exact: false}).waitFor();
     assert.match(await g.title(), /^종료/);
     await t.context().close(); await g.context().close();
+  });
+  await step('several cases: double tap, closed admission, stop between questions, another class', async () => {
+    const t = await page({viewport: {width: 1280, height: 800}, acceptDownloads: true}), g = await page({viewport: {width: 390, height: 844}});
+    const begin = async picks => {
+      await t.goto(base);
+      await t.locator('.case-pick').first().waitFor();
+      for (const i of picks) await t.locator('.case-pick input').nth(i).check();
+      await t.getByLabel('강사 키').fill(keys.TEACHER_KEY);
+      await button(t, '시연 세션 만들기').click();
+      await button(t, '질문 열기').waitFor();
+      return (await t.locator('.join-code').textContent()).replace(/\D/g, '');
+    };
+    const c = await begin([0, 1, 3]);
+    await button(t, '투사 화면 열기').click();
+    const big = await page({viewport: {width: 1920, height: 1080}});
+    await big.goto(base + await t.getByRole('link', {name: '전용 투사 화면 열기'}).getAttribute('href'));
+    await g.goto(`${base}/?code=${c}`);
+    await button(g, '안내에 동의하고 입장').click();
+    await button(g, '이 기기에서 나가기').waitFor();
+    // Two quick taps at one place move the lesson by one step only.
+    await t.waitForFunction(() => !document.querySelector('[aria-disabled=true]'));
+    const spot = await button(t, '질문 열기').boundingBox();
+    for (let i = 0; i < 2; i++) { await t.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2); await t.waitForTimeout(250); }
+    await t.waitForTimeout(900);
+    assert.match(await t.locator('.phase-pill').textContent(), /투표 중/);
+    await button(t, '새 입장 마감').click();
+    await big.getByText('새 입장 마감').waitFor();
+    const late = await page({viewport: {width: 390, height: 844}});
+    await late.goto(`${base}/?code=${c}`);
+    await button(late, '안내에 동의하고 입장').click();
+    await late.getByText('강사가 새 입장을 마감했습니다', {exact: false}).waitFor();
+    await vote(g, 'C');
+    for (const name of ['투표 마감', '결과 공개', '해설 공개', '다음 질문']) await button(t, name).click();
+    await big.getByText('새 입장을 마감했습니다').waitFor();
+    await accessible(t, 'teacher lobby, admission closed');
+    await shot(t, 'e2e-locked');
+    await button(t, '질문 열기').click();
+    await vote(g, 'A');
+    for (const name of ['투표 마감', '결과 공개', '해설 공개', '다음 질문']) await button(t, name).click();
+    await button(t, '여기서 수업 마치기').click();
+    await t.waitForTimeout(600);
+    await button(t, '한 번 더 누르면 종료합니다').click();
+    await g.locator('.summary-box').waitFor();
+    assert.equal(await g.locator('.question-box').count(), 0, 'the unopened question stays hidden');
+    await accessible(g, 'trainee summary'); await accessible(big, 'projector summary');
+    await shot(big, 'e2e-projector-summary');
+    const [file] = await Promise.all([t.waitForEvent('download'), button(t, '교육 결과 리포트 저장').click()]);
+    await file.saveAs(join(dir, 'report.txt'));
+    assert.match(readFileSync(join(dir, 'report.txt'), 'utf8'), /질문 1 \(DEMO-000\d v1/);
+    // A second class: its QR opens the join form, not the class this phone was in before.
+    await button(t, '이 기기에서 나가기').click();
+    const next = await begin([2]);
+    await g.goto(`${base}/?code=${next}`);
+    await g.getByRole('button', {name: /이전 수업.*돌아가기/}).waitFor();
+    await button(g, '안내에 동의하고 입장').click();
+    await g.getByText(`참가 코드 ${next}`).waitFor();
+    await g.reload();
+    await g.getByText(`참가 코드 ${next}`).waitFor();
+    for (const p of [t, g, big, late]) await p.context().close();
+  });
+  await step('lost connection offers a retry button; real cases link their sources', async () => {
+    const t = await page({viewport: {width: 1280, height: 800}});
+    await t.goto(base);
+    await t.locator('.case-pick input').first().check();
+    await t.getByLabel('강사 키').fill(keys.TEACHER_KEY);
+    await button(t, '시연 세션 만들기').click();
+    for (const name of ['질문 열기', '투표 마감', '결과 공개', '해설 공개']) await button(t, name).click();
+    await t.getByText('가상 시연 자료: 실제 OPIS 출처 없음').waitFor();
+    await t.route('**/api/state', r => r.abort());
+    await button(t, '지금 다시 연결').waitFor();
+    await accessible(t, 'connection lost');
+    await t.unroute('**/api/state');
+    // No real case exists yet, so the reply is altered to carry synthetic sources.
+    await t.route('**/api/state', async r => {
+      const reply = await r.fetch(), s = await reply.json();
+      s.contentType = 'public_event';
+      s.explanation.sources = [{title: '시험용 문서', publisher: '시험 기관', publishedAt: '2020', officialUrl: 'https://example.org/report'}, {title: '위험한 주소', publisher: '시험 기관', officialUrl: 'javascript:alert(1)'}];
+      await r.fulfill({response: reply, json: s});
+    });
+    await button(t, '지금 다시 연결').click();
+    await t.getByRole('link', {name: '시험용 문서 · 시험 기관 · 2020'}).waitFor();
+    assert.equal(await t.locator('.sources a').count(), 1);
+    await t.locator('#retry').waitFor({state: 'hidden'});
+    await accessible(t, 'sources');
+    await t.context().close();
   });
   await step('high contrast keeps the chosen option and result bars visible; doubled text size fits', async () => {
     const t = await page({forcedColors: 'active', viewport: {width: 1280, height: 800}}), g = await page({forcedColors: 'active', viewport: {width: 390, height: 844}});

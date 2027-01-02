@@ -15,3 +15,10 @@ export function clientAddress(req,hops=0){
  const chain=String(req.headers['x-forwarded-for']??'').split(',').map(x=>x.trim()).filter(Boolean);
  const ip=chain[chain.length-hops];return ip&&ip.length<=45&&/^[0-9a-fA-F:.]+$/.test(ip)?ip:direct;
 }
+// One IPv6 customer controls a whole /64, so limits count that network as one client. IPv4 stays as is.
+export function clientNetwork(ip){
+ if(!ip.includes(':')||ip.includes('.'))return ip;
+ const [head,tail]=ip.toLowerCase().split('::'),left=head?head.split(':'):[],right=tail?tail.split(':'):[];
+ const full=tail===undefined?left:[...left,...Array(Math.max(0,8-left.length-right.length)).fill('0'),...right];
+ return full.slice(0,4).map(x=>x.replace(/^0+(?=.)/,'')).join(':')+'::/64';
+}

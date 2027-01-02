@@ -81,14 +81,14 @@ test('few reasons are suppressed; second round keeps the first choice private to
   assert.ok(!JSON.stringify(archiveReport(report)).includes('reason'), 'shared archive format is unchanged');
 });
 
-test('snapshot rejects reasons without a vote; rooms saved before this change still load', () => {
+test('snapshot drops reasons without a vote, rejects unknown ones; rooms saved before this change still load', () => {
   const {g, t, p, code} = room({});
   g.action(t, 'open');
   g.vote(p[0], 1, 'A');
   const snap = JSON.parse(JSON.stringify(g.exportRoom(code)));
   const bad = structuredClone(snap);
   bad.room.reasons[0][snap.room.members[1]] = 'team';
-  assert.throws(() => validateSnapshot(bad, code));
+  assert.deepEqual(Object.values(validateSnapshot(bad, code).room.reasons[0]), []);
   const unknown = structuredClone(snap);
   unknown.room.reasons[0][snap.room.votes[0][0][0]] = 'guilt';
   assert.throws(() => validateSnapshot(unknown, code));

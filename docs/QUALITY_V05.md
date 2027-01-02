@@ -1,7 +1,7 @@
 # v0.5 local quality and security
 
 ## API
-- GET /api/export: teacher bearer token (and Firebase ID token if Firebase mode), only while current results are public. CSV UTF-8 BOM, fixed numeric columns question,round,total,A,B,C; no participant identifiers. Small-group counts blank. Previous completed questions included. Export before moving to an unpublished question or session expiry.
+- GET /api/export: teacher bearer token (and Firebase ID token if Firebase mode), only while current results are public. CSV UTF-8 BOM, columns question,round,total,A,B,C and, since RC17, case,version; no participant identifiers. Small-group counts blank. Previous completed questions included. Export before moving to an unpublished question or session expiry.
 - 429 with Retry-After: process-local per-source-IP fixed windows, no trust in X-Forwarded-For. Shared classroom network considered. Behind reverse proxies all users may share a limit; distributed ingress controls are still needed for production.
 - Header and request timeouts: 10 and 15 seconds. Referrer-Policy no-referrer and frame denial. POST JSON must be an object.
 

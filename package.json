@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/server.mjs",
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
-    "test:firebase": "node --test --test-concurrency=1 tests/firebase.emulator.mjs tests/rc17-firestore.emulator.mjs",
+    "test:firebase": "node --test --test-concurrency=1 tests/firebase.emulator.mjs tests/rc17-firestore.emulator.mjs tests/rc17-classroom.emulator.mjs",
     "build": "esbuild browser/firebase-client.mjs --bundle --format=esm --outfile=public/firebase-client.js",
     "dev": "node src/server.mjs",
     "preflight": "node src/preflight.mjs",
