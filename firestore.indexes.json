@@ -5,6 +5,11 @@
       "collectionGroup": "safeChoiceRooms",
       "fieldPath": "snapshot",
       "indexes": []
+    },
+    {
+      "collectionGroup": "safeChoiceCases",
+      "fieldPath": "content",
+      "indexes": []
     }
   ]
 }

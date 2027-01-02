@@ -9,6 +9,7 @@
 | `PUBLIC_ORIGIN` | QR에 들어갈 주소. 경로 없이 `https://…`. https이면 HSTS 헤더를 보냄 |
 | `STORAGE_MODE` | `memory`(재시작하면 사라짐), `file`(서버 1대), `firebase`(운영 전) |
 | `CATALOG_MODE` | `snapshot`(배포용) 또는 `python`(콘텐츠 관리용) |
+| `CASE_REGISTRY` | `local`(기본) 또는 `firestore`. `firestore`는 `STORAGE_MODE=firebase`에서만. `CONTENT_ADMIN_V07.md` 참고 |
 | `MIN_GROUP_SIZE` | 분포를 보여 줄 최소 응답 수. 3~20, 기본 3. 기관 검토 대상 |
 | `TRUST_PROXY_HOPS` | 앞단 프록시 수(0~5, 기본 0) |
 | `APPROVED_CASES_ONLY` | `true`면 승인된 사례만 제공. 승인된 사례가 없으면 시작되지 않음 |
@@ -30,6 +31,7 @@
 | 503과 오류 번호 | 로그의 `kind`, 저장소 상태 | 저장소 복구 뒤 상태를 다시 조회. 같은 응답을 다시 보내도 중복되지 않음 |
 | 503 "인증 서버에 잠시 연결할 수 없습니다" | Firebase 상태 | 참가자 화면은 자리를 유지하고 자동으로 다시 연결. 사용자가 새로 입장할 필요 없음 |
 | `catalog_reload_failed` | 승인·보관 직후의 로그 | 결정은 저장됨. 서버를 다시 시작하면 목록에 반영 |
+| `case_registry_refresh_failed` | 로그의 `kind`, Firestore 상태, 서버의 python3·jsonschema | 마지막 정상 목록으로 계속 동작. 원인이 사라지면 60초 안에 다시 읽음 |
 | 정원(100명)이 외부 접속으로 참 | 참여 인원 | 수업을 새로 만들고, 입장이 끝나면 "새 입장 마감" |
 | 429 | 응답의 `Retry-After` | 한 곳에서 요청이 몰렸는지, `TRUST_PROXY_HOPS`가 맞는지 확인 |
 | `listen_error` | `kind`가 `EADDRINUSE`인지 | 포트를 쓰는 기존 서버 확인 |

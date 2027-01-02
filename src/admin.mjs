@@ -1,13 +1,15 @@
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {timingSafeEqual,createHash} from 'node:crypto';
+import {firestoreCases} from './case-registry.mjs';
 const fail=(message,status)=>Object.assign(Error(message),{status});
 const roles={reference:['author','reviewer','admin'],list:['author','reviewer','admin'],validate:['author','reviewer','admin'],submit:['author'],approve:['reviewer'],archive:['admin']};
 const digest=x=>createHash('sha256').update(x).digest();
-export function adminService({env=process.env,verify=null,bridge=callBridge}={}){
- const enabled=env.ENABLE_CONTENT_ADMIN==='true';
+export function adminService({env=process.env,verify=null,registry=null,bridge=registry?.run??callBridge}={}){
+ const enabled=env.ENABLE_CONTENT_ADMIN==='true',shared=firestoreCases(env);
+ if(shared&&!registry)throw Error('Firestore case registry is not connected');
  if(enabled&&env.CATALOG_MODE==='snapshot')throw Error('Content admin requires Python catalog mode');
- if(enabled&&verify&&env.ALLOW_FIREBASE_CLOUD==='true')throw Error('Local registry admin not supported in cloud');
+ if(enabled&&verify&&!shared&&env.ALLOW_FIREBASE_CLOUD==='true')throw Error('Local registry admin not supported in cloud');
  const keys=['author','reviewer','admin'].map(role=>[role,env['CONTENT_'+role.toUpperCase()+'_KEY']]);
  if(enabled&&!verify&&(keys.some(([,k])=>!k||k.length<24)||new Set(keys.map(([,k])=>k)).size!==3||keys.some(([,k])=>k===env.TEACHER_KEY)))throw Error('Three distinct content keys of at least 24 characters required');
  return {enabled,async run(action,body,token,idToken){

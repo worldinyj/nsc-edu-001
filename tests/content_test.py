@@ -1,6 +1,6 @@
 import copy, pathlib, sys, tempfile, unittest
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
-from content import ROOT, read, validate, transition
+from content import ROOT, LIMIT, ContentError, duplicates, iso, problems, read, similarity, transition, validate
 class ContentTests(unittest.TestCase):
     def setUp(self): self.c=read(ROOT/'samples/DEMO-0001_v1.json')
     def test_valid(self): validate(self.c)
@@ -17,6 +17,56 @@ class ContentTests(unittest.TestCase):
             with self.assertRaises(ValueError): transition(p,changed,'approve','reviewer','test')
             r=transition(p,self.c,'approve','reviewer','test');self.assertEqual(r['status'],'published')
             self.assertEqual(len(transition(p,self.c,'archive','reviewer','test')['audit']),3)
+    def paths(self,change):
+        c=copy.deepcopy(self.c);change(c);return [path for path,_ in problems(c)]
+    def event(self):
+        c=copy.deepcopy(self.c);ref=[{'sourceId':'S1','page':'3'}]
+        c.update(caseId='SC-2026-0001',contentType='public_event',analysisReport={'version':'1','status':'reviewed','fileId':'md-1'},applicationQuestions=['1','2','3'],teamScenarios=['1','2'],
+            sources=[{'sourceId':'S1','documentType':'report','title':'시험용 보고서','publisher':'시험용','officialUrl':'https://example.invalid/a','publishedAt':'2026-01','accessedAt':'2026-02-01','rights':'public'}],
+            facts=[{'factId':'F1','summary':'시험용','evidenceRefs':ref}],causes=[{'causeId':'C1','type':'root','summary':'시험용','evidenceRefs':ref,'classificationStatus':'unknown'}],
+            cultureAnalysis=[{'causeId':'C1','attributeCode':'QA3','attributeName':'가정상황 확인','evidenceRefs':[],'rationale':'시험용','assessmentStatus':'insufficient_evidence','limitations':'시험용'}])
+        c['questions'][0]['evidenceRefs']=ref
+        return c
+    def test_all_problems_with_paths(self):
+        def many(c):
+            c['questions'][0].update(prompt='',recommendationRationale=' ',causeIds=['none'],evidenceRefs=[{'sourceId':'missing','page':'1'}])
+            c['learningTags'][0]['label']='다름'; del c['event']['title']
+        self.assertEqual(sorted(self.paths(many)),['$.event.title','$.learningTags[0].label','$.questions[0].causeIds[0]','$.questions[0].evidenceRefs[0].sourceId','$.questions[0].prompt','$.questions[0].recommendationRationale'])
+        self.assertEqual(self.paths(lambda c:c['questions'][0]['options'][1].update(id='A')),['$.questions[0].options'])
+        self.assertEqual(self.paths(lambda c:c['questions'].append(c['questions'][0])),['$.questions[1].questionId'])
+        self.assertEqual(self.paths(lambda c:c['questions'][0].update(mode='discussion_only')),['$.questions[0].recommendedOptionId'])
+        self.assertEqual(self.paths(lambda c:c['questions'][0].update(recommendedOptionId=None)),['$.questions[0].recommendedOptionId'])
+        self.assertEqual(self.paths(lambda c:c.pop('contentType')),['$.contentType'])
+        c=copy.deepcopy(self.c);c['questions'][0]['prompt']=''
+        with self.assertRaises(ContentError) as e: validate(c)
+        self.assertEqual(str(e.exception),'수정할 위치 $.questions[0].prompt: 내용이 비어 있습니다.')
+        c['learningTags']=[{}]*30
+        with self.assertRaises(ContentError) as e: validate(c)
+        self.assertEqual((len(e.exception.problems),len(str(e.exception).splitlines())),(LIMIT,LIMIT+1))
+        for junk in [None,[],'x',1,{},{'questions':{}},{k:0 for k in self.c},{k:[0,None,[],{}] for k in self.c}]: self.assertTrue(problems(junk))
+        for key in ('questions','causes','facts','sources','learningTags','cultureAnalysis'): # wrong types inside never crash the checker
+            for value in (0,None,[],{}): self.assertTrue(self.paths(lambda c:c.update({key:[{k:value for k in ('questionId','options','mode','causeIds','causeId','factId','sourceId','evidenceRefs','code','attributeCode','recommendedOptionId','recommendationRationale')}]})))
+    def test_public_event_rules(self):
+        self.assertEqual(problems(self.event()),[])
+        def paths(change): c=self.event();change(c);return [p for p,_ in problems(c)]
+        for change,path in [(lambda c:c.update(applicationQuestions=['1']),'$.applicationQuestions'),(lambda c:c.update(teamScenarios=[]),'$.teamScenarios'),(lambda c:c['practiceTasks'].update(team=[]),'$.practiceTasks.team'),
+            (lambda c:c['analysisReport'].pop('version'),'$.analysisReport.version'),(lambda c:c['analysisReport'].pop('fileId'),'$.analysisReport'),(lambda c:c['sources'][0].update(accessedAt='어제'),'$.sources[0].accessedAt'),
+            (lambda c:c['event'].update(occurredAt='2026-02-30'),'$.event.occurredAt'),(lambda c:c['causes'][0].update(type='direct'),'$.cultureAnalysis[0].causeId'),(lambda c:c['causes'][0].update(evidenceRefs=[]),'$.causes[0].evidenceRefs'),
+            (lambda c:c['cultureAnalysis'][0].update(assessmentStatus='candidate'),'$.cultureAnalysis[0].evidenceRefs'),(lambda c:c['questions'][0].update(evidenceRefs=[]),'$.questions[0].evidenceRefs')]: self.assertEqual(paths(change),[path])
+        for value,ok in [('2026',1),('2026-01',1),('2026-01-31T09:00+09:00',1),('2026-13',0),('2026-01-31T09:00',0),('20260131',0)]: self.assertEqual(iso(value),bool(ok),value)
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d);transition(p,self.event(),'submit','author','test')
+            with self.assertRaisesRegex(ValueError,'publication not enabled'): transition(p,self.event(),'approve','reviewer','test')
+    def test_duplicate_candidates(self):
+        demos=[read(p) for p in sorted((ROOT/'samples').glob('*.json'))]
+        for c in demos: self.assertEqual(duplicates(c,demos),[])
+        c=copy.deepcopy(self.c);c['caseId']='NEW-1';c['event']['title']='판단 근거가 엇갈리는 업무  브리핑!'
+        self.assertEqual([(d['caseId'],d['reasons']) for d in duplicates(c,demos)],[('DEMO-0001',['제목 같음','상황 설명 같음'])])
+        c['event']['title']='판단 근거가 엇갈리는 아침 업무 브리핑';c['questions'][0]['scenario']='전혀 다른 이야기'
+        self.assertRegex(duplicates(c,demos)[0]['reasons'][0],'제목 비슷함')
+        a=self.event();b=self.event();b['caseId']='SC-2';b['event']['title']='다름';b['questions'][0]['scenario']='다름';b['sources'][0].update(title='다름',officialUrl='https://www.example.invalid/a/#p2')
+        self.assertEqual(duplicates(a,[b])[0]['reasons'],['출처 주소 같음'])
+        self.assertEqual((similarity('가나다','나다라'),similarity('','')),(similarity('나다라','가나다'),0))
     def test_builtin_demos(self):
         import case_markdown
         demos=[read(p) for p in sorted((ROOT/'samples').glob('*.json'))]

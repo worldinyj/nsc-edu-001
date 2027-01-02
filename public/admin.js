@@ -5,14 +5,20 @@ const root=document.querySelector('#admin'),status=document.querySelector('#stat
 const STATUS={in_review:'검토 대기',published:'발행됨',archived:'보관됨'},ROLES={author:'작성자',reviewer:'검토자',admin:'관리자'};
 const ACTIONS={submit:'검토 요청',approve:'승인 및 발행',archive:'보관'},ROLE_ACTION={author:'submit',reviewer:'approve',admin:'archive'};
 const SECTIONS={version:'버전',event:'사례 정보',sources:'출처',facts:'확인된 사실',unknowns:'미확인 사항',learningTags:'연결 속성',questions:'질문',analysisReport:'분석보고서',causes:'원인',cultureAnalysis:'안전문화 분석',applicationQuestions:'적용 질문',teamScenarios:'팀 시나리오',practiceTasks:'실천 과제'};
-let auth=null,key='',role='',records=[],reference=null,busy=false;
+let auth=null,key='',role='',records=[],reference=null,busy=false,details=null;
 const el=(tag,text,parent=root,name='')=>{const e=document.createElement(tag);e.textContent=text;if(name)e.className=name;parent.append(e);return e;};
 const field=(label,parent,tag='input')=>{const l=el('label',label,parent);return el(tag,'',l);};
 const say=text=>{status.textContent=text;};
+// One problem fits in the status line; several are listed next to the editor, in the order the checker found them.
+function explain(e){
+ const lines=e.message.split('\n');if(lines.length<2||!details)return say(e.message);
+ details.replaceChildren();el('h3','고칠 곳',details);const ul=el('ul','',details,'problems');for(const line of lines)el('li',line,ul);
+ say('고칠 곳이 여러 군데 있습니다. 3번 아래 목록을 확인하세요.');
+}
 function button(text,fn,parent,name='secondary'){
  const b=el('button',text,parent,name);b.type='button';
- b.onclick=async()=>{if(busy)return;busy=true;root.setAttribute('aria-busy','true');say('처리 중…');
-  try{say(await fn()??'');}catch(e){say(e.message);}finally{busy=false;root.removeAttribute('aria-busy');}};
+ b.onclick=async()=>{if(busy)return;busy=true;root.setAttribute('aria-busy','true');say('처리 중…');if(details?.querySelector('.problems'))details.replaceChildren();
+  try{say(await fn()??'');}catch(e){explain(e);}finally{busy=false;root.removeAttribute('aria-busy');}};
  return b;
 }
 async function api(action,body={}){
@@ -43,7 +49,7 @@ async function main(){
 
  const edit=el('section','',work);el('h2','3. 내용 확인',edit);
  const editor=field('사례 내용(JSON)',edit,'textarea');editor.rows=12;editor.spellcheck=false;
- const tools=el('div','',edit,'tools');const details=el('div','',edit);details.setAttribute('aria-live','off');
+ const tools=el('div','',edit,'tools');details=el('div','',edit);details.setAttribute('aria-live','off');
 
  const finish=el('section','',work);el('h2','4. 처리',finish);
  const stepNote=el('p','',finish,'hint');const reason=field('사유(500자 이하, 기록에 남음)',finish);reason.maxLength=500;
@@ -62,13 +68,21 @@ async function main(){
  async function refresh(){records=await api('list');renderList();}
  function current(){if(!editor.value.trim())throw Error('먼저 사례를 고르거나 JSON을 불러오세요.');try{return JSON.parse(editor.value);}catch(e){throw Error('JSON 형식이 올바르지 않습니다: '+e.message);}}
  function load(c,message){editor.value=JSON.stringify(c,null,2);details.replaceChildren();preview(c);say(message);}
+ // Candidates only: nothing is refused or merged. Each box belongs to the content shown with it, so a late answer cannot appear under another case.
+ function candidates(rows,box){
+  if(!rows)return el('p','중복 후보를 확인하지 못했습니다. 잠시 후 다시 검증하세요.',box,'hint');if(!rows.length)return;
+  el('h3','중복 후보',box);el('p','비슷한 사례가 있습니다. 같은 내용인지 확인하세요. 처리를 막지는 않습니다.',box,'hint');
+  const ul=el('ul','',box);for(const r of rows)el('li',`${r.title} (${r.caseId} v${r.version}) · ${r.reasons.join(', ')}`,ul);
+ }
+ async function checked(c){const {duplicates}=await api('validate',{content:c});details.replaceChildren();return duplicates;}
  function renderList(){
   list.replaceChildren();const term=search.value.trim().toLowerCase();
-  const rows=[...records.map(r=>({c:r.content,label:STATUS[r.status]??r.status,audit:r.audit})),...(reference?.builtins??[]).map(c=>({c,label:'기본 제공',audit:[]}))].filter(({c})=>`${c.caseId} ${c.event.title}`.toLowerCase().includes(term));
+  const rows=[...records.map(r=>({c:r.content,label:STATUS[r.status]??r.status,audit:r.audit,waiting:r.status==='in_review'})),...(reference?.builtins??[]).map(c=>({c,label:'기본 제공',audit:[]}))].filter(({c})=>`${c.caseId} ${c.event.title}`.toLowerCase().includes(term));
   if(!rows.length)el('p','찾는 사례가 없습니다.',list);
-  for(const {c,label,audit} of rows){
+  for(const {c,label,audit,waiting} of rows){
    const b=el('button','',list,'secondary record');b.type='button';el('strong',c.event.title,b);el('span',`${c.caseId} v${c.version}`,b);el('span',label,b,'tag');
-   b.onclick=()=>{load(c,`${c.caseId} v${c.version}을 불러왔습니다.`);if(audit.length){el('h3','처리 기록',details);const ol=el('ol','',details);for(const a of audit)el('li',`${new Date(a.at).toLocaleString('ko-KR')} · ${ACTIONS[a.action]??a.action} · ${a.actor} · ${a.reason}`,ol);}};
+   b.onclick=()=>{load(c,`${c.caseId} v${c.version}을 불러왔습니다.`);if(audit.length){el('h3','처리 기록',details);const ol=el('ol','',details);for(const a of audit)el('li',`${new Date(a.at).toLocaleString('ko-KR')} · ${ACTIONS[a.action]??a.action} · ${a.actor} · ${a.reason}`,ol);}
+    if(role==='reviewer'&&waiting){const box=el('div','');details.prepend(box);api('validate',{content:c}).then(r=>candidates(r.duplicates,box),()=>candidates(null,box));}};
   }
  }
  function preview(c){
@@ -83,9 +97,9 @@ async function main(){
  }
  search.oninput=renderList;
  fileLabel.onchange=async()=>{const f=fileLabel.files[0];fileLabel.value='';if(!f)return;if(f.size>262144){say('파일이 너무 큽니다(최대 256KB).');return;}editor.value=await f.text();details.replaceChildren();try{const c=current();editor.value=JSON.stringify(c,null,2);preview(c);say(`${f.name}을 불러왔습니다. 검증을 눌러 확인하세요.`);}catch(e){say(e.message);}};
- button('검증 및 미리보기',async()=>{const c=current();await api('validate',{content:c});details.replaceChildren();preview(c);return '검증을 통과했습니다.';},tools);
- button('출처와 근거 보기',async()=>{const c=current();await api('validate',{content:c});details.replaceChildren();el('h3','출처와 근거',details);const rows=evidenceRows(c);if(!rows.length)el('p','등록된 근거가 없습니다. 가상 사례는 실제 사건이 아닙니다.',details);for(const r of rows){el('h4',`${SECTIONS[r.group]??r.group} · ${r.item}`,details);el('p',[r.source?.title??'등록되지 않은 출처',r.source?.publisher,r.ref.page&&`${r.ref.page}쪽`,r.ref.section].filter(Boolean).join(' · '),details);if(r.source){const u=new URL(r.source.officialUrl);if(u.protocol==='https:'){const a=el('a','원문 열기',details);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}}el('p','등록된 근거를 보여 줄 뿐, 원문 확인을 대신하지 않습니다.',details,'hint');return '근거를 표시했습니다.';},tools);
- button('이전 버전과 비교',async()=>{const c=current();await api('validate',{content:c});const previous=[...reference.builtins,...records.map(r=>r.content)].filter(x=>x.caseId===c.caseId&&x.version<c.version).sort((a,b)=>b.version-a.version)[0];details.replaceChildren();if(!previous)return '비교할 이전 버전이 없습니다.';el('h3',`v${previous.version} → v${c.version}에서 바뀐 항목`,details);for(const k of changedSections(previous,c)){el('h4',SECTIONS[k]??k,details);const pair=el('div','',details,'compare');for(const [name,x] of [['이전',previous[k]],['현재',c[k]]]){const side=el('div','',pair);el('p',name,side,'hint');const pre=el('pre',JSON.stringify(x,null,2)??'없음',side);pre.tabIndex=0;pre.setAttribute('role','region');pre.setAttribute('aria-label',`${SECTIONS[k]??k} ${name}`);}}return '비교 결과를 표시했습니다.';},tools);
+ button('검증 및 미리보기',async()=>{const c=current(),rows=await checked(c);candidates(rows,el('div','',details));preview(c);return rows?.length?`검증을 통과했습니다. 중복 후보 ${rows.length}건을 확인하세요.`:'검증을 통과했습니다.';},tools);
+ button('출처와 근거 보기',async()=>{const c=current();await checked(c);el('h3','출처와 근거',details);const rows=evidenceRows(c);if(!rows.length)el('p','등록된 근거가 없습니다. 가상 사례는 실제 사건이 아닙니다.',details);for(const r of rows){el('h4',`${SECTIONS[r.group]??r.group} · ${r.item}`,details);el('p',[r.source?.title??'등록되지 않은 출처',r.source?.publisher,r.ref.page&&`${r.ref.page}쪽`,r.ref.section].filter(Boolean).join(' · '),details);if(r.source){const u=new URL(r.source.officialUrl);if(u.protocol==='https:'){const a=el('a','원문 열기',details);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}}el('p','등록된 근거를 보여 줄 뿐, 원문 확인을 대신하지 않습니다.',details,'hint');return '근거를 표시했습니다.';},tools);
+ button('이전 버전과 비교',async()=>{const c=current();await checked(c);const previous=[...reference.builtins,...records.map(r=>r.content)].filter(x=>x.caseId===c.caseId&&x.version<c.version).sort((a,b)=>b.version-a.version)[0];if(!previous)return '비교할 이전 버전이 없습니다.';el('h3',`v${previous.version} → v${c.version}에서 바뀐 항목`,details);for(const k of changedSections(previous,c)){el('h4',SECTIONS[k]??k,details);const pair=el('div','',details,'compare');for(const [name,x] of [['이전',previous[k]],['현재',c[k]]]){const side=el('div','',pair);el('p',name,side,'hint');const pre=el('pre',JSON.stringify(x,null,2)??'없음',side);pre.tabIndex=0;pre.setAttribute('role','region');pre.setAttribute('aria-label',`${SECTIONS[k]??k} ${name}`);}}return '비교 결과를 표시했습니다.';},tools);
  button('10원칙·40속성 보기',async()=>{details.replaceChildren();for(const g of reference.principles){el('h3',`${g.number}. ${g.label}`,details);el('p',g.attributes.map(a=>`${a.code} ${a.label}`).join(' · '),details);}return '분류표를 표시했습니다.';},tools);
  button('JSON 내려받기',async()=>{const c=current();download(`${String(c.caseId).replace(/[^A-Z0-9-]/g,'')||'case'}_v${Number(c.version)||0}.json`,JSON.stringify(c,null,2)+'\n');return 'JSON 파일을 저장했습니다.';},tools);
  show(false);

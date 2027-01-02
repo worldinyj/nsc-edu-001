@@ -220,6 +220,27 @@ try {
     await button(admin, '검증 및 미리보기').click();
     await admin.getByText(/수정할 위치 \$\.questions\[0\]\.prompt/).waitFor();
   });
+  await step('content admin lists several problems, and shows duplicate candidates without blocking', async () => {
+    await upload({...draft, questions: [{...draft.questions[0], prompt: '', takeaway: ''}]});
+    await button(admin, '검증 및 미리보기').click();
+    await admin.getByRole('heading', {name: '고칠 곳'}).waitFor();
+    assert.equal(await admin.locator('.problems li').count(), 2);
+    await accessible(admin, 'admin problems');
+    await upload({...draft, caseId: 'COPY-0006', version: 1, event: {...draft.event, title: '다른 제목의 사례'}});
+    await button(admin, '검증 및 미리보기').click();
+    await admin.getByText('검증을 통과했습니다. 중복 후보 1건을 확인하세요.').waitFor();
+    await admin.getByText(/DEMO-0006 v1\) · .*상황 설명 같음/).waitFor();
+    await accessible(admin, 'admin duplicates');
+    await admin.getByLabel('사유(500자 이하, 기록에 남음)').fill('중복 표시 확인');
+    await button(admin, '검토 요청').click();
+    await admin.getByText('COPY-0006 v1 · 검토 요청 완료', {exact: false}).waitFor();
+    await button(admin, '로그아웃').click();
+    await signIn(keys.CONTENT_REVIEWER_KEY);
+    await admin.getByRole('button', {name: /COPY-0006.*검토 대기/}).click();
+    await admin.getByRole('heading', {name: '중복 후보'}).waitFor();
+    await button(admin, '로그아웃').click();
+    await signIn(keys.CONTENT_AUTHOR_KEY);
+  });
   await step('author submits, reviewer publishes, and it is used at once, without a restart', async () => {
     await upload(draft);
     await admin.getByText('미리보기 · 반복되는 사소한 불편(개정)').waitFor();

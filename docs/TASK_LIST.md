@@ -48,6 +48,6 @@
 | T17-22 | SC-05/06, 운영 | C | Firestore 만료 세션 자동 삭제(`FIRESTORE_AUTO_PURGE`, 기본 꺼짐) | 보존기간 승인 | cleanup, rc17-classroom.emulator | 구현 완료(삭제 동작 U,E). 켜는 시점은 기관 결정 |
 | T17-23 | SC-02/03/05 | A | 독립 검토 결함: 두 번 누름, 이전 수업 재진입, 재입장 자리 유지, 인증 장애 503, 탭 간 표식, 스냅샷 호환, 접속 제한, QR 재시도 | — | rc17-lesson-flow, tests/e2e, rc17-classroom.emulator | 완료(U,H,E,B). 실제 Firebase 미검증 |
 | T17-24 | SC-01/02/06, PRD 2·7·9·11 | B | 사례별 결과, 승인 즉시 반영, 입장 마감, 대기 중 종료, 출처 링크, 재연결 버튼 | — | rc17-lesson-flow, admin_http, tests/e2e | 완료(U,H,B). 출처 링크는 합성 자료로 확인 |
-| T17-25 | PRD 7.1, 7.2-1, 6장 | B | 수업명, 질문 선택·재투표 설정, 일시정지, 최근 수업·필터, 콘텐츠 중복 경고, Firestore 사례 저장소 | — | — | 미착수 |
+| T17-25 | PRD 7.1, 7.2-1, 6장 | B | 수업명, 질문 선택·재투표 설정, 일시정지, 최근 수업·필터, 콘텐츠 중복 경고, Firestore 사례 저장소 | — | rc17-lesson-setup, content_test, case-registry, rc17-case-registry.emulator, tests/e2e | 완료(U,H,E,B). 실제 Firebase와 Python 포함 이미지 미검증 |
 
 사용자 방향(2027-01-02, 제품 책임자): 앞으로의 게임은 사용자 편의성을 최우선으로 한다. QR을 보여 주고 강사·관리자가 코드를 전달해 쉽게 접속하게 하고, 강사와 교육생 간 상호작용에 관심을 둔다.
