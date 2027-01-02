@@ -46,15 +46,19 @@ test('Firestore emulator: RC17 deadline, revision, signals and concurrent votes 
     // Signals persisted through a transaction.
     await s.room('signal', guests[0].token, {kind: 'question', on: true}, guests[0].id);
     const lat = [];
+    // Every guest keeps polling state once per second while votes arrive, as the real client does.
+    let polling = true; const pollLat = []; let pollErrors = 0;
+    const poller = (async () => { while (polling) { const t0 = Date.now(); const r = await Promise.allSettled(guests.map(g => s.room('state', g.token, {}, g.id))); pollErrors += r.filter(x => x.status === 'rejected').length; pollLat.push(Date.now() - t0); await new Promise(res => setTimeout(res, Math.max(0, 1000 - (Date.now() - t0)))); } })();
     const voteStart = Date.now();
     const votes = await Promise.allSettled(guests.map(async (g, i) => { const t0 = Date.now(); try { return await s.room('vote', g.token, {cycle: 1, option: ['A', 'B', 'C'][i % 3], questionIndex: 0}, g.id); } finally { lat.push(Date.now() - t0); } }));
     const voteMs = Date.now() - voteStart;
+    polling = false; await poller;
     const voteErrors = votes.filter(x => x.status === 'rejected').map(x => x.reason?.status ?? 'err');
     // Clients retry after a transient 503; emulate one retry round for the failures.
     const retried = await Promise.allSettled(votes.map((v, i) => v.status === 'rejected' ? s.room('vote', guests[i].token, {cycle: 1, option: ['A', 'B', 'C'][i % 3], questionIndex: 0}, guests[i].id) : null).filter(Boolean));
     const retryErrors = retried.filter(x => x.status === 'rejected').length;
     const after = await s.room('state', room.token, {}, teacher.idToken);
-    console.log(JSON.stringify({event: 'rc17_emulator_metrics', guests: N, joined: guests.length, joinErrors, joinMs, voteMs, voteP95Ms: p95(lat), voteErrorsFirstTry: voteErrors, retryErrors, stored: after.submitted, signals: after.signals}));
+    console.log(JSON.stringify({event: 'rc17_emulator_metrics', guests: N, joined: guests.length, joinErrors, joinMs, voteMs, voteP95Ms: p95(lat), voteErrorsFirstTry: voteErrors, retryErrors, pollRounds: pollLat.length, pollRoundP95Ms: p95(pollLat), pollErrors, stored: after.submitted, signals: after.signals}));
     assert.equal(after.signals.question, 1);
     assert.equal(after.submitted, guests.length - retryErrors, 'no duplicate or lost stored votes beyond reported failures');
     assert.equal(retryErrors, 0, 'every vote stored after at most one client retry');

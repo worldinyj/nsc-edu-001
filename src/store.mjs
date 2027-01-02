@@ -25,7 +25,10 @@ export function fileStore(dir){
 // Firestore SDK owns transaction retries. Do not replay ambiguous commits here.
 export function firestoreStore(db){
  const rooms=db.collection('safeChoiceRooms');
- return {async run(code,fn){
+ return {
+  // Read-only path (state/analytics polling): a plain document read, no transaction lock on the room.
+  async read(code,fn){check(code);let doc;try{doc=await rooms.doc(code).get();}catch(e){if([4,8,10,14,'DEADLINE_EXCEEDED','RESOURCE_EXHAUSTED','ABORTED','UNAVAILABLE'].includes(e.code))throw Object.assign(Error('저장소 일시 오류: 상태를 확인한 후 다시 시도하세요.'),{status:503});throw e;}const {next,result}=fn(doc.exists?parseCloudSnapshot(doc.data(),code):null);if(next)throw Error('read must not write');return result;},
+  async run(code,fn){
   check(code);const ref=rooms.doc(code);
   try{return await db.runTransaction(async tx=>{
    const doc=await tx.get(ref);const {next,result}=fn(doc.exists?parseCloudSnapshot(doc.data(),code):null);
