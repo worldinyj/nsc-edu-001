@@ -115,7 +115,7 @@ test('catalog: latest published version, follows other servers, keeps the last g
   const version = () => catalog.current().find(c => c.caseId === 'DEMO-0001');
   const until = async fn => { for (let i = 0; i < 400 && !fn(); i++) await delay(25); assert.ok(fn()); };
   try {
-    assert.equal(catalog.current().length, 6);
+    assert.equal(catalog.current().length, 12);
     for (const v of [2, 3]) await act('submit', next(v), 'author');
     await act('approve', next(3), 'reviewer');
     await until(() => version().version === 3);

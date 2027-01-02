@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0",
+  "caseId": "DEMO-0010",
+  "version": 1,
+  "status": "draft",
+  "contentType": "fictional_demo",
+  "locale": "ko-KR",
+  "event": {
+    "officialEventId": null,
+    "title": "담당이 바뀐 날",
+    "occurredAt": null,
+    "facility": null,
+    "lifecycle": "unspecified",
+    "ines": {
+      "value": null,
+      "status": "not_applicable"
+    }
+  },
+  "sources": [],
+  "facts": [],
+  "unknowns": [],
+  "learningTags": [
+    {
+      "label": "역할, 책임 및 권한",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA6"
+    },
+    {
+      "label": "변화 관리",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA5"
+    },
+    {
+      "label": "지속적 진단",
+      "framework": "KHNP_user_supplied_2026-12-31",
+      "edition": null,
+      "code": "LA7"
+    }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional",
+      "scenario": "가상의 조직 개편으로 점검 업무가 두 부서로 나뉘었습니다. 첫 주에 당신은 어느 부서의 일인지 모호한 확인 항목 하나를 발견했습니다.",
+      "prompt": "어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "두 부서 담당자를 함께 불러 맡을 사람을 정하고 문서에 남긴다.",
+          "feedback": "조율에 시간이 들지만, 빈틈이 다시 생기지 않게 합니다."
+        },
+        {
+          "id": "B",
+          "text": "이번에는 내가 직접 확인해 두고, 나중에 담당을 정하자고 제안한다.",
+          "feedback": "당장의 빈틈은 막지만, 다음번에는 아무도 하지 않을 수 있습니다."
+        },
+        {
+          "id": "C",
+          "text": "원래 하던 부서에 알리고, 그쪽에서 계속 맡아 달라고 한다.",
+          "feedback": "익숙한 사람이 하는 장점이 있지만, 바뀐 책임과 어긋날 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "A",
+      "recommendationRationale": "이 가상 상황에서는 변화로 생긴 빈틈을 책임과 기록으로 메우는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "조직이나 담당이 바뀔 때, 사라지기 쉬운 일은 어떤 일일까요?",
+      "takeaway": "모호한 일은 누가 맡을지 정하고 글로 남긴다.",
+      "evidenceRefs": [],
+      "causeIds": [],
+      "attributeCodes": [
+        "LA6",
+        "LA5"
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "mode": "recommended_with_context",
+      "scenarioType": "fictional",
+      "scenario": "한 달 뒤, 새 체계로 일이 빨라졌다는 평가가 나옵니다. 하지만 몇몇 직원은 “확인 단계가 줄어든 것 같다”고 말합니다.",
+      "prompt": "변화를 이끈 당신은 어떻게 하시겠습니까?",
+      "options": [
+        {
+          "id": "A",
+          "text": "성과가 좋으니 유지하고, 분기 말에 전체 점검을 한다.",
+          "feedback": "안정될 시간을 주지만, 그동안 줄어든 확인은 드러나지 않습니다."
+        },
+        {
+          "id": "B",
+          "text": "불편을 느낀 직원이 언제든 의견을 내도록 건의 창구를 다시 안내한다.",
+          "feedback": "통로는 열리지만, 살피는 책임이 직원에게 넘어갑니다."
+        },
+        {
+          "id": "C",
+          "text": "바뀌기 전과 후의 확인 단계를 비교해 빠진 것이 있는지 살핀다.",
+          "feedback": "변화가 안전에 준 영향을 근거로 확인할 수 있습니다."
+        }
+      ],
+      "recommendedOptionId": "C",
+      "recommendationRationale": "이 가상 상황에서는 속도라는 성과와 별개로 안전에 준 영향을 확인하는 선택이 교육 목표에 직접 부합합니다. 실제 업무에서는 소속 기관의 승인된 절차와 권한을 따릅니다.",
+      "discussionPrompt": "좋은 변화였는지 판단할 때, 속도 말고 무엇을 보아야 할까요?",
+      "takeaway": "바꾼 뒤에는 무엇이 사라졌는지 확인한다.",
+      "evidenceRefs": [],
+      "causeIds": [],
+      "attributeCodes": [
+        "LA5",
+        "LA7"
+      ]
+    }
+  ],
+  "analysisReport": null,
+  "causes": [],
+  "cultureAnalysis": [],
+  "applicationQuestions": [],
+  "teamScenarios": [],
+  "practiceTasks": {
+    "individual": [
+      "내 업무 중 “누가 하는지 모호한 일”을 하나 적어 본다."
+    ],
+    "team": [
+      "최근 바뀐 업무를 골라 바뀌기 전과 후의 확인 단계를 나란히 비교한다."
+    ]
+  }
+}

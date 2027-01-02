@@ -78,7 +78,7 @@ try {
   await step('teacher reorders the chosen cases and creates a session', async () => {
     const list = teacher.locator('.case-pick');
     await list.first().waitFor();
-    assert.equal(await list.count(), 6);
+    assert.equal(await list.count(), 12);
     for (const i of [0, 4]) await list.nth(i).locator('input').check();
     await teacher.getByRole('button', {name: /순서 위로$/}).click();
     assert.match(await teacher.locator('ol.picked li').first().textContent(), /바뀐 역할/);
@@ -368,7 +368,7 @@ try {
     await t.goto(base);
     await t.locator('.case-pick').first().waitFor();
     await t.getByLabel('모든 속성에서 고르기').selectOption('RC2');
-    assert.equal(await t.locator('fieldset label.case-pick').count() < 6, true);
+    assert.equal(await t.locator('fieldset label.case-pick').count() < 12, true);
     await t.getByLabel('모든 속성에서 고르기').selectOption('');
     await t.locator('fieldset .case-pick input').first().check();
     await t.locator('.question-pick input').nth(1).uncheck();

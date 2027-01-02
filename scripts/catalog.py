@@ -1,7 +1,7 @@
 from content import ROOT, read, validate, digest
 import json, sys
 # Reviewed list of built-in fictional demos; a stray file in samples/ is never published.
-BUILTIN={f'DEMO-000{n}_v1.json' for n in range(1,7)}
+BUILTIN={f'DEMO-{n:04}_v1.json' for n in range(1,13)}
 cases={}
 for p in sorted((ROOT/'samples').glob('*.json')):
     c=validate(read(p))

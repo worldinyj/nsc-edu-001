@@ -70,7 +70,7 @@ class ContentTests(unittest.TestCase):
     def test_builtin_demos(self):
         import case_markdown
         demos=[read(p) for p in sorted((ROOT/'samples').glob('*.json'))]
-        self.assertEqual(len(demos),6)
+        self.assertEqual(len(demos),12)
         for c in demos:
             validate(c);self.assertEqual((c['contentType'],c['status'],c['sources']),('fictional_demo','draft',[]))
         # Answers must not follow one letter, and a discussion-only case is included.
