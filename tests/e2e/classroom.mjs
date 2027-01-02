@@ -366,8 +366,14 @@ try {
     await g.getByText('수업명: 3월 안전문화 교육').waitFor();
     await accessible(g, 'join with lesson name');
     await shot(g, 'e2e-join-name');
+    let cut = 0;
+    await g.route('**/api/join', async r => { if (!cut++) { await r.fetch(); await r.abort(); } else await r.continue(); });
     await button(g, '안내에 동의하고 입장').click();
+    await t.getByText('참여 1명').waitFor();
+    await g.getByText('입장했습니다.', {exact: false}).last().waitFor();
+    assert.equal(cut, 2, 'a lost join reply is retried');
     await button(t, '질문 열기').click();
+    await t.getByText('참여 1명').waitFor();
     await g.locator('button.option').first().waitFor();
     await button(t, '일시정지').click();
     await g.locator('.countdown.paused').waitFor();
